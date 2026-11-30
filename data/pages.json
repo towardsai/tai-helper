@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "https://academy.towardsai.net/sitemap.xml",
-  "generated_at": "2026-11-23T21:11:21.351014+00:00",
+  "generated_at": "2026-11-30T19:22:07.753047+00:00",
   "authority": "official_academy",
   "status_counts": {
     "excluded": 15,
@@ -444,20 +444,20 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "9011694b342cf4fac018c85c8604ffd26cb18614e89777218bc52d63d39bc4a5",
       "content_hash": "9011694b342cf4fac018c85c8604ffd26cb18614e89777218bc52d63d39bc4a5",
       "authority": "official_academy",
       "status": "excluded",
       "retrieval_eligible": false,
       "http_status": 200,
-      "lastmod": "2026-11-23T21:11:23Z",
+      "lastmod": "2026-11-30T19:22:10Z",
       "sitemap_url": "https://academy.towardsai.net/sitemap.xml",
       "redirect_chain": [
         "https://academy.towardsai.net/"
       ],
       "excluded_reason": "canonical URL is outside the sitemap authority",
-      "evidence_hash": "fe0c553d30076a565ee547be129a70d72122e27f7d0b271f4b7881fad522dfb3"
+      "evidence_hash": "01aa43be40132ee542842bc907a44c851b7b8a07511952c39cae70f5bb0deab3"
     },
     {
       "discovered_url": "https://academy.towardsai.net/collections",
@@ -485,10 +485,10 @@
         "From Non-Coder to AI Engineer",
         "From Developer to Advanced AI Engineer"
       ],
-      "text": "Products\nSearch All Courses, Become an AI Engineer\n\nFull Stack AI Engineering\nCourse • 124 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349 All Courses, Become an AI Engineer\n\nAgent Engineering: Building Multi-Agent Systems\nCourse • 52 lessons 5.0 average rating (26 reviews) This course is for computer science students, ML engineers, and full-stack developers tasked with integrating autonomous features. You'll leave fully prepared to design, build, evaluate, and deploy sophisticated, production-grade AI agents. $499 All Courses, Become an AI Engineer\n\n10-Hours LLM Fundamentals (Video)\nCourse • 13 lessons 5.0 average rating (7 reviews) Transform your ideas into AI-powered solutions. Master LLMs from prompts to deployment with essential skills and insights needed for production-ready applications. $199 All Courses, Become an AI Engineer\n\nBeginner Python for AI Engineering\nCourse • 38 lessons 5.0 average rating (4 reviews) (For everyone) A Python course for the LLM era! Build a foundation for developing your own LLM apps with Python, covering API integration, open-source model usage, fundamental training/testing skills, and more. $149 All Courses\n\nTowards AI Mentorship\nBundle • 3 learning products AI career support and production mentorship from the AI engineering team at Towards AI. Resume teardowns, async help on any AI-related topic, architecture reviews, and industry Q&A to land and succeed in AI roles. $99 / month All Courses, Become AI-First at Work\n\nMaster AI for Work\nCourse • 98 lessons 5.0 average rating (2 reviews) (For anyone) who want to achieve AI productivity and capability benefits across real work tasks. For leaders and managers to bring AI into their company and team. Not satisfied after the first section? Get a 100% refund within 30 days. $399\n\nBundles\nGet your personalized offer at the best price!\n\nGet it all! From Novice to Expert\nBundle • 6 learning products (For everyone) It is a complete curriculum for ANYONE to learn Python, focusing on working with LLMs and becoming proficient in building with them (with our 10-hour video, business, AI engineering & agent engineering courses). $1,349 Purchase\n\nFrom Non-Coder to AI Engineer\nBundle • 4 learning products (For everyone) This bundle combines our Python introduction, 10-hour video and LLM developer courses to create a complete curriculum for ANYONE to learn Python based on working with LLMs and becoming proficient with LLMs leveraging Python. $599\n\nFrom Developer to Advanced AI Engineer\nBundle • 4 learning products (For developers) to become an expert LLM developer. Start with our 10-hour boot camp and follow up with our 60-hour beginner to advanced LLM Developer course for tons of insights, practice, guidance, and a valuable final project. $948 View more products",
+      "text": "Products\nSearch All Courses, Become an AI Engineer\n\nFull Stack AI Engineering\nCourse • 123 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349 All Courses, Become an AI Engineer\n\nAgent Engineering: Building Multi-Agent Systems\nCourse • 52 lessons 5.0 average rating (26 reviews) This course is for computer science students, ML engineers, and full-stack developers tasked with integrating autonomous features. You'll leave fully prepared to design, build, evaluate, and deploy sophisticated, production-grade AI agents. $499 All Courses, Become an AI Engineer\n\n10-Hours LLM Fundamentals (Video)\nCourse • 13 lessons 5.0 average rating (7 reviews) Transform your ideas into AI-powered solutions. Master LLMs from prompts to deployment with essential skills and insights needed for production-ready applications. $199 All Courses, Become an AI Engineer\n\nBeginner Python for AI Engineering\nCourse • 38 lessons 5.0 average rating (4 reviews) (For everyone) A Python course for the LLM era! Build a foundation for developing your own LLM apps with Python, covering API integration, open-source model usage, fundamental training/testing skills, and more. $149 All Courses\n\nTowards AI Mentorship\nBundle • 3 learning products AI career support and production mentorship from the AI engineering team at Towards AI. Resume teardowns, async help on any AI-related topic, architecture reviews, and industry Q&A to land and succeed in AI roles. $99 / month All Courses, Become AI-First at Work\n\nMaster AI for Work\nCourse • 98 lessons 5.0 average rating (2 reviews) (For anyone) who want to achieve AI productivity and capability benefits across real work tasks. For leaders and managers to bring AI into their company and team. Not satisfied after the first section? Get a 100% refund within 30 days. $399\n\nBundles\nGet your personalized offer at the best price!\n\nGet it all! From Novice to Expert\nBundle • 6 learning products (For everyone) It is a complete curriculum for ANYONE to learn Python, focusing on working with LLMs and becoming proficient in building with them (with our 10-hour video, business, AI engineering & agent engineering courses). $1,349 Purchase\n\nFrom Non-Coder to AI Engineer\nBundle • 4 learning products (For everyone) This bundle combines our Python introduction, 10-hour video and LLM developer courses to create a complete curriculum for ANYONE to learn Python based on working with LLMs and becoming proficient with LLMs leveraging Python. $599\n\nFrom Developer to Advanced AI Engineer\nBundle • 4 learning products (For developers) to become an expert LLM developer. Start with our 10-hour boot camp and follow up with our 60-hour beginner to advanced LLM Developer course for tons of insights, practice, guidance, and a valuable final project. $948 View more products",
       "links": [
         {
-          "text": "All Courses, Become an AI Engineer Course • 124 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349",
+          "text": "All Courses, Become an AI Engineer Course • 123 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349",
           "url": "https://academy.towardsai.net/courses/beginner-to-advanced-llm-dev"
         },
         {
@@ -539,7 +539,7 @@
       "chunks": [
         {
           "chunk_id": "tai-ce7e1c66add176a4801485b0",
-          "text": "Products\nSearch All Courses, Become an AI Engineer\n\nFull Stack AI Engineering\nCourse • 124 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349 All Courses, Become an AI Engineer\n\nAgent Engineering: Building Multi-Agent Systems\nCourse • 52 lessons 5.0 average rating (26 reviews) This course is for computer science students, ML engineers, and full-stack developers tasked with integrating autonomous features. You'll leave fully prepared to design, build, evaluate, and deploy sophisticated, production-grade AI agents. $499 All Courses, Become an AI Engineer\n\n10-Hours LLM Fundamentals (Video)\nCourse • 13 lessons 5.0 average rating (7 reviews) Transform your ideas into AI-powered solutions. Master LLMs from prompts to deployment with essential skills and insights needed for production-ready applications. $199 All Courses, Become an AI Engineer\n\nBeginner Python for AI Engineering\nCourse • 38 lessons 5.0 average rating (4 reviews) (For everyone) A Python course for the LLM era! Build a foundation for developing your own LLM apps with Python, covering API integration, open-source model usage, fundamental training/testing skills, and more. $149 All Courses\n\nTowards AI Mentorship\nBundle • 3 learning products AI career support and production mentorship from the AI engineering team at Towards AI. Resume teardowns, async help on any AI-related topic, architecture reviews, and industry Q&A to land and succeed in AI roles. $99 / month All Courses, Become AI-First at Work",
+          "text": "Products\nSearch All Courses, Become an AI Engineer\n\nFull Stack AI Engineering\nCourse • 123 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349 All Courses, Become an AI Engineer\n\nAgent Engineering: Building Multi-Agent Systems\nCourse • 52 lessons 5.0 average rating (26 reviews) This course is for computer science students, ML engineers, and full-stack developers tasked with integrating autonomous features. You'll leave fully prepared to design, build, evaluate, and deploy sophisticated, production-grade AI agents. $499 All Courses, Become an AI Engineer\n\n10-Hours LLM Fundamentals (Video)\nCourse • 13 lessons 5.0 average rating (7 reviews) Transform your ideas into AI-powered solutions. Master LLMs from prompts to deployment with essential skills and insights needed for production-ready applications. $199 All Courses, Become an AI Engineer\n\nBeginner Python for AI Engineering\nCourse • 38 lessons 5.0 average rating (4 reviews) (For everyone) A Python course for the LLM era! Build a foundation for developing your own LLM apps with Python, covering API integration, open-source model usage, fundamental training/testing skills, and more. $149 All Courses\n\nTowards AI Mentorship\nBundle • 3 learning products AI career support and production mentorship from the AI engineering team at Towards AI. Resume teardowns, async help on any AI-related topic, architecture reviews, and industry Q&A to land and succeed in AI roles. $99 / month All Courses, Become AI-First at Work",
           "heading": "Agent Engineering: Building Multi-Agent Systems",
           "index": 0,
           "evidence_spans": [
@@ -548,8 +548,8 @@
               "text": "All Courses, Become an AI Engineer"
             },
             {
-              "span_id": "span-5e52e79f5febcca59b44ddfc",
-              "text": "Course • 124 lessons 5.0 average rating (46 reviews)"
+              "span_id": "span-8d068aca227db07ee1657193",
+              "text": "Course • 123 lessons 5.0 average rating (46 reviews)"
             },
             {
               "span_id": "span-48b94fef4be0260706bcda47",
@@ -678,20 +678,20 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
-      "content_sha256": "5e6d2e0fa9d650aabb8dccdac52bfbd48f92be8c8145dbb5a035f9e33c9f5592",
-      "content_hash": "5e6d2e0fa9d650aabb8dccdac52bfbd48f92be8c8145dbb5a035f9e33c9f5592",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
+      "content_sha256": "5165ba9398c1c929cca3c162314b62fea5df3e07763780b12a406f8391fb2282",
+      "content_hash": "5165ba9398c1c929cca3c162314b62fea5df3e07763780b12a406f8391fb2282",
       "authority": "official_academy",
       "status": "excluded",
       "retrieval_eligible": false,
       "http_status": 200,
-      "lastmod": "2026-11-23T21:11:23Z",
+      "lastmod": "2026-11-30T19:22:10Z",
       "sitemap_url": "https://academy.towardsai.net/sitemap.xml",
       "redirect_chain": [
         "https://academy.towardsai.net/collections"
       ],
       "excluded_reason": "catalog summary can lag behind canonical offer detail pages",
-      "evidence_hash": "a4288262e334b2f9446b4b6d8732a8c26c28f89359c54e1621fba4ca749bbe13"
+      "evidence_hash": "74724530bc9284f0bd44826377998b44aea46535a4ba5f61619699826e55a5eb"
     },
     {
       "discovered_url": "https://academy.towardsai.net/collections/products",
@@ -719,10 +719,10 @@
         "From Non-Coder to AI Engineer",
         "From Developer to Advanced AI Engineer"
       ],
-      "text": "Products\nSearch All Courses, Become an AI Engineer\n\nFull Stack AI Engineering\nCourse • 124 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349 All Courses, Become an AI Engineer\n\nAgent Engineering: Building Multi-Agent Systems\nCourse • 52 lessons 5.0 average rating (26 reviews) This course is for computer science students, ML engineers, and full-stack developers tasked with integrating autonomous features. You'll leave fully prepared to design, build, evaluate, and deploy sophisticated, production-grade AI agents. $499 All Courses, Become an AI Engineer\n\n10-Hours LLM Fundamentals (Video)\nCourse • 13 lessons 5.0 average rating (7 reviews) Transform your ideas into AI-powered solutions. Master LLMs from prompts to deployment with essential skills and insights needed for production-ready applications. $199 All Courses, Become an AI Engineer\n\nBeginner Python for AI Engineering\nCourse • 38 lessons 5.0 average rating (4 reviews) (For everyone) A Python course for the LLM era! Build a foundation for developing your own LLM apps with Python, covering API integration, open-source model usage, fundamental training/testing skills, and more. $149 All Courses\n\nTowards AI Mentorship\nBundle • 3 learning products AI career support and production mentorship from the AI engineering team at Towards AI. Resume teardowns, async help on any AI-related topic, architecture reviews, and industry Q&A to land and succeed in AI roles. $99 / month All Courses, Become AI-First at Work\n\nMaster AI for Work\nCourse • 98 lessons 5.0 average rating (2 reviews) (For anyone) who want to achieve AI productivity and capability benefits across real work tasks. For leaders and managers to bring AI into their company and team. Not satisfied after the first section? Get a 100% refund within 30 days. $399\n\nBundles\nGet your personalized offer at the best price!\n\nGet it all! From Novice to Expert\nBundle • 6 learning products (For everyone) It is a complete curriculum for ANYONE to learn Python, focusing on working with LLMs and becoming proficient in building with them (with our 10-hour video, business, AI engineering & agent engineering courses). $1,349 Purchase\n\nFrom Non-Coder to AI Engineer\nBundle • 4 learning products (For everyone) This bundle combines our Python introduction, 10-hour video and LLM developer courses to create a complete curriculum for ANYONE to learn Python based on working with LLMs and becoming proficient with LLMs leveraging Python. $599\n\nFrom Developer to Advanced AI Engineer\nBundle • 4 learning products (For developers) to become an expert LLM developer. Start with our 10-hour boot camp and follow up with our 60-hour beginner to advanced LLM Developer course for tons of insights, practice, guidance, and a valuable final project. $948 View more products",
+      "text": "Products\nSearch All Courses, Become an AI Engineer\n\nFull Stack AI Engineering\nCourse • 123 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349 All Courses, Become an AI Engineer\n\nAgent Engineering: Building Multi-Agent Systems\nCourse • 52 lessons 5.0 average rating (26 reviews) This course is for computer science students, ML engineers, and full-stack developers tasked with integrating autonomous features. You'll leave fully prepared to design, build, evaluate, and deploy sophisticated, production-grade AI agents. $499 All Courses, Become an AI Engineer\n\n10-Hours LLM Fundamentals (Video)\nCourse • 13 lessons 5.0 average rating (7 reviews) Transform your ideas into AI-powered solutions. Master LLMs from prompts to deployment with essential skills and insights needed for production-ready applications. $199 All Courses, Become an AI Engineer\n\nBeginner Python for AI Engineering\nCourse • 38 lessons 5.0 average rating (4 reviews) (For everyone) A Python course for the LLM era! Build a foundation for developing your own LLM apps with Python, covering API integration, open-source model usage, fundamental training/testing skills, and more. $149 All Courses\n\nTowards AI Mentorship\nBundle • 3 learning products AI career support and production mentorship from the AI engineering team at Towards AI. Resume teardowns, async help on any AI-related topic, architecture reviews, and industry Q&A to land and succeed in AI roles. $99 / month All Courses, Become AI-First at Work\n\nMaster AI for Work\nCourse • 98 lessons 5.0 average rating (2 reviews) (For anyone) who want to achieve AI productivity and capability benefits across real work tasks. For leaders and managers to bring AI into their company and team. Not satisfied after the first section? Get a 100% refund within 30 days. $399\n\nBundles\nGet your personalized offer at the best price!\n\nGet it all! From Novice to Expert\nBundle • 6 learning products (For everyone) It is a complete curriculum for ANYONE to learn Python, focusing on working with LLMs and becoming proficient in building with them (with our 10-hour video, business, AI engineering & agent engineering courses). $1,349 Purchase\n\nFrom Non-Coder to AI Engineer\nBundle • 4 learning products (For everyone) This bundle combines our Python introduction, 10-hour video and LLM developer courses to create a complete curriculum for ANYONE to learn Python based on working with LLMs and becoming proficient with LLMs leveraging Python. $599\n\nFrom Developer to Advanced AI Engineer\nBundle • 4 learning products (For developers) to become an expert LLM developer. Start with our 10-hour boot camp and follow up with our 60-hour beginner to advanced LLM Developer course for tons of insights, practice, guidance, and a valuable final project. $948 View more products",
       "links": [
         {
-          "text": "All Courses, Become an AI Engineer Course • 124 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349",
+          "text": "All Courses, Become an AI Engineer Course • 123 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349",
           "url": "https://academy.towardsai.net/courses/beginner-to-advanced-llm-dev"
         },
         {
@@ -773,7 +773,7 @@
       "chunks": [
         {
           "chunk_id": "tai-0a579f8db364a2b38b8ecac8",
-          "text": "Products\nSearch All Courses, Become an AI Engineer\n\nFull Stack AI Engineering\nCourse • 124 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349 All Courses, Become an AI Engineer\n\nAgent Engineering: Building Multi-Agent Systems\nCourse • 52 lessons 5.0 average rating (26 reviews) This course is for computer science students, ML engineers, and full-stack developers tasked with integrating autonomous features. You'll leave fully prepared to design, build, evaluate, and deploy sophisticated, production-grade AI agents. $499 All Courses, Become an AI Engineer\n\n10-Hours LLM Fundamentals (Video)\nCourse • 13 lessons 5.0 average rating (7 reviews) Transform your ideas into AI-powered solutions. Master LLMs from prompts to deployment with essential skills and insights needed for production-ready applications. $199 All Courses, Become an AI Engineer\n\nBeginner Python for AI Engineering\nCourse • 38 lessons 5.0 average rating (4 reviews) (For everyone) A Python course for the LLM era! Build a foundation for developing your own LLM apps with Python, covering API integration, open-source model usage, fundamental training/testing skills, and more. $149 All Courses\n\nTowards AI Mentorship\nBundle • 3 learning products AI career support and production mentorship from the AI engineering team at Towards AI. Resume teardowns, async help on any AI-related topic, architecture reviews, and industry Q&A to land and succeed in AI roles. $99 / month All Courses, Become AI-First at Work",
+          "text": "Products\nSearch All Courses, Become an AI Engineer\n\nFull Stack AI Engineering\nCourse • 123 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349 All Courses, Become an AI Engineer\n\nAgent Engineering: Building Multi-Agent Systems\nCourse • 52 lessons 5.0 average rating (26 reviews) This course is for computer science students, ML engineers, and full-stack developers tasked with integrating autonomous features. You'll leave fully prepared to design, build, evaluate, and deploy sophisticated, production-grade AI agents. $499 All Courses, Become an AI Engineer\n\n10-Hours LLM Fundamentals (Video)\nCourse • 13 lessons 5.0 average rating (7 reviews) Transform your ideas into AI-powered solutions. Master LLMs from prompts to deployment with essential skills and insights needed for production-ready applications. $199 All Courses, Become an AI Engineer\n\nBeginner Python for AI Engineering\nCourse • 38 lessons 5.0 average rating (4 reviews) (For everyone) A Python course for the LLM era! Build a foundation for developing your own LLM apps with Python, covering API integration, open-source model usage, fundamental training/testing skills, and more. $149 All Courses\n\nTowards AI Mentorship\nBundle • 3 learning products AI career support and production mentorship from the AI engineering team at Towards AI. Resume teardowns, async help on any AI-related topic, architecture reviews, and industry Q&A to land and succeed in AI roles. $99 / month All Courses, Become AI-First at Work",
           "heading": "Agent Engineering: Building Multi-Agent Systems",
           "index": 0,
           "evidence_spans": [
@@ -782,8 +782,8 @@
               "text": "All Courses, Become an AI Engineer"
             },
             {
-              "span_id": "span-c4518e7448a9110d0761899d",
-              "text": "Course • 124 lessons 5.0 average rating (46 reviews)"
+              "span_id": "span-664f47421b3910421061dab9",
+              "text": "Course • 123 lessons 5.0 average rating (46 reviews)"
             },
             {
               "span_id": "span-2dadb3bc711e149eaecba4d1",
@@ -912,9 +912,9 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
-      "content_sha256": "5e6d2e0fa9d650aabb8dccdac52bfbd48f92be8c8145dbb5a035f9e33c9f5592",
-      "content_hash": "5e6d2e0fa9d650aabb8dccdac52bfbd48f92be8c8145dbb5a035f9e33c9f5592",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
+      "content_sha256": "5165ba9398c1c929cca3c162314b62fea5df3e07763780b12a406f8391fb2282",
+      "content_hash": "5165ba9398c1c929cca3c162314b62fea5df3e07763780b12a406f8391fb2282",
       "authority": "official_academy",
       "status": "excluded",
       "retrieval_eligible": false,
@@ -925,7 +925,7 @@
         "https://academy.towardsai.net/collections/products"
       ],
       "excluded_reason": "catalog summary can lag behind canonical offer detail pages",
-      "evidence_hash": "fb97d867e8b9d4f347964b47f270092800153a6f56d5a319357867edd6077ac7"
+      "evidence_hash": "9fe762f35eccd9cd35977b1117f63e0edbbe813a3c81d28dc06875bd570dc78c"
     },
     {
       "discovered_url": "https://academy.towardsai.net/collections/developers",
@@ -952,10 +952,10 @@
         "From Non-Coder to AI Engineer",
         "From Developer to Advanced AI Engineer"
       ],
-      "text": "Products\nSearch All Courses, Become an AI Engineer\n\nFull Stack AI Engineering\nCourse • 124 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349 All Courses, Become an AI Engineer\n\nAgent Engineering: Building Multi-Agent Systems\nCourse • 52 lessons 5.0 average rating (26 reviews) This course is for computer science students, ML engineers, and full-stack developers tasked with integrating autonomous features. You'll leave fully prepared to design, build, evaluate, and deploy sophisticated, production-grade AI agents. $499 All Courses, Become an AI Engineer\n\n10-Hours LLM Fundamentals (Video)\nCourse • 13 lessons 5.0 average rating (7 reviews) Transform your ideas into AI-powered solutions. Master LLMs from prompts to deployment with essential skills and insights needed for production-ready applications. $199 All Courses, Become an AI Engineer\n\nBeginner Python for AI Engineering\nCourse • 38 lessons 5.0 average rating (4 reviews) (For everyone) A Python course for the LLM era! Build a foundation for developing your own LLM apps with Python, covering API integration, open-source model usage, fundamental training/testing skills, and more. $149 All Courses, Become an AI Engineer\n\nBuilding LLMs for Production\nCourse • 84 lessons 5.0 average rating (26 reviews) (Python requirement) This book breaks down techniques that are scalable for enterprise-level workflows, helping both independent developers and small companies with limited resources create sellable AI products. $29.99\n\nBundles\nGet your personalized offer at the best price!\n\nGet it all! From Novice to Expert\nBundle • 6 learning products (For everyone) It is a complete curriculum for ANYONE to learn Python, focusing on working with LLMs and becoming proficient in building with them (with our 10-hour video, business, AI engineering & agent engineering courses). $1,349 Purchase\n\nFrom Non-Coder to AI Engineer\nBundle • 4 learning products (For everyone) This bundle combines our Python introduction, 10-hour video and LLM developer courses to create a complete curriculum for ANYONE to learn Python based on working with LLMs and becoming proficient with LLMs leveraging Python. $599\n\nFrom Developer to Advanced AI Engineer\nBundle • 4 learning products (For developers) to become an expert LLM developer. Start with our 10-hour boot camp and follow up with our 60-hour beginner to advanced LLM Developer course for tons of insights, practice, guidance, and a valuable final project. $948 View more products",
+      "text": "Products\nSearch All Courses, Become an AI Engineer\n\nFull Stack AI Engineering\nCourse • 123 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349 All Courses, Become an AI Engineer\n\nAgent Engineering: Building Multi-Agent Systems\nCourse • 52 lessons 5.0 average rating (26 reviews) This course is for computer science students, ML engineers, and full-stack developers tasked with integrating autonomous features. You'll leave fully prepared to design, build, evaluate, and deploy sophisticated, production-grade AI agents. $499 All Courses, Become an AI Engineer\n\n10-Hours LLM Fundamentals (Video)\nCourse • 13 lessons 5.0 average rating (7 reviews) Transform your ideas into AI-powered solutions. Master LLMs from prompts to deployment with essential skills and insights needed for production-ready applications. $199 All Courses, Become an AI Engineer\n\nBeginner Python for AI Engineering\nCourse • 38 lessons 5.0 average rating (4 reviews) (For everyone) A Python course for the LLM era! Build a foundation for developing your own LLM apps with Python, covering API integration, open-source model usage, fundamental training/testing skills, and more. $149 All Courses, Become an AI Engineer\n\nBuilding LLMs for Production\nCourse • 84 lessons 5.0 average rating (26 reviews) (Python requirement) This book breaks down techniques that are scalable for enterprise-level workflows, helping both independent developers and small companies with limited resources create sellable AI products. $29.99\n\nBundles\nGet your personalized offer at the best price!\n\nGet it all! From Novice to Expert\nBundle • 6 learning products (For everyone) It is a complete curriculum for ANYONE to learn Python, focusing on working with LLMs and becoming proficient in building with them (with our 10-hour video, business, AI engineering & agent engineering courses). $1,349 Purchase\n\nFrom Non-Coder to AI Engineer\nBundle • 4 learning products (For everyone) This bundle combines our Python introduction, 10-hour video and LLM developer courses to create a complete curriculum for ANYONE to learn Python based on working with LLMs and becoming proficient with LLMs leveraging Python. $599\n\nFrom Developer to Advanced AI Engineer\nBundle • 4 learning products (For developers) to become an expert LLM developer. Start with our 10-hour boot camp and follow up with our 60-hour beginner to advanced LLM Developer course for tons of insights, practice, guidance, and a valuable final project. $948 View more products",
       "links": [
         {
-          "text": "All Courses, Become an AI Engineer Course • 124 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349",
+          "text": "All Courses, Become an AI Engineer Course • 123 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349",
           "url": "https://academy.towardsai.net/courses/beginner-to-advanced-llm-dev"
         },
         {
@@ -1002,7 +1002,7 @@
       "chunks": [
         {
           "chunk_id": "tai-88729061cb47ac879c25bc1c",
-          "text": "Products\nSearch All Courses, Become an AI Engineer\n\nFull Stack AI Engineering\nCourse • 124 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349 All Courses, Become an AI Engineer\n\nAgent Engineering: Building Multi-Agent Systems\nCourse • 52 lessons 5.0 average rating (26 reviews) This course is for computer science students, ML engineers, and full-stack developers tasked with integrating autonomous features. You'll leave fully prepared to design, build, evaluate, and deploy sophisticated, production-grade AI agents. $499 All Courses, Become an AI Engineer\n\n10-Hours LLM Fundamentals (Video)\nCourse • 13 lessons 5.0 average rating (7 reviews) Transform your ideas into AI-powered solutions. Master LLMs from prompts to deployment with essential skills and insights needed for production-ready applications. $199 All Courses, Become an AI Engineer\n\nBeginner Python for AI Engineering\nCourse • 38 lessons 5.0 average rating (4 reviews) (For everyone) A Python course for the LLM era! Build a foundation for developing your own LLM apps with Python, covering API integration, open-source model usage, fundamental training/testing skills, and more. $149 All Courses, Become an AI Engineer\n\nBuilding LLMs for Production\nCourse • 84 lessons 5.0 average rating (26 reviews) (Python requirement) This book breaks down techniques that are scalable for enterprise-level workflows, helping both independent developers and small companies with limited resources create sellable AI products. $29.99",
+          "text": "Products\nSearch All Courses, Become an AI Engineer\n\nFull Stack AI Engineering\nCourse • 123 lessons 5.0 average rating (46 reviews) (Python requirement) Build a working full-stack advanced LLM product and master the skills companies need. Learn Context Engineering (Prompting, RAG, Data Collection), Fine-Tuning, Agents, Deployment and more! $349 All Courses, Become an AI Engineer\n\nAgent Engineering: Building Multi-Agent Systems\nCourse • 52 lessons 5.0 average rating (26 reviews) This course is for computer science students, ML engineers, and full-stack developers tasked with integrating autonomous features. You'll leave fully prepared to design, build, evaluate, and deploy sophisticated, production-grade AI agents. $499 All Courses, Become an AI Engineer\n\n10-Hours LLM Fundamentals (Video)\nCourse • 13 lessons 5.0 average rating (7 reviews) Transform your ideas into AI-powered solutions. Master LLMs from prompts to deployment with essential skills and insights needed for production-ready applications. $199 All Courses, Become an AI Engineer\n\nBeginner Python for AI Engineering\nCourse • 38 lessons 5.0 average rating (4 reviews) (For everyone) A Python course for the LLM era! Build a foundation for developing your own LLM apps with Python, covering API integration, open-source model usage, fundamental training/testing skills, and more. $149 All Courses, Become an AI Engineer\n\nBuilding LLMs for Production\nCourse • 84 lessons 5.0 average rating (26 reviews) (Python requirement) This book breaks down techniques that are scalable for enterprise-level workflows, helping both independent developers and small companies with limited resources create sellable AI products. $29.99",
           "heading": "Agent Engineering: Building Multi-Agent Systems",
           "index": 0,
           "evidence_spans": [
@@ -1011,8 +1011,8 @@
               "text": "All Courses, Become an AI Engineer"
             },
             {
-              "span_id": "span-6b1253b3f247f55996b14369",
-              "text": "Course • 124 lessons 5.0 average rating (46 reviews)"
+              "span_id": "span-88a58f137311d09fcec9c38d",
+              "text": "Course • 123 lessons 5.0 average rating (46 reviews)"
             },
             {
               "span_id": "span-cb4424d1ca1c708d4c879482",
@@ -1113,9 +1113,9 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
-      "content_sha256": "482196d661f13899ddd9bc5f4aee9d0b868e33dcd13687d69575454644363308",
-      "content_hash": "482196d661f13899ddd9bc5f4aee9d0b868e33dcd13687d69575454644363308",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
+      "content_sha256": "5d00cd5409bb6d82e5b849a92c609955c0633a46574b6686efaff46a4f3e87e0",
+      "content_hash": "5d00cd5409bb6d82e5b849a92c609955c0633a46574b6686efaff46a4f3e87e0",
       "authority": "official_academy",
       "status": "excluded",
       "retrieval_eligible": false,
@@ -1126,7 +1126,7 @@
         "https://academy.towardsai.net/collections/developers"
       ],
       "excluded_reason": "catalog summary can lag behind canonical offer detail pages",
-      "evidence_hash": "ba0a3bc0a5ba1c90f8e034e1512a43559c8b7685633328e33715d566f4175cf1"
+      "evidence_hash": "a5b69080bb1cacb77d7f7cb00a0be5c5d0ba2bf6ed35cbadd7ea088c0c401e34"
     },
     {
       "discovered_url": "https://academy.towardsai.net/collections/professionals",
@@ -1242,7 +1242,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "f9ff096b5a472ef12beadce432db206b9a098f3de7e83eb231956e20d7c649bc",
       "content_hash": "f9ff096b5a472ef12beadce432db206b9a098f3de7e83eb231956e20d7c649bc",
       "authority": "official_academy",
@@ -1255,7 +1255,7 @@
         "https://academy.towardsai.net/collections/professionals"
       ],
       "excluded_reason": "catalog summary can lag behind canonical offer detail pages",
-      "evidence_hash": "551066d682d40d750e26b08ad1707c2b54a1447eefa396d9cd5355394ad9c575"
+      "evidence_hash": "2fac9f00b978d58318d9e3b920324dbdb7da94c3f58c2b41c9d7548d0f2b2b79"
     },
     {
       "discovered_url": "https://academy.towardsai.net/courses/beginner-to-advanced-llm-dev",
@@ -1309,7 +1309,7 @@
         "Who Is This Course For?",
         "Course Curriculum",
         "Course Introduction and Understanding LLMs (9 Lessons)",
-        "Part 1: Building our RAG AI Tutor - Using LLMs (11 Lessons)",
+        "Part 1: Building our RAG AI Tutor - Using LLMs (10 Lessons)",
         "Part 1: Building our RAG AI Tutor - RAG Basics (6 Lessons)",
         "Part 1: Building our RAG AI Tutor - RAG with Llamaindex (7 Lessons)",
         "Part 1: Building our RAG AI Tutor - Using other LLMs and Embedding Models (6 Lessons)",
@@ -1330,7 +1330,7 @@
         "FAQ",
         "Brought to you by"
       ],
-      "text": "Become a Full Stack AI Engineer\nAnd position yourself for the roles, projects, and opportunities that AI is creating right now. Unlock Lifetime Access for $349 (join 1000+ AI engineers) Watch Intro Video\n\nIndustry Leaders on the Course\n“This is the most comprehensive textbook to date on building LLM applications, and helps learners understand everything from fundamentals to the simple-to-advanced building blocks of constructing LLM applications. The application topics include prompting, RAG, agents, fine-tuning, and deployment - all essential topics in an AI Engineer's toolkit.” Jerry Liu, Co-founder and CEO of LlamaIndex “A truly wonderful resource that develops understanding of LLMs from the ground up, from theory to code and modern frameworks. Grounds your knowledge in research trends and frameworks that develop your intuition around what's coming. Highly recommend.” -Pete Huang, Co-founder of The Neuron “An incredible survey of all the real-world problems one encounters when trying to productionize an LLM, as well as multiple solutions to each roadblock. Highly recommend this!” Nick Singh, Founder of DataLemur.com & Author of Ace the Data Science Interview “A comprehensive and well-rounded resource that covers all the fundamentals of LLMs with a well-struck balance between theory and code[…]” Tina Huang, Founder of Lonely Octopus, YouTuber, Ex-Meta “It covers the foundational aspects of LLMs as well as advanced use-cases like finetuning LLMs, Retrieval Augmented Generation and Agents. This will be valuable to anyone looking to dive into the field quickly and efficiently.” Jeremy Pinto, Senior Applied Research Scientist at Mila\n\nThe Gaps Between Developer and AI Engineer\nWe close them with real projects, proven frameworks, and the exact skills companies are hiring for.\n\nSoftware Engineering ≠ LLM Engineering\nLearn to engineer around probabilistic systems This course teaches you to design reliable systems on top of unpredictable models, using prompt engineering, context engineering, and RAG to control what the model knows, and fine-tuning to control how it behaves.\n\nThe Talent Gap Is Your Opportunity\nGet trained in exactly what the role demands The AI engineering role is only 2-3 years old; the window to get in early is still open. Master the full stack: from choosing the right models and architectures to evaluating, optimizing, and deploying production-grade AI systems at scale.\n\nDemos ≠ Production Systems\nShip real, deployable LLM products Move beyond notebooks and build something that gives you a competitive edge in the job market, launches your startup idea, or drives a new product at your company.\n\nExperience the Course Before You Commit\nExplore the First 6 Lessons Free Unlock Free Preview\n\nWhat You'll Build\nA production-grade AI tutor and a complete LLM toolkit through hands-on capstone projects.\n\nRAG AI Tutor\nBuild a fully deployed AI tutor from scratch across 60+ lessons. You'll implement: Prompt engineering: system prompts and iterative evaluation Data pipeline: scrape, parse, and clean data using Firecrawl, LlamaParse, and web APIs RAG pipeline: build from scratch then scale with LlamaIndex and vector databases Advanced retrieval: hybrid search, re-ranking, metadata filtering, and query augmentation Fine-tuning: optimize GPT-4o Mini and embedding models for your use case Production deployment: FastAPI, Gradio UI, and Hugging Face Spaces\n\nFull LLM Toolkit\nExpand beyond the AI tutor with the broader skills the role demands. You'll implement: Agent architecture: tool use, LLM pipelines, and autonomous task execution Framework fluency: LangChain, LlamaIndex, and OpenAI Assistants side by side Multi-modal capabilities: image generation, speech, and diffusion models Observability: production tracing with Langsmith, Phoenix, and Langfuse LLM optimization: quantization, pruning, distillation, and speculative decoding\n\nYour Own LLM Product\nApply everything to build and ship your own LLM application. You'll implement: Product strategy: 175 project ideas, niche selection, and defensibility frameworks Business context: learn from real products like Perplexity, Harvey AI, and Consensus Custom RAG application: your own idea, fully built and deployed on Hugging Face Certified delivery: reviewed by our team and portfolio-ready for jobs, MVPs, or pitches Incubation opportunity: standout projects get direct support to find work or launch\n\nBuild Your First LLM Product This Week\n󠁯•󠁏 A fully deployed LLM application, production-ready 󠁯•󠁏 Gain portfolio-ready skills with certification 󠁯•󠁏 Master fundamentals that outlast trends Self-paced learning • Regular updates • Risk-free enrollment Enroll Now\n\nHear From the Engineers Who Took the Leap\n5 star rating\n\nLove it\n\nPaul Iusztin\nIf you are interested in AI Engineering, this course is one of the few within the AI space worth your time and money. I have closely worked with the Towards AI team and totally vouch for their deep expertise, passion and educational skills. Also, ... Read More If you are interested in AI Engineering, this course is one of the few within the AI space worth your time and money. I have closely worked with the Towards AI team and totally vouch for their deep expertise, passion and educational skills. Also, love their approach to teaching engineering, where instead of many small projects, they walk you through a larger project, from end-to-end, reflecting what you actually encounter within the industry. Read Less 5 star rating\n\nExcellent course\n\nMartin Ballard\nThe course covers an immense amount of information. I feel like I really learned a ton about working with LLMs and how to develop and deploy my own applications. The course covers an immense amount of information. I feel like I really learned a ton about working with LLMs and how to develop and deploy my own applications. Read Less 5 star rating\n\nFrom Beginner to Advanced LLM Developer\n\nBoonchiat Tan\n\"This course is fantastic! The content is well-curated, making it easier to learn the techniques quickly. Great job! Thanks again!\" \"This course is fantastic! The content is well-curated, making it easier to learn the techniques quickly. Great job! Thanks again!\" Read Less 5 star rating\n\nHighly Recommend This Course\n\nFarhad Dalirani\nThis course is highly valuable. You can learn a lot about different critical aspects of LLMs and RAG. Before taking it, I used to wander through endless resources, most of which were, in fact, low quality. The course is fantastic, and I highly rec... Read More This course is highly valuable. You can learn a lot about different critical aspects of LLMs and RAG. Before taking it, I used to wander through endless resources, most of which were, in fact, low quality. The course is fantastic, and I highly recommend it to everyone. One of the things I love about the course is that it’s not just a series of video lectures; it includes many code notebooks with detailed explanations, allowing you to learn by coding and engaging, which is the best approach. In order to create a good generative AI app with LLMs, a person should be knowledgeable about various topics, such as effective prompting, choosing the right tools, data collection and curation, working with various modalities, vector databases, query engines, building RAG systems for different needs, creating agents with tools like internet search, understanding various cloud and API providers, working with local LLMs, evaluation methods, deploying efficiently using techniques like quantization and caching, among many other related topics. This course covers ALL of them. Moreover, the support of creators have been great, I noticed a few minor issues in the code examples, which were fixed when I pointed them out! Read Less 5 star rating\n\nUnderstanding the basics of LLMs without math\n\nTiamiyu Hamzat\nTo be honest, this course is completely different from other courses on LLM I have seen out there. This course is fully packed with lots of knowledge, advanced techniques and skills to build a successful LLM project. I am glad I did not hesitate t... Read More To be honest, this course is completely different from other courses on LLM I have seen out there. This course is fully packed with lots of knowledge, advanced techniques and skills to build a successful LLM project. I am glad I did not hesitate to purchase this course. Read Less 5 star rating\n\ngreat course\n\nDanny Vaks\nRead Less 5 star rating\n\nThe most comprehensive LLM / AI engineering course out there\n\nCarlo Casorzo\nI am amazed about the thoroughness and clarity of this TowardsAI course. It really covers the whole spectrum of LLM engineering end-to-end, starting from the very basics and reaching a very deep level. 100% recommended I am amazed about the thoroughness and clarity of this TowardsAI course. It really covers the whole spectrum of LLM engineering end-to-end, starting from the very basics and reaching a very deep level. 100% recommended Read Less 5 star rating\n\nExceptional course with in-depth resources\n\nVitor Ramos\nThis course stands out for its exceptional structure and quality of references that truly deepen the learning experience. The materials are carefully curated and provide a comprehensive foundation that encourages further exploration of the topics ... Read More This course stands out for its exceptional structure and quality of references that truly deepen the learning experience. The materials are carefully curated and provide a comprehensive foundation that encourages further exploration of the topics covered. Each reference not only supports the lessons but also enriches understanding, making complex concepts accessible and engaging. The overall course design is well-organized, ensuring that learners can easily navigate through the content and achieve their learning goals. Highly recommended for anyone looking to expand their knowledge with quality resources. Read Less 5 star rating\n\nA must have book and training course for LLM Developers and Data Science Students\n\nBadshah Mukherjee\nI find the book and training videos a must-have for anyone interested in learning about LLMs and developing a career in them. I have recommended them to my students in Data Science and AI to accelerate their understanding and build MVPs. I find the book and training videos a must-have for anyone interested in learning about LLMs and developing a career in them. I have recommended them to my students in Data Science and AI to accelerate their understanding and build MVPs. Read Less 5 star rating\n\nTruly practical from engineering perspective\n\nVictor Palomares\nGreat tutorial. It is building concepts from the ground up. From an engineering perspective going through the code and running the examples helps to grasp a deep understanding. I find this is very practical and equips you with the tooling to face ... Read More Great tutorial. It is building concepts from the ground up. From an engineering perspective going through the code and running the examples helps to grasp a deep understanding. I find this is very practical and equips you with the tooling to face real world use cases. Read Less 5 star rating\n\nComplete and practical\n\nMikhail Rybalchenko\nI really enjoy the course. It's super comprehensive and strikes a good balance between theory and hands-on. It also way more affordable than many other options out there. What makes the course stand out is that it doesn't stop at the basics, it ac... Read More I really enjoy the course. It's super comprehensive and strikes a good balance between theory and hands-on. It also way more affordable than many other options out there. What makes the course stand out is that it doesn't stop at the basics, it actually goes into design, deployment and optimization. A great choice to master AI engineering. Read Less\n\nWho Is This Course For?\nThis certification is for software developers, machine learning engineers, data scientists and AI students transitioning into AI engineering The Developer Going All-In on AI: Ready to make AI your primary skill set. Build a portfolio, earn certification, and walk into high-demand LLM and AI engineering roles with proof you can deliver. The Engineer Leading AI at Their Company: You see AI transforming your industry. Gain the hands-on experience to lead initiatives, deploy real solutions, and drive innovation from the inside. The Developer With a Product Idea: You have an idea and the technical chops to build it. Turn it into a deployed, production-grade LLM application, all within 50+ hours of focused learning.\n\nCourse Curriculum\n\nCourse Introduction and Understanding LLMs (9 Lessons)\nFrom Beginner to Advanced LLM Developer | The Towards AI Academy FREE PREVIEW Course Introduction and Logistics FREE PREVIEW Syllabus In-Depth FREE PREVIEW How to use LLMs via API FREE PREVIEW An LLM Developer’s Role is to Address AI’s Weaknesses and Increase its Capabilities FREE PREVIEW Why Prompt Engineering, RAG, Tools, and Fine-tuning? FREE PREVIEW Understanding AI and Large Language Models without Math or Code Alien Intelligence Leads to Unintuitive Mistakes Course Tools Guide\n\nPart 1: Building our RAG AI Tutor - Using LLMs (11 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Introduction to Using LLMs To use a LLM or to not use it? Choosing your LLM Part 1: Open vs Closed Source and Key Comparison Metrics Choosing your LLM Part 2: Key Benchmarks and Leaderboards Choosing your LLM Part 3: The Leading Open and Closed LLMs Today What is Prompting? Talking with AI Models... Prompting 101 What is Prompt Injection? Can you Hack a Prompt? Building our AI Tutor System Prompt. Introducing Prompt Injection and Hacking Evaluating and Iterating Prompts Quiz\n\nPart 1: Building our RAG AI Tutor - RAG Basics (6 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Using Basic RAG for Our Project What is RAG? RAG 101 Building your Knowledge Base for RAG Building a basic RAG pipeline from scratch Build an OpenAI GPT with our AI blog data Quiz\n\nPart 1: Building our RAG AI Tutor - RAG with Llamaindex (7 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Developing a RAG AI Tutor With LLamaIndex Basic RAG with LlamaIndex How vector DBs work and when to use one Using a Vector Database Improving Data Sources and Prompts RAG Evaluations Evaluating your RAG Pipeline Quiz\n\nPart 1: Building our RAG AI Tutor - Using other LLMs and Embedding Models (6 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Using Other LLMs and Embedding Models Security, Privacy & Cost; Comparing 5 key ways to access LLMs Using Llama 3.1 70B on Together.ai and comparing RAG performance Ollama Tutorial: Running Deepseek Distill Locally Multimodal LLMs and Their Role in RAG Pipelines How to Select the Right Embedding Model for Your Use Case? Quiz\n\nPart 1: Building our RAG AI Tutor - Collecting, Filtering and Cleaning Data (8 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Collecting, Filtering, and Cleaning Data for RAG and LLM Pipelines Scraping Data from Websites Scraping via API with Firecrawl Perplexity Web API Web Search API Structuring Your Data: OpenAI Structured JSON Outputs Parsing Data with LlamaParse Choosing Data Sources and Building our AI Tutor Dataset Quiz\n\nPart 1: Building our RAG AI Tutor - Advanced RAG (10 Lessons)\nPart 1: Section Overview: Building our RAG AI Tutor; Advanced RAG; How we Find and Use the Most Relevant Data! Larger Context Window; More Chunks LLM as a judge; Ranking Chunks Search with Metadata Filtering Advanced Search Techniques: From Keywords to Graphs Hybrid search Query Variation and Augmentation Re-Ranking What is Indexing? Indexing Methods for Vector Retrieval Advanced Retrieval Quiz\n\nPart 1: Building our RAG AI Tutor - Fine-Tuning (6 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Fine-Tuning Optimizing the model - inference and fine-tuning Fine-tuning 101 GPT4o-Mini Fine Tuning in our project Is fine-tuning an embedding model worth? When should you do it? Why? What is it? Fine-Tuning Embedding Models with LlamaIndex Quiz\n\nPart 1: Building our RAG AI Tutor - Expanded RAG Toolkit (10 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Expanded RAG Toolkit Non-Technical Skills for Effective LLM Development Adding Question Validation and Routing An Introduction to Reasoning Language Models Reinforcement Fine-Tuning for OpenAI Enabling Conversational Memory in LLMs Adding Speech with GPT-4o Audio Long Context LLMs vs. RAG Long Context LLMs & Context Caching vs RAG Graph ML and GraphRAG Quiz\n\nPart 1: Building our RAG AI Tutor - APIs, UI and Deployment (5 Lessons)\nPart 1: Section Overview: Building and Deploying the Final RAG Chatbot Bringing it all together: Building the final AI Tutor How to make an API? Building and Deploying a Gradio UI on Hugging Face Spaces Quick Tips for Improving LLM Apps Once in Production Quiz\n\nPart 2: Expanding Your Toolkit Beyond our AI Tutor - More LLM Capabilities and Useful AI Models (4 Lessons)\nPart 2 Intro; Introducing more tools, models & frameworks for LLM projects Part 2: Section Overview: More LLM Capabilities & Other Useful AI Models Image Generation (Diffusion) and Speech models Generating and Editing Images via the OpenAI API LLM Agents: LLM Pipelines and Tool Use for Complex Tasks Quiz\n\nPart 2: More LLM Frameworks and Tools (9 Lessons)\nPart 2: Section Overview: More LLM Frameworks and Tools More LLM framework options; LangChain vs. LlamaIndex vs. OpenAI Assistants LangChain Introduction 101 Access More AI Models with Hugging Face’s APIs Building Agents with OpenAI Assistants LangChain OpenGPT Extending LLM Capabilities with Anthropic's Model Context Protocol (MCP) Observability or tracing in production; Langsmith, Phoenix and Langfuse More APIs and tools Quiz\n\nPart 2: LLM Optimization (6 Lessons)\nPart 2: Section Overview: LLM Optimizations for Deployment Best tips for Pruning and Distillation (Minitron Paper) Model Distillation and Teacher-Student Models LLM Deployment Optimisation; Quantization, Pruning, Speculative Decoding Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP) Deploying an LLM Using Latitude.sh Quiz\n\nPart 3: LLM Ecosystem Economics; Choose the Right Niche and Business Strategy for your LLM Pipeline (9 Lessons)\nPart 3 Intro (optional); Deciding which LLM RAG project to build yourself What will drive Enterprise adoption of Generative AI? Who are the Generative AI Winners? How will Adoption Reshape the Economy? Impact of Large Language Models on Different Job Categories 175 LLM Project ideas; Choosing your industry, niche, primary function and target users What Makes a Defensible Product Built with Foundation LLMs? AI LLM/RAG deep dive; Perplexity LLM/RAG deep dive; Consensus AI/LLM Deep dive; Harvey AI Quiz\n\nPart 4: Project + Extra tools\nPart 4; Building Your Own advanced LLM + RAG Project to receive certification Project Submission AI Tutor - Ask any question! Staying Ahead of AI Developments Share your success and showcase your new skills! Show more\n\nCourse Highlights\n$1000 $349 92 Lessons Monthly Payment Plan Option\n\nRisk-Free Learning: 30-Day Money-Back Guarantee\nLLM development isn’t for everyone. If you explore the early part of the course and feel it’s not what you need, you can request a refund within 30 days. We’d rather you invest your time where it matters most. Start Risk-Free\n\nHow It Works\nProject-based learning designed for working professionals—self-paced with live instructor support. Self-Paced + Live Introductory Cohort Calls: Learn on your schedule with lifetime access. Join introductory cohort calls with instructors and fellow course takers. Learn by Building: Hands-on projects from day one. Build a production LLM system from scratch, not toy examples or follow-along tutorials. Active Discord Community: Get unstuck fast. Connect with fellow builders, share progress, and collaborate on projects in an active engineering community. Certificate Upon Completion: Prove you built and deployed production AI. Graduate with certification backed by two real systems—portfolio-ready proof you ship. Lifetime Access + Updates: All current content plus future updates as AI evolves. Your investment stays valuable. Money-Back Guarantee: 30-day full refund, no questions asked. Risk-free enrollment.\n\nCourse Prerequisite\nTo truly maximize the learning experience, a technical foundation is essential for this course due to the hands-on nature of the projects. Intermediate Python knowledge Basic knowledge of GitHub Necessary libraries for code implementations Compatible device to setup a coding environment At least 50 hours to gain the full benefit of the course Build Your First Scalable Product with LLMs, Prompting, RAG, Tool Use, and Fine-Tuning. $133/month for 3 months, or $349 one-time for the lowest total. Unlock Access for $349 Pay Monthly\n\nFAQ\nWill I get a certificate upon completion? Yes, you will receive a Towards AI certificate upon completion. What projects will I work on? You’ll work on building your own AI tutor, create RAG pipelines, and build your advanced LLM MVP. Each project is designed to solve real-world problems, ensuring you gain practical, hands-on experience. What are the course prerequisites? Intermediate Python, basic GitHub knowledge, and a device you can set up a coding environment on. No prior AI or LLM experience needed. When was this course created? Is it still up to date? The course was originally launched in 2025, but we update it every single week with new lessons, tools, and techniques as the AI landscape evolves. You’re not just buying a static course—you’re getting a living resource designed to keep you ahead. How is this course different from other AI courses? Unlike many theoretical courses, this one is fully hands-on, project-based, and focused on the skills top companies are hiring for right now. We guide you through every step, ensuring you not only understand the concepts but can also apply them immediately. How does this course compare to your \"Agentic AI Engineering\" course? The Agents course is a deep dive into building production-grade autonomous systems. Full Stack AI Engineering is broader. You build a complete LLM product from data collection to RAG, fine-tuning, deployment, and business positioning, with agents as one component of the stack. If Agents is about mastering autonomy, Full Stack is about mastering the full AI product lifecycle. Do you have a referral or affiliate program? Yes. Towards AI offers an Affiliate Program and Referral Program, enabling you to earn money (up to $70 per course & $180 for a bundle) and free access to our courses by promoting our top courses and the \"Building LLMs for Production\" eBook. Check the 'Affiliate' page linked in the header. Can I get a discount? Yes, there are three ways to receive a discount on our courses. If you're a student, we offer a 50% discount on all courses. Additionally, if you've previously purchased our book or another course, you're eligible for a discount. We also provide a bundle discount for groups of two or more people. For further details or to claim your discount, please email Louis-François at [email protected] for a follow-up. Can I take this course within my company? Yes! We offer both course bundles and custom training solutions tailored specifically for companies. For more information on company packages or to discuss a customized training plan, reach out to Louis at [email protected] .\n\nBrought to you by\nNEW Agentic AI Engineering Guide : The 6 mistakes breaking production agents and how to fix them.",
+      "text": "Become a Full Stack AI Engineer\nAnd position yourself for the roles, projects, and opportunities that AI is creating right now. Unlock Lifetime Access for $349 (join 1000+ AI engineers) Watch Intro Video\n\nIndustry Leaders on the Course\n“This is the most comprehensive textbook to date on building LLM applications, and helps learners understand everything from fundamentals to the simple-to-advanced building blocks of constructing LLM applications. The application topics include prompting, RAG, agents, fine-tuning, and deployment - all essential topics in an AI Engineer's toolkit.” Jerry Liu, Co-founder and CEO of LlamaIndex “A truly wonderful resource that develops understanding of LLMs from the ground up, from theory to code and modern frameworks. Grounds your knowledge in research trends and frameworks that develop your intuition around what's coming. Highly recommend.” -Pete Huang, Co-founder of The Neuron “An incredible survey of all the real-world problems one encounters when trying to productionize an LLM, as well as multiple solutions to each roadblock. Highly recommend this!” Nick Singh, Founder of DataLemur.com & Author of Ace the Data Science Interview “A comprehensive and well-rounded resource that covers all the fundamentals of LLMs with a well-struck balance between theory and code[…]” Tina Huang, Founder of Lonely Octopus, YouTuber, Ex-Meta “It covers the foundational aspects of LLMs as well as advanced use-cases like finetuning LLMs, Retrieval Augmented Generation and Agents. This will be valuable to anyone looking to dive into the field quickly and efficiently.” Jeremy Pinto, Senior Applied Research Scientist at Mila\n\nThe Gaps Between Developer and AI Engineer\nWe close them with real projects, proven frameworks, and the exact skills companies are hiring for.\n\nSoftware Engineering ≠ LLM Engineering\nLearn to engineer around probabilistic systems This course teaches you to design reliable systems on top of unpredictable models, using prompt engineering, context engineering, and RAG to control what the model knows, and fine-tuning to control how it behaves.\n\nThe Talent Gap Is Your Opportunity\nGet trained in exactly what the role demands The AI engineering role is only 2-3 years old; the window to get in early is still open. Master the full stack: from choosing the right models and architectures to evaluating, optimizing, and deploying production-grade AI systems at scale.\n\nDemos ≠ Production Systems\nShip real, deployable LLM products Move beyond notebooks and build something that gives you a competitive edge in the job market, launches your startup idea, or drives a new product at your company.\n\nExperience the Course Before You Commit\nExplore the First 6 Lessons Free Unlock Free Preview\n\nWhat You'll Build\nA production-grade AI tutor and a complete LLM toolkit through hands-on capstone projects.\n\nRAG AI Tutor\nBuild a fully deployed AI tutor from scratch across 60+ lessons. You'll implement: Prompt engineering: system prompts and iterative evaluation Data pipeline: scrape, parse, and clean data using Firecrawl, LlamaParse, and web APIs RAG pipeline: build from scratch then scale with LlamaIndex and vector databases Advanced retrieval: hybrid search, re-ranking, metadata filtering, and query augmentation Fine-tuning: optimize GPT-4o Mini and embedding models for your use case Production deployment: FastAPI, Gradio UI, and Hugging Face Spaces\n\nFull LLM Toolkit\nExpand beyond the AI tutor with the broader skills the role demands. You'll implement: Agent architecture: tool use, LLM pipelines, and autonomous task execution Framework fluency: LangChain, LlamaIndex, and OpenAI Assistants side by side Multi-modal capabilities: image generation, speech, and diffusion models Observability: production tracing with Langsmith, Phoenix, and Langfuse LLM optimization: quantization, pruning, distillation, and speculative decoding\n\nYour Own LLM Product\nApply everything to build and ship your own LLM application. You'll implement: Product strategy: 175 project ideas, niche selection, and defensibility frameworks Business context: learn from real products like Perplexity, Harvey AI, and Consensus Custom RAG application: your own idea, fully built and deployed on Hugging Face Certified delivery: reviewed by our team and portfolio-ready for jobs, MVPs, or pitches Incubation opportunity: standout projects get direct support to find work or launch\n\nBuild Your First LLM Product This Week\n󠁯•󠁏 A fully deployed LLM application, production-ready 󠁯•󠁏 Gain portfolio-ready skills with certification 󠁯•󠁏 Master fundamentals that outlast trends Self-paced learning • Regular updates • Risk-free enrollment Enroll Now\n\nHear From the Engineers Who Took the Leap\n5 star rating\n\nLove it\n\nPaul Iusztin\nIf you are interested in AI Engineering, this course is one of the few within the AI space worth your time and money. I have closely worked with the Towards AI team and totally vouch for their deep expertise, passion and educational skills. Also, ... Read More If you are interested in AI Engineering, this course is one of the few within the AI space worth your time and money. I have closely worked with the Towards AI team and totally vouch for their deep expertise, passion and educational skills. Also, love their approach to teaching engineering, where instead of many small projects, they walk you through a larger project, from end-to-end, reflecting what you actually encounter within the industry. Read Less 5 star rating\n\nExcellent course\n\nMartin Ballard\nThe course covers an immense amount of information. I feel like I really learned a ton about working with LLMs and how to develop and deploy my own applications. The course covers an immense amount of information. I feel like I really learned a ton about working with LLMs and how to develop and deploy my own applications. Read Less 5 star rating\n\nFrom Beginner to Advanced LLM Developer\n\nBoonchiat Tan\n\"This course is fantastic! The content is well-curated, making it easier to learn the techniques quickly. Great job! Thanks again!\" \"This course is fantastic! The content is well-curated, making it easier to learn the techniques quickly. Great job! Thanks again!\" Read Less 5 star rating\n\nHighly Recommend This Course\n\nFarhad Dalirani\nThis course is highly valuable. You can learn a lot about different critical aspects of LLMs and RAG. Before taking it, I used to wander through endless resources, most of which were, in fact, low quality. The course is fantastic, and I highly rec... Read More This course is highly valuable. You can learn a lot about different critical aspects of LLMs and RAG. Before taking it, I used to wander through endless resources, most of which were, in fact, low quality. The course is fantastic, and I highly recommend it to everyone. One of the things I love about the course is that it’s not just a series of video lectures; it includes many code notebooks with detailed explanations, allowing you to learn by coding and engaging, which is the best approach. In order to create a good generative AI app with LLMs, a person should be knowledgeable about various topics, such as effective prompting, choosing the right tools, data collection and curation, working with various modalities, vector databases, query engines, building RAG systems for different needs, creating agents with tools like internet search, understanding various cloud and API providers, working with local LLMs, evaluation methods, deploying efficiently using techniques like quantization and caching, among many other related topics. This course covers ALL of them. Moreover, the support of creators have been great, I noticed a few minor issues in the code examples, which were fixed when I pointed them out! Read Less 5 star rating\n\nUnderstanding the basics of LLMs without math\n\nTiamiyu Hamzat\nTo be honest, this course is completely different from other courses on LLM I have seen out there. This course is fully packed with lots of knowledge, advanced techniques and skills to build a successful LLM project. I am glad I did not hesitate t... Read More To be honest, this course is completely different from other courses on LLM I have seen out there. This course is fully packed with lots of knowledge, advanced techniques and skills to build a successful LLM project. I am glad I did not hesitate to purchase this course. Read Less 5 star rating\n\ngreat course\n\nDanny Vaks\nRead Less 5 star rating\n\nThe most comprehensive LLM / AI engineering course out there\n\nCarlo Casorzo\nI am amazed about the thoroughness and clarity of this TowardsAI course. It really covers the whole spectrum of LLM engineering end-to-end, starting from the very basics and reaching a very deep level. 100% recommended I am amazed about the thoroughness and clarity of this TowardsAI course. It really covers the whole spectrum of LLM engineering end-to-end, starting from the very basics and reaching a very deep level. 100% recommended Read Less 5 star rating\n\nExceptional course with in-depth resources\n\nVitor Ramos\nThis course stands out for its exceptional structure and quality of references that truly deepen the learning experience. The materials are carefully curated and provide a comprehensive foundation that encourages further exploration of the topics ... Read More This course stands out for its exceptional structure and quality of references that truly deepen the learning experience. The materials are carefully curated and provide a comprehensive foundation that encourages further exploration of the topics covered. Each reference not only supports the lessons but also enriches understanding, making complex concepts accessible and engaging. The overall course design is well-organized, ensuring that learners can easily navigate through the content and achieve their learning goals. Highly recommended for anyone looking to expand their knowledge with quality resources. Read Less 5 star rating\n\nA must have book and training course for LLM Developers and Data Science Students\n\nBadshah Mukherjee\nI find the book and training videos a must-have for anyone interested in learning about LLMs and developing a career in them. I have recommended them to my students in Data Science and AI to accelerate their understanding and build MVPs. I find the book and training videos a must-have for anyone interested in learning about LLMs and developing a career in them. I have recommended them to my students in Data Science and AI to accelerate their understanding and build MVPs. Read Less 5 star rating\n\nTruly practical from engineering perspective\n\nVictor Palomares\nGreat tutorial. It is building concepts from the ground up. From an engineering perspective going through the code and running the examples helps to grasp a deep understanding. I find this is very practical and equips you with the tooling to face ... Read More Great tutorial. It is building concepts from the ground up. From an engineering perspective going through the code and running the examples helps to grasp a deep understanding. I find this is very practical and equips you with the tooling to face real world use cases. Read Less 5 star rating\n\nComplete and practical\n\nMikhail Rybalchenko\nI really enjoy the course. It's super comprehensive and strikes a good balance between theory and hands-on. It also way more affordable than many other options out there. What makes the course stand out is that it doesn't stop at the basics, it ac... Read More I really enjoy the course. It's super comprehensive and strikes a good balance between theory and hands-on. It also way more affordable than many other options out there. What makes the course stand out is that it doesn't stop at the basics, it actually goes into design, deployment and optimization. A great choice to master AI engineering. Read Less\n\nWho Is This Course For?\nThis certification is for software developers, machine learning engineers, data scientists and AI students transitioning into AI engineering The Developer Going All-In on AI: Ready to make AI your primary skill set. Build a portfolio, earn certification, and walk into high-demand LLM and AI engineering roles with proof you can deliver. The Engineer Leading AI at Their Company: You see AI transforming your industry. Gain the hands-on experience to lead initiatives, deploy real solutions, and drive innovation from the inside. The Developer With a Product Idea: You have an idea and the technical chops to build it. Turn it into a deployed, production-grade LLM application, all within 50+ hours of focused learning.\n\nCourse Curriculum\n\nCourse Introduction and Understanding LLMs (9 Lessons)\nFrom Beginner to Advanced LLM Developer | The Towards AI Academy FREE PREVIEW Course Introduction and Logistics FREE PREVIEW Syllabus In-Depth FREE PREVIEW How to use LLMs via API FREE PREVIEW An LLM Developer’s Role is to Address AI’s Weaknesses and Increase its Capabilities FREE PREVIEW Why Prompt Engineering, RAG, Tools, and Fine-tuning? FREE PREVIEW Understanding AI and Large Language Models without Math or Code Alien Intelligence Leads to Unintuitive Mistakes Course Tools Guide\n\nPart 1: Building our RAG AI Tutor - Using LLMs (10 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Introduction to Using LLMs To use a LLM or to not use it? Choosing your LLM Part 1: Open vs Closed Source and Key Comparison Metrics Choosing your LLM Part 2: Key Benchmarks and Leaderboards What is Prompting? Talking with AI Models... Prompting 101 What is Prompt Injection? Can you Hack a Prompt? Building our AI Tutor System Prompt. Introducing Prompt Injection and Hacking Evaluating and Iterating Prompts Quiz\n\nPart 1: Building our RAG AI Tutor - RAG Basics (6 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Using Basic RAG for Our Project What is RAG? RAG 101 Building your Knowledge Base for RAG Building a basic RAG pipeline from scratch Build an OpenAI GPT with our AI blog data Quiz\n\nPart 1: Building our RAG AI Tutor - RAG with Llamaindex (7 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Developing a RAG AI Tutor With LLamaIndex Basic RAG with LlamaIndex How vector DBs work and when to use one Using a Vector Database Improving Data Sources and Prompts RAG Evaluations Evaluating your RAG Pipeline Quiz\n\nPart 1: Building our RAG AI Tutor - Using other LLMs and Embedding Models (6 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Using Other LLMs and Embedding Models Security, Privacy & Cost; Comparing 5 key ways to access LLMs Using Llama 3.1 70B on Together.ai and comparing RAG performance Ollama Tutorial: Running Deepseek Distill Locally Multimodal LLMs and Their Role in RAG Pipelines How to Select the Right Embedding Model for Your Use Case? Quiz\n\nPart 1: Building our RAG AI Tutor - Collecting, Filtering and Cleaning Data (8 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Collecting, Filtering, and Cleaning Data for RAG and LLM Pipelines Scraping Data from Websites Scraping via API with Firecrawl Perplexity Web API Web Search API Structuring Your Data: OpenAI Structured JSON Outputs Parsing Data with LlamaParse Choosing Data Sources and Building our AI Tutor Dataset Quiz\n\nPart 1: Building our RAG AI Tutor - Advanced RAG (10 Lessons)\nPart 1: Section Overview: Building our RAG AI Tutor; Advanced RAG; How we Find and Use the Most Relevant Data! Larger Context Window; More Chunks LLM as a judge; Ranking Chunks Search with Metadata Filtering Advanced Search Techniques: From Keywords to Graphs Hybrid search Query Variation and Augmentation Re-Ranking What is Indexing? Indexing Methods for Vector Retrieval Advanced Retrieval Quiz\n\nPart 1: Building our RAG AI Tutor - Fine-Tuning (6 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Fine-Tuning Optimizing the model - inference and fine-tuning Fine-tuning 101 GPT4o-Mini Fine Tuning in our project Is fine-tuning an embedding model worth? When should you do it? Why? What is it? Fine-Tuning Embedding Models with LlamaIndex Quiz\n\nPart 1: Building our RAG AI Tutor - Expanded RAG Toolkit (10 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Expanded RAG Toolkit Non-Technical Skills for Effective LLM Development Adding Question Validation and Routing An Introduction to Reasoning Language Models Reinforcement Fine-Tuning for OpenAI Enabling Conversational Memory in LLMs Adding Speech with GPT-4o Audio Long Context LLMs vs. RAG Long Context LLMs & Context Caching vs RAG Graph ML and GraphRAG Quiz\n\nPart 1: Building our RAG AI Tutor - APIs, UI and Deployment (5 Lessons)\nPart 1: Section Overview: Building and Deploying the Final RAG Chatbot Bringing it all together: Building the final AI Tutor How to make an API? Building and Deploying a Gradio UI on Hugging Face Spaces Quick Tips for Improving LLM Apps Once in Production Quiz\n\nPart 2: Expanding Your Toolkit Beyond our AI Tutor - More LLM Capabilities and Useful AI Models (4 Lessons)\nPart 2 Intro; Introducing more tools, models & frameworks for LLM projects Part 2: Section Overview: More LLM Capabilities & Other Useful AI Models Image Generation (Diffusion) and Speech models Generating and Editing Images via the OpenAI API LLM Agents: LLM Pipelines and Tool Use for Complex Tasks Quiz\n\nPart 2: More LLM Frameworks and Tools (9 Lessons)\nPart 2: Section Overview: More LLM Frameworks and Tools More LLM framework options; LangChain vs. LlamaIndex vs. OpenAI Assistants LangChain Introduction 101 Access More AI Models with Hugging Face’s APIs Building Agents with OpenAI Assistants LangChain OpenGPT Extending LLM Capabilities with Anthropic's Model Context Protocol (MCP) Observability or tracing in production; Langsmith, Phoenix and Langfuse More APIs and tools Quiz\n\nPart 2: LLM Optimization (6 Lessons)\nPart 2: Section Overview: LLM Optimizations for Deployment Best tips for Pruning and Distillation (Minitron Paper) Model Distillation and Teacher-Student Models LLM Deployment Optimisation; Quantization, Pruning, Speculative Decoding Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP) Deploying an LLM Using Latitude.sh Quiz\n\nPart 3: LLM Ecosystem Economics; Choose the Right Niche and Business Strategy for your LLM Pipeline (9 Lessons)\nPart 3 Intro (optional); Deciding which LLM RAG project to build yourself What will drive Enterprise adoption of Generative AI? Who are the Generative AI Winners? How will Adoption Reshape the Economy? Impact of Large Language Models on Different Job Categories 175 LLM Project ideas; Choosing your industry, niche, primary function and target users What Makes a Defensible Product Built with Foundation LLMs? AI LLM/RAG deep dive; Perplexity LLM/RAG deep dive; Consensus AI/LLM Deep dive; Harvey AI Quiz\n\nPart 4: Project + Extra tools\nPart 4; Building Your Own advanced LLM + RAG Project to receive certification Project Submission AI Tutor - Ask any question! Staying Ahead of AI Developments Share your success and showcase your new skills! Show more\n\nCourse Highlights\n$1000 $349 92 Lessons Monthly Payment Plan Option\n\nRisk-Free Learning: 30-Day Money-Back Guarantee\nLLM development isn’t for everyone. If you explore the early part of the course and feel it’s not what you need, you can request a refund within 30 days. We’d rather you invest your time where it matters most. Start Risk-Free\n\nHow It Works\nProject-based learning designed for working professionals—self-paced with live instructor support. Self-Paced + Live Introductory Cohort Calls: Learn on your schedule with lifetime access. Join introductory cohort calls with instructors and fellow course takers. Learn by Building: Hands-on projects from day one. Build a production LLM system from scratch, not toy examples or follow-along tutorials. Active Discord Community: Get unstuck fast. Connect with fellow builders, share progress, and collaborate on projects in an active engineering community. Certificate Upon Completion: Prove you built and deployed production AI. Graduate with certification backed by two real systems—portfolio-ready proof you ship. Lifetime Access + Updates: All current content plus future updates as AI evolves. Your investment stays valuable. Money-Back Guarantee: 30-day full refund, no questions asked. Risk-free enrollment.\n\nCourse Prerequisite\nTo truly maximize the learning experience, a technical foundation is essential for this course due to the hands-on nature of the projects. Intermediate Python knowledge Basic knowledge of GitHub Necessary libraries for code implementations Compatible device to setup a coding environment At least 50 hours to gain the full benefit of the course Build Your First Scalable Product with LLMs, Prompting, RAG, Tool Use, and Fine-Tuning. $133/month for 3 months, or $349 one-time for the lowest total. Unlock Access for $349 Pay Monthly\n\nFAQ\nWill I get a certificate upon completion? Yes, you will receive a Towards AI certificate upon completion. What projects will I work on? You’ll work on building your own AI tutor, create RAG pipelines, and build your advanced LLM MVP. Each project is designed to solve real-world problems, ensuring you gain practical, hands-on experience. What are the course prerequisites? Intermediate Python, basic GitHub knowledge, and a device you can set up a coding environment on. No prior AI or LLM experience needed. When was this course created? Is it still up to date? The course was originally launched in 2025, but we update it every single week with new lessons, tools, and techniques as the AI landscape evolves. You’re not just buying a static course—you’re getting a living resource designed to keep you ahead. How is this course different from other AI courses? Unlike many theoretical courses, this one is fully hands-on, project-based, and focused on the skills top companies are hiring for right now. We guide you through every step, ensuring you not only understand the concepts but can also apply them immediately. How does this course compare to your \"Agentic AI Engineering\" course? The Agents course is a deep dive into building production-grade autonomous systems. Full Stack AI Engineering is broader. You build a complete LLM product from data collection to RAG, fine-tuning, deployment, and business positioning, with agents as one component of the stack. If Agents is about mastering autonomy, Full Stack is about mastering the full AI product lifecycle. Do you have a referral or affiliate program? Yes. Towards AI offers an Affiliate Program and Referral Program, enabling you to earn money (up to $70 per course & $180 for a bundle) and free access to our courses by promoting our top courses and the \"Building LLMs for Production\" eBook. Check the 'Affiliate' page linked in the header. Can I get a discount? Yes, there are three ways to receive a discount on our courses. If you're a student, we offer a 50% discount on all courses. Additionally, if you've previously purchased our book or another course, you're eligible for a discount. We also provide a bundle discount for groups of two or more people. For further details or to claim your discount, please email Louis-François at [email protected] for a follow-up. Can I take this course within my company? Yes! We offer both course bundles and custom training solutions tailored specifically for companies. For more information on company packages or to discuss a customized training plan, reach out to Louis at [email protected] .\n\nBrought to you by\nNEW Agentic AI Engineering Guide : The 6 mistakes breaking production agents and how to fix them.",
       "links": [
         {
           "text": "Unlock Lifetime Access for $349 (join 1000+ AI engineers)",
@@ -2036,13 +2036,13 @@
         },
         {
           "chunk_id": "tai-3d7f3bfa0c22e21ee0d7efe2",
-          "text": "Part 1: Building our RAG AI Tutor - Using LLMs (11 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Introduction to Using LLMs To use a LLM or to not use it? Choosing your LLM Part 1: Open vs Closed Source and Key Comparison Metrics Choosing your LLM Part 2: Key Benchmarks and Leaderboards Choosing your LLM Part 3: The Leading Open and Closed LLMs Today What is Prompting? Talking with AI Models... Prompting 101 What is Prompt Injection? Can you Hack a Prompt? Building our AI Tutor System Prompt. Introducing Prompt Injection and Hacking Evaluating and Iterating Prompts Quiz\n\nPart 1: Building our RAG AI Tutor - RAG Basics (6 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Using Basic RAG for Our Project What is RAG? RAG 101 Building your Knowledge Base for RAG Building a basic RAG pipeline from scratch Build an OpenAI GPT with our AI blog data Quiz\n\nPart 1: Building our RAG AI Tutor - RAG with Llamaindex (7 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Developing a RAG AI Tutor With LLamaIndex Basic RAG with LlamaIndex How vector DBs work and when to use one Using a Vector Database Improving Data Sources and Prompts RAG Evaluations Evaluating your RAG Pipeline Quiz\n\nPart 1: Building our RAG AI Tutor - Using other LLMs and Embedding Models (6 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Using Other LLMs and Embedding Models Security, Privacy & Cost; Comparing 5 key ways to access LLMs Using Llama 3.1 70B on Together.ai and comparing RAG performance Ollama Tutorial: Running Deepseek Distill Locally Multimodal LLMs and Their Role in RAG Pipelines How to Select the Right Embedding Model for Your Use Case? Quiz",
-          "heading": "Part 1: Building our RAG AI Tutor - Using LLMs (11 Lessons)",
+          "text": "Part 1: Building our RAG AI Tutor - Using LLMs (10 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Introduction to Using LLMs To use a LLM or to not use it? Choosing your LLM Part 1: Open vs Closed Source and Key Comparison Metrics Choosing your LLM Part 2: Key Benchmarks and Leaderboards What is Prompting? Talking with AI Models... Prompting 101 What is Prompt Injection? Can you Hack a Prompt? Building our AI Tutor System Prompt. Introducing Prompt Injection and Hacking Evaluating and Iterating Prompts Quiz\n\nPart 1: Building our RAG AI Tutor - RAG Basics (6 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Using Basic RAG for Our Project What is RAG? RAG 101 Building your Knowledge Base for RAG Building a basic RAG pipeline from scratch Build an OpenAI GPT with our AI blog data Quiz\n\nPart 1: Building our RAG AI Tutor - RAG with Llamaindex (7 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Developing a RAG AI Tutor With LLamaIndex Basic RAG with LlamaIndex How vector DBs work and when to use one Using a Vector Database Improving Data Sources and Prompts RAG Evaluations Evaluating your RAG Pipeline Quiz\n\nPart 1: Building our RAG AI Tutor - Using other LLMs and Embedding Models (6 Lessons)\nPart 1: Section Overview: Building Our RAG AI Tutor; Using Other LLMs and Embedding Models Security, Privacy & Cost; Comparing 5 key ways to access LLMs Using Llama 3.1 70B on Together.ai and comparing RAG performance Ollama Tutorial: Running Deepseek Distill Locally Multimodal LLMs and Their Role in RAG Pipelines How to Select the Right Embedding Model for Your Use Case? Quiz",
+          "heading": "Part 1: Building our RAG AI Tutor - Using LLMs (10 Lessons)",
           "index": 9,
           "evidence_spans": [
             {
-              "span_id": "span-87b5abe645ac3cd5893d5551",
-              "text": "Part 1: Building our RAG AI Tutor - Using LLMs (11 Lessons)"
+              "span_id": "span-1e9796ba1cd1c035ef3b9f72",
+              "text": "Part 1: Building our RAG AI Tutor - Using LLMs (10 Lessons)"
             },
             {
               "span_id": "span-7a3bf78eba37297b23243f03",
@@ -2059,10 +2059,6 @@
             {
               "span_id": "span-45fb4de976f310a9449fa7d7",
               "text": "Choosing your LLM Part 2: Key Benchmarks and Leaderboards"
-            },
-            {
-              "span_id": "span-d993aa45d6edcce4631e036f",
-              "text": "Choosing your LLM Part 3: The Leading Open and Closed LLMs Today"
             },
             {
               "span_id": "span-cab1b345787d843310d5ad0a",
@@ -2847,19 +2843,19 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
-      "content_sha256": "403056bec2783bea338b6529b8f53be252221bf677604178c65050679e062747",
-      "content_hash": "403056bec2783bea338b6529b8f53be252221bf677604178c65050679e062747",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
+      "content_sha256": "6cf314130aebb5400bf3b61b7dcb01d9126122e08bb776892594e236c44209f7",
+      "content_hash": "6cf314130aebb5400bf3b61b7dcb01d9126122e08bb776892594e236c44209f7",
       "authority": "official_academy",
       "status": "included",
       "retrieval_eligible": true,
       "http_status": 200,
-      "lastmod": "2026-08-13T16:36:00Z",
+      "lastmod": "2026-11-25T23:00:10Z",
       "sitemap_url": "https://academy.towardsai.net/sitemap.xml",
       "redirect_chain": [
         "https://academy.towardsai.net/courses/beginner-to-advanced-llm-dev"
       ],
-      "evidence_hash": "2ad9b663f69fbde1a9fe9f0f8a2c8394ff3fafbd61db16dfd78ac7454cc276da"
+      "evidence_hash": "95be991397fd8d8df0df7f2db8ae7fb561af45a6c52049460f372de3e7462334"
     },
     {
       "discovered_url": "https://academy.towardsai.net/courses/agent-engineering",
@@ -4439,7 +4435,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "77fbb9ce3cc4e38d02747631e1cb6ba852db591202daa6491b19150c98e4ba07",
       "content_hash": "77fbb9ce3cc4e38d02747631e1cb6ba852db591202daa6491b19150c98e4ba07",
       "authority": "official_academy",
@@ -4451,7 +4447,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/courses/agent-engineering"
       ],
-      "evidence_hash": "3e0ee310d3fde73b21573d612c9b44915795aa21cfbe85cdbec3b6dc9eac7790"
+      "evidence_hash": "5ea9f3acfbf1f63eddc9e03629e3dc8ab35b697a69d597cb59fff274c1a566f2"
     },
     {
       "discovered_url": "https://academy.towardsai.net/courses/llm-primer",
@@ -5165,7 +5161,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "ea0982643ddc081118e78a990fe1723b78b4ee141f233bc09bc83e6c50f90a28",
       "content_hash": "ea0982643ddc081118e78a990fe1723b78b4ee141f233bc09bc83e6c50f90a28",
       "authority": "official_academy",
@@ -5177,7 +5173,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/courses/llm-primer"
       ],
-      "evidence_hash": "f18a0aeca423e7b071c8362a09644ff17059c7bcf431da78dff33410fe429a64"
+      "evidence_hash": "8a313b81d7290fbf51f4dbed0705d7fc0a580d13e82be975cfb6cd6c4db77f4d"
     },
     {
       "discovered_url": "https://academy.towardsai.net/courses/python-for-genai",
@@ -6007,7 +6003,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "690732659c6db9a3c36d9935daf9803d4fac77f60de2ed9edefd0d4df7bf4e2c",
       "content_hash": "690732659c6db9a3c36d9935daf9803d4fac77f60de2ed9edefd0d4df7bf4e2c",
       "authority": "official_academy",
@@ -6019,7 +6015,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/courses/python-for-genai"
       ],
-      "evidence_hash": "87a8f0a8750617dd0e997e1732e0a2c79de33ea4b518b94b4d4f0325aae70d6a"
+      "evidence_hash": "199adc6a1656d33139ce1d25e78a479784246e7dc6718335d263d6ac98e1bdf7"
     },
     {
       "discovered_url": "https://academy.towardsai.net/bundles/tai-mentorship",
@@ -6845,7 +6841,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "24ab607523dfb53910e3cdce57b3414e19395784be382d6e742ed2a3c4402435",
       "content_hash": "24ab607523dfb53910e3cdce57b3414e19395784be382d6e742ed2a3c4402435",
       "authority": "official_academy",
@@ -6857,7 +6853,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/bundles/tai-mentorship"
       ],
-      "evidence_hash": "ae1e437aa1abe62b6b87b009b5e030c17b848d6cc781c6ebe80f085718983981"
+      "evidence_hash": "71b8e75475695fda5fdf49d7efb6b342fa8dc29bb79e89e72a5f198f5576edf5"
     },
     {
       "discovered_url": "https://academy.towardsai.net/courses/ai-business-professionals",
@@ -7830,7 +7826,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "e4aee1f4dbb47d19da1c487f95291782f42ec147ad6ca34a2aa717f990ac33ae",
       "content_hash": "e4aee1f4dbb47d19da1c487f95291782f42ec147ad6ca34a2aa717f990ac33ae",
       "authority": "official_academy",
@@ -7842,7 +7838,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/courses/ai-business-professionals"
       ],
-      "evidence_hash": "d90303a0f84b687c3eb2620fa2178191d8f873d6e37cfcfc611cf712c32ffa62"
+      "evidence_hash": "a9f4c3981df1567b2b53058e6e31c5b91485b9c4a22835f2bbef2dae28d84692"
     },
     {
       "discovered_url": "https://academy.towardsai.net/products/digital_downloads/agents-cheatsheet",
@@ -8099,7 +8095,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "5d48b33c53396e51aea4efaad2d54a38f308ae5a90792113d1fb5a8f7a963cfa",
       "content_hash": "5d48b33c53396e51aea4efaad2d54a38f308ae5a90792113d1fb5a8f7a963cfa",
       "authority": "official_academy",
@@ -8111,7 +8107,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/products/digital_downloads/agents-cheatsheet"
       ],
-      "evidence_hash": "11fa6e24e6346d553c19ca98e7328d283ec09a0d8d85cc790d8fbd6bac954d76"
+      "evidence_hash": "f3853ed8b121ed18e327187ceab83fe1db37135f405c86252cd3855033743871"
     },
     {
       "discovered_url": "https://academy.towardsai.net/products/digital_downloads/anti-slop-framework",
@@ -8272,7 +8268,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "fd9657a0e685c388a00e11933f1a996e0afab500f7c35c1afc153d1fbef7c245",
       "content_hash": "fd9657a0e685c388a00e11933f1a996e0afab500f7c35c1afc153d1fbef7c245",
       "authority": "official_academy",
@@ -8284,7 +8280,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/products/digital_downloads/anti-slop-framework"
       ],
-      "evidence_hash": "e3df5eee8eb78013416773996060b361ab32b597e163b4fe26c992e362378c24"
+      "evidence_hash": "586b915225ad4557e8b5ea3283873de47206893994a92ccbbc970f22330e794a"
     },
     {
       "discovered_url": "https://academy.towardsai.net/bundles/get-it-all",
@@ -8616,7 +8612,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "d194dc98ab2d94efbcba2d920aaaded5d459d89a3c4adbf3b0ff7db5ad33f902",
       "content_hash": "d194dc98ab2d94efbcba2d920aaaded5d459d89a3c4adbf3b0ff7db5ad33f902",
       "authority": "official_academy",
@@ -8628,7 +8624,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/bundles/get-it-all"
       ],
-      "evidence_hash": "9f633cdeed5495ceff1ae19a47073f346f370a4993ff64a0ee037265c6d5bd74"
+      "evidence_hash": "3dd8b292e83676f9d1fe4816d2d48df2d7c975398d92e7c3296f8c6f18c84729"
     },
     {
       "discovered_url": "https://academy.towardsai.net/courses/buildingllmsforproduction",
@@ -9869,7 +9865,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "e57d75ea753295f10240b50c56a038ddb826cf765887c9345c936686a33f98da",
       "content_hash": "e57d75ea753295f10240b50c56a038ddb826cf765887c9345c936686a33f98da",
       "authority": "official_academy",
@@ -9881,7 +9877,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/courses/buildingllmsforproduction"
       ],
-      "evidence_hash": "94db11f09f48a0c11dd30840ec57c4f08a8224195d6e60d1283ce18c53be1fc9"
+      "evidence_hash": "d16c88a030a781c4332fb5cfc2112c0adbe945188eb055509b4f5066b912f682"
     },
     {
       "discovered_url": "https://academy.towardsai.net/bundles/10-hour-crash-course-into-llm-developer-expert",
@@ -10218,7 +10214,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "2f52ed125e2b89c07de077e0b5e52394de45827717e898afa673e8e3d7a6c164",
       "content_hash": "2f52ed125e2b89c07de077e0b5e52394de45827717e898afa673e8e3d7a6c164",
       "authority": "official_academy",
@@ -10230,7 +10226,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/bundles/10-hour-crash-course-into-llm-developer-expert"
       ],
-      "evidence_hash": "3ad1d90ec03aa0bd9bc55041b959db96eb87bbc3ff3d6be7ad5c1488b071a5f7"
+      "evidence_hash": "499a93a43c307a01f0384febcdd729649848933b0b3485983fe19303931ada0a"
     },
     {
       "discovered_url": "https://academy.towardsai.net/bundles/from-coding-novice-to-advanced-llm-developer",
@@ -10686,7 +10682,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "ce9710a2e522e19675f07287fb0da2c5bcc806c139c1dbbc92ba4e21b09ee932",
       "content_hash": "ce9710a2e522e19675f07287fb0da2c5bcc806c139c1dbbc92ba4e21b09ee932",
       "authority": "official_academy",
@@ -10698,7 +10694,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/bundles/from-coding-novice-to-advanced-llm-developer"
       ],
-      "evidence_hash": "4a4b09f28471bd65b0b9b77d7ec20526f3a95df90a3b4c7a3afa41738542d1eb"
+      "evidence_hash": "02b1a2912eb919327a24f0d5799b79c75a9a04e58ebf64185c9014462caceaa6"
     },
     {
       "discovered_url": "https://academy.towardsai.net/pages/agent-engineering-free-preview",
@@ -10772,7 +10768,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "04e260a75ed8a909053af6e967dba21efb7f33c19f47baff29be5150362a4081",
       "content_hash": "04e260a75ed8a909053af6e967dba21efb7f33c19f47baff29be5150362a4081",
       "authority": "official_academy",
@@ -10784,7 +10780,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/pages/agent-engineering-free-preview"
       ],
-      "evidence_hash": "5e75a87149e2e4e2f5c2a7b6dba81f21c37aba94acb33a1fc671bf26a9a6b8c7"
+      "evidence_hash": "654bbd3358800ad4550e259d0af39aa39d4499d0818b7643cb64728a9e129815"
     },
     {
       "discovered_url": "https://academy.towardsai.net/pages/full-stack-ai-engineering-free-preview",
@@ -10839,7 +10835,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "8a226c428d794b56d366bec5279d254abc70f696a009826938161648c9160843",
       "content_hash": "8a226c428d794b56d366bec5279d254abc70f696a009826938161648c9160843",
       "authority": "official_academy",
@@ -10851,7 +10847,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/pages/full-stack-ai-engineering-free-preview"
       ],
-      "evidence_hash": "04ee3df9c9944eef2139754d2364469f60d205583ac4f5fd5b50c3c87f9b6ffa"
+      "evidence_hash": "af195fd11555450a4d52e82b21d286da60ebcf6fc68d45be8244ca85a1f46a3a"
     },
     {
       "discovered_url": "https://academy.towardsai.net/pages/agent-course-landing-page",
@@ -11983,7 +11979,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "42516887079c99f37040d1e1a18c0bc790e0c412ec4fc76de2dc49bbdb3375f6",
       "content_hash": "42516887079c99f37040d1e1a18c0bc790e0c412ec4fc76de2dc49bbdb3375f6",
       "authority": "official_academy",
@@ -11996,7 +11992,7 @@
         "https://academy.towardsai.net/pages/agent-course-landing-page"
       ],
       "excluded_reason": "legacy duplicate of the Agent Engineering course page",
-      "evidence_hash": "d1cda859a70b51887947b5e59493d2da79b4c2c5e4bdc2415703ff65703d46d1"
+      "evidence_hash": "376401e5dc17d152fdd85de730e5cc4f91700a63128b6e3bdfd24d38b4c62211"
     },
     {
       "discovered_url": "https://academy.towardsai.net/pages/towards-ai-insider",
@@ -12117,7 +12113,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "24c918273f0e5fffbb0266c57b529ab16031fef1d94bbd2933c85585dedd2196",
       "content_hash": "24c918273f0e5fffbb0266c57b529ab16031fef1d94bbd2933c85585dedd2196",
       "authority": "official_academy",
@@ -12130,7 +12126,7 @@
         "https://academy.towardsai.net/pages/towards-ai-insider"
       ],
       "excluded_reason": "unfinished template content",
-      "evidence_hash": "d7d414cdce98af387fa11144b282203e5394089a1df39905caa925818e9d749e"
+      "evidence_hash": "45726449c0ee919192be85978e192c2bc292fb92451e8928832c7d16814ca837"
     },
     {
       "discovered_url": "https://academy.towardsai.net/pages/agent-course-new-page-cro",
@@ -12831,7 +12827,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "98c1fd17fdcd9c45a7025bd85ad4582f2f1dd2a5aa288e31b55e4045920a364b",
       "content_hash": "98c1fd17fdcd9c45a7025bd85ad4582f2f1dd2a5aa288e31b55e4045920a364b",
       "authority": "official_academy",
@@ -12844,7 +12840,7 @@
         "https://academy.towardsai.net/pages/agent-course-new-page-cro"
       ],
       "excluded_reason": "alternate sales copy duplicates the Agent Engineering course page",
-      "evidence_hash": "809e75f00d0e0e586997ce8c54921b5bc3667609fe038e67abd1643e6525ad25"
+      "evidence_hash": "e797311b5d04dfbe49ade7e2b119a50a8d688d7d6df2ade093337761aedb4d71"
     },
     {
       "discovered_url": "https://academy.towardsai.net/pages/webinar",
@@ -12911,7 +12907,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "358d9e276a9ad3605453b7fcfbf3adc7718ec9993617616c7887f4fa02f1decd",
       "content_hash": "358d9e276a9ad3605453b7fcfbf3adc7718ec9993617616c7887f4fa02f1decd",
       "authority": "official_academy",
@@ -12924,7 +12920,7 @@
         "https://academy.towardsai.net/pages/webinar"
       ],
       "excluded_reason": "unfinished template content",
-      "evidence_hash": "58903b8bcddb5e32cbcbe9e5fa0a452e8c123fb8e75daf1c3eda08c25afbad58"
+      "evidence_hash": "02a562e237f9342b70fba0509d17753feed8c8f05421716d3d9b9739331893ef"
     },
     {
       "discovered_url": "https://academy.towardsai.net/pages/new-home-page",
@@ -13815,7 +13811,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "aab65325e9efc0be097f74a6f76a0611dfe3247e8920f4fccf3cef71e52edf18",
       "content_hash": "aab65325e9efc0be097f74a6f76a0611dfe3247e8920f4fccf3cef71e52edf18",
       "authority": "official_academy",
@@ -13828,7 +13824,7 @@
         "https://academy.towardsai.net/pages/new-home-page"
       ],
       "excluded_reason": "legacy duplicate of the Academy home page",
-      "evidence_hash": "829272681367362fd2740ab1ff1b84dcf9914416a84d8b7b3860968413616abf"
+      "evidence_hash": "18e0d54ba06b93b971f8d9c42802a5245554d8f44997de15c6a9ebb382f670d3"
     },
     {
       "discovered_url": "https://academy.towardsai.net/pages/landing-page-free-email-course",
@@ -13862,7 +13858,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "cb47c56ce8cd4d4c3e7aaf14fff58e3d55ee7b2ef0901f6c3538e9ae548cd535",
       "content_hash": "cb47c56ce8cd4d4c3e7aaf14fff58e3d55ee7b2ef0901f6c3538e9ae548cd535",
       "authority": "official_academy",
@@ -13875,7 +13871,7 @@
         "https://academy.towardsai.net/pages/landing-page-free-email-course"
       ],
       "excluded_reason": "unfinished template content",
-      "evidence_hash": "17d850d3c3426de207eb7fbd9476fc8f300474200d4a81d4c49821bca6fd709b"
+      "evidence_hash": "5b057e39ea4955f9cca76f6361f9c4e843623f8d5ee3c4a3bb40c86fc84598f3"
     },
     {
       "discovered_url": "https://academy.towardsai.net/pages/contact-us",
@@ -13966,7 +13962,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "7e9c30576db465aa1d258ad7552f2db9d5f7f71bdec84e9a2b09641a236c6cf6",
       "content_hash": "7e9c30576db465aa1d258ad7552f2db9d5f7f71bdec84e9a2b09641a236c6cf6",
       "authority": "official_academy",
@@ -13978,7 +13974,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/pages/contact-us"
       ],
-      "evidence_hash": "dc91977eadb81059be1766e4605c2910c93963ce30467cf96456321bd45dd9e5"
+      "evidence_hash": "9235c6c7a2c1ef7b9a4680025f27a110d447c21b181c61b6166e93307ae22e29"
     },
     {
       "discovered_url": "https://academy.towardsai.net/pages/about-us",
@@ -14280,7 +14276,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "15d2b0b9c5fc34fcfeef2328e227139b00ab69f7aec51355dc24addb758a90ae",
       "content_hash": "15d2b0b9c5fc34fcfeef2328e227139b00ab69f7aec51355dc24addb758a90ae",
       "authority": "official_academy",
@@ -14292,7 +14288,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/pages/about-us"
       ],
-      "evidence_hash": "91a6caf5513243a5576dcf757263ffd3767fe74cd4569ff44a5fb94ba6f6bef2"
+      "evidence_hash": "cf45cfdf7e589bcd7bbd2a84cf305a929663f99d313867932709f106d483b486"
     },
     {
       "discovered_url": "https://academy.towardsai.net/pages/affiliate",
@@ -14617,7 +14613,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "c86cf56daa5bf312134fb7db5b89b27048537cbdb24973714b1ad72bdb193359",
       "content_hash": "c86cf56daa5bf312134fb7db5b89b27048537cbdb24973714b1ad72bdb193359",
       "authority": "official_academy",
@@ -14629,7 +14625,7 @@
       "redirect_chain": [
         "https://academy.towardsai.net/pages/affiliate"
       ],
-      "evidence_hash": "8915779a48b68c32ec6c3d6c8c4a9aa1f7efb5662acf97dda30c3d7418f356e1"
+      "evidence_hash": "c4133aac97df206c790e23fa145ab92b4c9e168e0850c063a2be67f92c852b72"
     },
     {
       "discovered_url": "https://academy.towardsai.net/pages/choose-your-course",
@@ -14748,7 +14744,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "db5f355f9bd03a3d47a30ffc1639b476e66c803268c7bfd41f734161018893f4",
       "content_hash": "db5f355f9bd03a3d47a30ffc1639b476e66c803268c7bfd41f734161018893f4",
       "authority": "official_academy",
@@ -14761,7 +14757,7 @@
         "https://academy.towardsai.net/pages/choose-your-course"
       ],
       "excluded_reason": "legacy duplicate of the courses collection",
-      "evidence_hash": "f45a3abbea8468ac7e1178ebe8afa66c062aba64d3b9c66702b617570e6b04ce"
+      "evidence_hash": "1b43a646f17444beebd89e9a2b307c178b7f9055e509d5feb04adf2a29163323"
     },
     {
       "discovered_url": "https://academy.towardsai.net/pages/free-resources",
@@ -14978,7 +14974,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "03a45d19871c9a0cfeefa020d9ce6fc2f13c951dd4161cfe0d9bb0dbcc804bdd",
       "content_hash": "03a45d19871c9a0cfeefa020d9ce6fc2f13c951dd4161cfe0d9bb0dbcc804bdd",
       "authority": "official_academy",
@@ -14991,7 +14987,7 @@
         "https://academy.towardsai.net/pages/free-resources"
       ],
       "excluded_reason": "legacy resource summary conflicts with the current LLM Fundamentals offer",
-      "evidence_hash": "a156ba68d394e8141184ce8a7d99bacc39c07819170b738a759ea5d616f9e761"
+      "evidence_hash": "15ccb8282c3c88a01e416371c72c9edc90e4c41b8d3aa1a695e9db379589937f"
     },
     {
       "discovered_url": "https://www.amazon.com/s?k=Towards+AI+Building+LLMs+for+Production",
@@ -15015,7 +15011,7 @@
         }
       ],
       "chunks": [],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "b1d5a4e8b2325fdff3c88789efff963602b5367567bff80ddd8ab9db20418634",
       "content_hash": "b1d5a4e8b2325fdff3c88789efff963602b5367567bff80ddd8ab9db20418634",
       "authority": "curated_external",
@@ -15026,7 +15022,7 @@
       "lastmod": "",
       "sitemap_url": "manual_allowlist",
       "redirect_chain": [],
-      "evidence_hash": "52189d5d28c6ad7bbffa6583b0f0a11aa5549df11605b8e6391a26528dbc58ca"
+      "evidence_hash": "8567a5dcb655267f10e5fdad21f310e81a47ea8ab724793cdd5c15b4de64531a"
     },
     {
       "discovered_url": "https://www.youtube.com/channel/UCQNjFuhOJM1YqFTPY1Q_kYQ",
@@ -15050,7 +15046,7 @@
         }
       ],
       "chunks": [],
-      "fetched_at": "2026-11-23T21:11:21.351014+00:00",
+      "fetched_at": "2026-11-30T19:22:07.753047+00:00",
       "content_sha256": "0f599f6c1d60cc11b2fb6603f85def4a8eee7d202bdae240eede6dd704eb94e4",
       "content_hash": "0f599f6c1d60cc11b2fb6603f85def4a8eee7d202bdae240eede6dd704eb94e4",
       "authority": "curated_external",
@@ -15061,7 +15057,7 @@
       "lastmod": "",
       "sitemap_url": "manual_allowlist",
       "redirect_chain": [],
-      "evidence_hash": "958b3e4e75af4a80d5b6e416f5efe835bf21948f4e8b58fea54c666b7e3ad8a8"
+      "evidence_hash": "c261a88afdb7642b5985992e23766044639b5796c1dd2762a9253de103386d09"
     }
   ]
 }

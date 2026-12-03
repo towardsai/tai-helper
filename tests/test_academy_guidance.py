@@ -26,3 +26,8 @@ def test_expiry_and_unrelated_questions(monkeypatch):
         assert expected in answer
     for query in ["What is a discount factor in RL?", "Can you train our software developers to become AI engineers?"]:
         assert guide.guidance_answer(query) is None
+
+
+def test_full_stack_price_question_reaches_offer_catalog(monkeypatch):
+    monkeypatch.setattr(guide, "_refresh", lambda: None)
+    assert guide.guidance_answer("How much is the Full Stack AI Engineering course?") is None

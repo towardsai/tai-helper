@@ -296,3 +296,14 @@ def test_finder_reasks_an_open_question_after_a_typed_later_answer() -> None:
     assert re.search(dev["match"], "i am an expert i just want mentorships", re.IGNORECASE)
     assert "for (var index = 0; index < questions.length; index += 1)" in source
     assert "not (an? )?(expert|experienced|senior|professional)" in source
+
+
+def test_typed_finder_talk_is_flagged_and_never_shows_cannot_verify() -> None:
+    source = widget_source()
+    assert "advisor: Boolean(state.advisor && !/\\?\\s*$/.test(text))" in source
+    converse = function_body(source, "function converseFromFlow(typed)")
+    assert "state.advisor = true" in converse
+    assert "buildDecideDraft(flow.answers)" in converse
+    assert 'payload.status === "insufficient_evidence"' in source
+    reset = function_body(source, "function resetConversation()")
+    assert "state.advisor = false" in reset

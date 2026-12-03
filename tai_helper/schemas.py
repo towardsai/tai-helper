@@ -22,6 +22,9 @@ class HelperChatRequest(BaseModel):
     selectedPrompt: str = ""
     visitorId: str = ""
     threadId: str = ""
+    # Set by the widget for messages typed while choosing a course: the model
+    # replies in its own words around verbatim claims (see ADVISOR_INSTRUCTION).
+    advisor: bool = False
     history: list[ChatTurn] = Field(default_factory=list)
     context: HelperContext = Field(default_factory=HelperContext)
 

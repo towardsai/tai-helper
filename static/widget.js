@@ -42,7 +42,8 @@
     // Shown in the text box while the finder runs: typed questions get answered.
     "askPlaceholder": "Tap an option, or just tell me about yourself",
     // Typed text during the finder goes to the model; if it cannot reply, this
-    // line plus the next unanswered question (as plain text, no buttons) follows.
+    // line plus the pre-written recommendation (goal known) or the next missing
+    // question as plain text (never buttons) follows.
     "typedFallback": "Thanks, that helps.",
     "questions": [
       {
@@ -697,7 +698,9 @@
     return state.pinned.concat(room ? prior.slice(-room) : []);
   }
 
-  function send(text, selectedPrompt, after) {
+  // onUnanswered (optional): called instead of showing "I couldn't verify…"
+  // when the server has no supported answer.
+  function send(text, selectedPrompt, after, onUnanswered) {
     text = safeString(text).trim();
     if (!text || state.streaming) return;
     var result = null;
@@ -717,6 +720,9 @@
         selectedPrompt: selectedPrompt || "",
         visitorId: state.visitorId,
         threadId: state.threadId,
+        // Typed course-choice talk gets a reply in the model's own words; a
+        // direct question ("…?") keeps the strict, question-checked path.
+        advisor: Boolean(state.advisor && !/\?\s*$/.test(text)),
         history: historyForRequest(),
         context: contextPayload(),
       }),
@@ -742,6 +748,12 @@
         if (generation !== state.generation) return;
         result = payload;
         state.threadId = payload.threadId || state.threadId;
+        if (onUnanswered && payload.status === "insufficient_evidence") {
+          loading.parentNode.removeChild(loading);
+          state.firstMessageSent = true;
+          onUnanswered();
+          return;
+        }
         loading.classList.remove("empty");
         loading.removeAttribute("aria-label");
         loading.innerHTML = renderMarkdown(payload.answer || "I could not answer that.");
@@ -1009,15 +1021,20 @@
         : "I know enough to recommend a course; I'll answer what you say directly.",
     });
     state.flow = null;
+    state.advisor = true;
     state.firstMessageSent = true;
     prompts.classList.add("hidden");
-    send(typed, DECIDE_FLOW.starter, function (payload) {
-      var replied = payload && (payload.status === "answered" || payload.status === "clarify");
-      if (!replied && missing.length) {
-        // The model could not answer: still move the conversation on, in words.
+    send(typed, DECIDE_FLOW.starter, showInput, function () {
+      // The model had nothing it could support: never "I couldn't verify",
+      // move on in words with what the visitor already told us.
+      if (flow.answers.goal) {
+        var draft = buildDecideDraft(flow.answers);
+        appendMessage("assistant", DECIDE_FLOW.typedFallback + " " + draft.text);
+        state.messages.push({ role: "assistant", content: draft.text });
+      } else if (missing.length) {
         appendMessage("assistant", DECIDE_FLOW.typedFallback + " " + missing[0].ask);
+        state.messages.push({ role: "assistant", content: missing[0].ask });
       }
-      showInput();
     });
   }
 
@@ -1054,6 +1071,7 @@
     state.firstMessageSent = false;
     state.selectedPrompt = "";
     state.flow = null;
+    state.advisor = false;
     state.pinned = [];
     Array.prototype.forEach.call(msgs.querySelectorAll(".msg, .choices"), function (node) {
       node.parentNode.removeChild(node);

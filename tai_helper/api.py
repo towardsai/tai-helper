@@ -146,6 +146,8 @@ def _check_rate_limits(request: Request, payload: HelperChatRequest) -> None:
         )
 
 
+DECIDE_STARTER = "I want help deciding which course to take."
+
 def _history_text(payload: HelperChatRequest) -> list[str]:
     return [turn.content for turn in payload.history[-settings.max_history_turns :]]
 
@@ -375,10 +377,13 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
     error_message = ""
     response_status = "insufficient_evidence"
 
+    # A visitor typing inside "Help me decide" gets a model reply in their own
+    # terms (Louis, 2026-12-03), not canned guidance or the off-topic refusal.
+    advisor = payload.advisor and bool(payload.history)
     try:
         guide = (
             None
-            if coverage_intent(query)
+            if coverage_intent(query) or advisor
             else await asyncio.to_thread(
                 guidance_answer, query, _user_history_text(payload)
             )
@@ -397,13 +402,14 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
             answer, topic = program
             sources = [{"title": "Towards AI program FAQ", "url": f"{FAQ_URL}#{topic}", "kind": "program_faq"}]
             response_status = "answered"
-        elif not in_scope(query, _history_text(payload)):
+        elif not advisor and not in_scope(query, _history_text(payload)):
             answer = _out_of_scope_answer()
             response_status = "out_of_scope"
         else:
-            selected_pages = retrieve(
-                _retrieval_query(payload), current_url=payload.context.url
-            )
+            retrieval_text = _retrieval_query(payload)
+            if advisor:
+                retrieval_text = " ".join([retrieval_text, *_user_history_text(payload)])
+            selected_pages = retrieve(retrieval_text, current_url=payload.context.url)
             if not selected_pages:
                 answer = _insufficient_evidence_answer()
             else:
@@ -417,6 +423,7 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
                         for turn in payload.history[-settings.max_history_turns :]
                     ],
                     selected_pages=selected_pages,
+                    advisor=advisor,
                 )
                 retrieval_query = _retrieval_query(payload)
                 target_offer_ids = evidence_offer_ids_for_query(retrieval_query)
@@ -437,7 +444,9 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
                         llm.generate_grounded_answer,
                         prompt,
                         selected_pages,
-                        query=_grounding_query(payload, query),
+                        # The advisor reply recommends; claims only need
+                        # to be verbatim, not to answer a narrow question.
+                        query="" if advisor else _grounding_query(payload, query),
                         target_offer_ids=target_offer_ids,
                     )
                 usage = grounded.usage
@@ -456,7 +465,7 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
                         ]
                     )
                 else:
-                    if not payload.history and query == "I want help deciding which course to take.":
+                    if not payload.history and query == DECIDE_STARTER:
                         # This starter supplies no goals or experience. Asking
                         # for those makes no factual claim and needs no citation.
                         answer = (

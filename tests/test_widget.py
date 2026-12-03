@@ -1,11 +1,58 @@
 from __future__ import annotations
 
+import json
+import re
+from itertools import product
+from urllib.parse import urlparse
+
+import pytest
+
 from tai_helper.api import CONTACT_FORM_URL
 from tai_helper.settings import repo_root
 
+WIDGET = repo_root() / "static" / "widget.js"
+
+
+def widget_source() -> str:
+    return WIDGET.read_text()
+
+
+def function_body(source: str, signature: str) -> str:
+    body = source[source.index(signature) :]
+    return body[: body.index("\n  }\n")]
+
+
+def decide_flow() -> dict:
+    """Parse the DECIDE_FLOW block: strict JSON apart from whole-line comments."""
+
+    source = widget_source()
+    block = source[
+        source.index("// DECIDE_FLOW_START") : source.index("// DECIDE_FLOW_END")
+    ]
+    block = block[block.index("{") : block.rindex("}") + 1]
+    lines = [line for line in block.splitlines() if not line.strip().startswith("//")]
+    return json.loads("\n".join(lines))
+
+
+def flow_texts(flow: dict) -> list[str]:
+    texts: list[str] = []
+
+    def walk(value) -> None:
+        if isinstance(value, str):
+            texts.append(value)
+        elif isinstance(value, dict):
+            for item in value.values():
+                walk(item)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+
+    walk(flow)
+    return texts
+
 
 def test_widget_network_failures_keep_a_clickable_contact_handoff() -> None:
-    source = (repo_root() / "static" / "widget.js").read_text()
+    source = widget_source()
 
     assert f'var contactFormUrl = "{CONTACT_FORM_URL}";' in source
     assert "contactLinkMarkdown" in source
@@ -15,7 +62,7 @@ def test_widget_network_failures_keep_a_clickable_contact_handoff() -> None:
 
 
 def test_widget_offers_a_reset_control_beside_minimize() -> None:
-    source = (repo_root() / "static" / "widget.js").read_text()
+    source = widget_source()
 
     reset_index = source.index("data-reset")
     close_index = source.index("data-close aria-label='Minimize helper'")
@@ -26,14 +73,16 @@ def test_widget_offers_a_reset_control_beside_minimize() -> None:
 
 
 def test_widget_reset_clears_the_whole_conversation() -> None:
-    source = (repo_root() / "static" / "widget.js").read_text()
-    body = source[source.index("function resetConversation()") :]
-    body = body[: body.index("\n  }\n")]
+    body = function_body(widget_source(), "function resetConversation()")
 
     assert 'state.threadId = ""' in body
     assert "state.messages = []" in body
     assert "state.firstMessageSent = false" in body
-    assert 'msgs.querySelectorAll(".msg")' in body
+    # the course finder's progress, answer chips and pinned profile go too
+    assert "state.flow = null" in body
+    assert "state.pinned = []" in body
+    assert 'msgs.querySelectorAll(".msg, .choices")' in body
+    assert 'hello.classList.remove("hidden")' in body
     assert 'prompts.classList.remove("hidden")' in body
     assert "renderPrompts()" in body
     assert "setBusy(false)" in body
@@ -43,10 +92,150 @@ def test_widget_reset_discards_replies_from_the_previous_conversation() -> None:
     """A reply still in flight when the visitor resets must not land in the new
     conversation, or a stale answer would appear under a fresh question."""
 
-    source = (repo_root() / "static" / "widget.js").read_text()
+    source = widget_source()
 
     assert "generation: 0," in source
     assert "state.generation += 1;" in source
     assert "var generation = state.generation;" in source
     # every fetch callback must bail out when the conversation moved on
     assert source.count("if (generation !== state.generation) return;") == 3
+
+
+def test_widget_uses_the_course_tutor_skin() -> None:
+    """Same look as the Thinkific course tutor (thinkific-tutor-api PR #6)."""
+
+    source = widget_source()
+
+    for token in (
+        "--brand:#3d47a3",
+        "--brand-2:#5662d6",
+        "--brand-deep:#2a3180",
+        "'Source Sans Pro'",
+        "border-radius:20px",
+        "@keyframes ring",
+        "@keyframes pop",
+        "@keyframes blink",
+        "prefers-reduced-motion:reduce",
+        "@media(max-width:520px)",
+        "class='hello'",
+        "class='dot'",
+        "class='foot'",
+    ):
+        assert token in source, token
+    # helper labels and hooks stay
+    assert "aria-label='Ask the helper'" in source
+    assert "Towards AI Helper" in source
+    for hook in ("data-wrap", "data-bubble", "data-panel", "data-subtitle", "data-msgs",
+                 "data-prompts", "data-form", "data-input", "data-send"):
+        assert hook in source, hook
+    # pending replies show animated typing dots instead of "Thinking..."
+    assert "Thinking..." not in source
+    assert "<i></i><i></i><i></i>" in source
+
+
+def test_decide_flow_starter_is_a_forced_prompt() -> None:
+    notes = json.loads((repo_root() / "data" / "assistant_notes.json").read_text())
+
+    assert decide_flow()["starter"] in notes["forced_prompts"]
+
+
+def test_decide_flow_runs_without_any_request() -> None:
+    """The questions and the draft are pre-written: no model call until the
+    visitor asks a follow-up."""
+
+    source = widget_source()
+    start = source.index("// ---- \"Help me decide\" course finder")
+    end = source.index("function startStarter(")
+    assert "fetch(" not in source[start:end]
+    assert "send(" not in source[start:end]
+    starter = function_body(source, "function startStarter(text)")
+    assert "startDecideFlow()" in starter
+    # typed "Something else" answers stay local too
+    submit = source[source.index('form.addEventListener("submit"') :]
+    submit = submit[: submit.index("\n  });\n")]
+    assert submit.index("answerQuestion(") < submit.index("send(")
+
+
+def test_decide_flow_followups_carry_the_visitor_profile() -> None:
+    source = widget_source()
+
+    history = function_body(source, "function historyForRequest()")
+    assert "state.pinned.concat(" in history
+    assert "8 - state.pinned.length" in history
+    assert "history: historyForRequest()," in source
+    finish = function_body(source, "function finishDecideFlow()")
+    assert "state.pinned = [" in finish
+    assert "DECIDE_FLOW.starter" in finish
+    assert "draft.text" in finish
+    assert "state.firstMessageSent = true" in finish
+
+
+def test_decide_flow_questions_offer_chips_and_a_typed_answer() -> None:
+    flow = decide_flow()
+
+    ids = [question["id"] for question in flow["questions"]]
+    assert ids == ["background", "goal", "learning"]
+    assert flow["otherLabel"]
+    for question in flow["questions"]:
+        assert len(question["options"]) >= 2
+        assert question["otherPlaceholder"]
+        assert len({option["id"] for option in question["options"]}) == len(question["options"])
+        assert "other" not in {option["id"] for option in question["options"]}
+
+
+def test_decide_flow_covers_every_background_and_goal() -> None:
+    flow = decide_flow()
+    questions = {question["id"]: question for question in flow["questions"]}
+    backgrounds = [option["id"] for option in questions["background"]["options"]]
+    goals = [option["id"] for option in questions["goal"]["options"]]
+    recommendations = flow["recommendations"]
+
+    for background, goal in product(backgrounds, goals):
+        key = f"{background}:{goal}"
+        assert key in recommendations or f"*:{goal}" in recommendations, key
+    for key in recommendations:
+        background, goal = key.split(":")
+        assert background == "*" or background in backgrounds, key
+        assert goal in goals, key
+
+
+@pytest.mark.parametrize("background", ["python", "dev", "*"])
+def test_decide_flow_never_sends_coders_to_the_python_course(background: str) -> None:
+    """Beginner Python (alone or in a bundle) is only for people new to coding
+    or new to Python."""
+
+    flow = decide_flow()
+    python_paths = {"PY", "BNOV", "BALL"}
+    for key, rec in flow["recommendations"].items():
+        if key.split(":")[0] != background:
+            continue
+        picked = {pick["course"] for pick in rec["picks"]}
+        linked = set(re.findall(r"\{\{([A-Z]+)\}\}", rec.get("extra", "")))
+        assert not (picked | linked) & python_paths, key
+    assert not set(re.findall(r"\{\{([A-Z]+)\}\}", flow["mentorNote"])) & python_paths
+
+
+def test_decide_flow_has_no_prices_discounts_or_dates() -> None:
+    banned = re.compile(r"[$€£]\s?\d|\d\s?%|\b20\d\d\b|\bsave\b|\boff\b", re.IGNORECASE)
+    for text in flow_texts(decide_flow()):
+        assert not banned.search(text), text
+
+
+def test_decide_flow_links_resolve_to_catalogued_towardsai_pages() -> None:
+    flow = decide_flow()
+    courses = flow["courses"]
+    pages = json.loads((repo_root() / "data" / "towardsai_com_pages.json").read_text())
+    pages = pages["pages"] if isinstance(pages, dict) else pages
+    catalogued = {page.get("url") for page in pages if isinstance(page, dict)}
+
+    for key, course in courses.items():
+        parsed = urlparse(course["url"])
+        assert parsed.scheme == "https" and parsed.netloc == "towardsai.com", key
+        assert course["url"] in catalogued, course["url"]
+    for text in flow_texts(flow):
+        for key in re.findall(r"\{\{([A-Z]+)\}\}", text):
+            assert key in courses, key
+    for rec in flow["recommendations"].values():
+        for pick in rec["picks"]:
+            assert pick["course"] in courses
+            assert pick["why"].strip()

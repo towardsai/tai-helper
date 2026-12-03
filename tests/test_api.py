@@ -625,6 +625,88 @@ def test_short_referential_followup_uses_only_last_substantive_user_turn(
     assert_contact_handoff(response.json())
 
 
+def course_finder_history() -> list[dict[str, str]]:
+    """The pinned turns static/widget.js sends after its client-side course finder."""
+
+    return [
+        {"role": "user", "content": FIRST_PROMPT},
+        {
+            "role": "assistant",
+            "content": "To recommend a course, I asked about your coding background, "
+            "your main goal and how you like to learn.",
+        },
+        {
+            "role": "user",
+            "content": "About me: coding background: Experienced developer or ML engineer; "
+            "main goal: Build AI agents; how I like to learn: Self-paced course. "
+            "I'm considering Agent Engineering.",
+        },
+        {
+            "role": "assistant",
+            "content": "**Best fit for you:** [**Agent Engineering**]"
+            "(https://towardsai.com/academy/agent-engineering/)\n\nMade for engineers.",
+        },
+    ]
+
+
+def test_course_finder_history_reaches_the_model_on_the_first_typed_question(
+    monkeypatch,
+) -> None:
+    """The widget asks its questions without the API, so the first request the
+    API sees is a typed follow-up. The pinned profile must let it through and
+    reach the prompt."""
+
+    reset_limiters()
+    prompts: list[str] = []
+
+    def fake_build_prompt(**kwargs):
+        prompts.append(json.dumps(kwargs["history"]))
+        return "prompt"
+
+    monkeypatch.setattr(api, "retrieve", lambda *_args, **_kwargs: [{"url": PUBLIC_URL}])
+    monkeypatch.setattr(api.llm, "build_prompt", fake_build_prompt)
+    monkeypatch.setattr(api.llm, "extract_mentorship_course_access", lambda *a, **k: None)
+    monkeypatch.setattr(
+        api.llm, "extract_enterprise_software_to_ai_engineer", lambda *a, **k: None
+    )
+    monkeypatch.setattr(
+        api.llm,
+        "generate_grounded_answer",
+        lambda *a, **k: GroundingResult(valid=True, status="not_found"),
+    )
+    request_payload = payload(query="Which projects will I build in the course?")
+    request_payload["history"] = course_finder_history()
+
+    response = client.post("/api/helper/chat", json=request_payload, headers=HEADERS)
+
+    assert response.status_code == 200
+    assert prompts, "the follow-up must reach the model"
+    assert "Build AI agents" in prompts[0]
+    assert "Best fit for you" in prompts[0]
+
+
+def test_short_followup_after_course_finder_retrieves_the_considered_course(
+    monkeypatch,
+) -> None:
+    reset_limiters()
+    captured: list[str] = []
+
+    def fake_retrieve(retrieval_query: str, **_kwargs):
+        captured.append(retrieval_query)
+        return []
+
+    monkeypatch.setattr(api, "retrieve", fake_retrieve)
+    request_payload = payload(query="What are the prerequisites for it?")
+    request_payload["history"] = course_finder_history()
+
+    response = client.post("/api/helper/chat", json=request_payload, headers=HEADERS)
+
+    assert response.status_code == 200
+    assert captured and "I'm considering Agent Engineering." in captured[0]
+    # the assistant's draft is never used as a retrieval referent
+    assert "Best fit for you" not in captured[0]
+
+
 def test_direct_contact_requests_bypass_retrieval_and_model(monkeypatch) -> None:
     reset_limiters()
 

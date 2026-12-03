@@ -103,6 +103,18 @@ returns to the starter prompts, and the minimize button. Resetting also discards
 any reply still in flight, so a late answer from the previous thread cannot
 appear under a new question.
 
+The "I want help deciding which course to take." starter runs a course finder
+entirely in the browser: two or three tap-to-answer questions (coding
+background, main goal, how they like to learn, each with a typed "Something
+else"), then a pre-written recommendation for that profile. No model call happens
+until the visitor types a follow-up; that request carries the starter, the
+visitor's answers and the recommendation as pinned `history`, so the API accepts
+it and the model knows who it is talking to. Questions, course links and the
+profile-to-course mapping live in the commented `DECIDE_FLOW` block at the top of
+`static/widget.js`; `tests/test_widget.py` checks every combination resolves,
+links point to catalogued pages, no prices or dates appear, and Beginner Python
+is only recommended to people new to coding or Python.
+
 The `.net` website redirects to `.com` before page JavaScript runs, so installing
 the snippet only on `.net` will not make the helper appear on `.com`.
 

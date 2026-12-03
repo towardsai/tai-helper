@@ -206,6 +206,65 @@ generation fails validation, the API returns no sources and directs the visitor
 to the canonical [Towards AI contact form](https://towardsai.com/academy/contact/#contact)
 instead of guessing.
 
+## Course Syllabus
+
+Course pages describe what a course promises, not every tool it uses, so a
+question such as "does Agent Engineering cover LangChain?" used to abstain.
+`data/course_syllabus.json` fills that gap. For each course it records the
+public module and lesson titles and which tools, frameworks and topics the
+course covers, each with where it appears. The helper retrieves it as evidence
+of kind `course_syllabus` and cites the course page's curriculum section, for
+example `https://towardsai.com/academy/agent-engineering/#curriculum`.
+
+What counts as coverage, by design:
+
+- **Covers**: a public lesson or module title names it, the course page's own
+  "what you build" copy names it, or course code really uses it (an import or a
+  declared dependency). A passing mention in lesson prose does not count.
+- **Mentioned in passing**: a framework appears in lesson text but not in the
+  curriculum or the code. The syllabus says exactly that.
+- **Not mentioned**: a commonly asked framework appears nowhere in the course
+  material. This is only stated for courses whose material was scanned
+  (Agent Engineering, Full Stack AI Engineering, Beginner Python); for the
+  others the helper abstains rather than infer an absence from a title list.
+- A few hand-written notes (in `CURATED_NOTES` in the script) answer the
+  questions visitors actually ask, such as how Agent Engineering uses LangChain.
+  A note is dropped automatically if the scan stops finding the tools it names.
+
+Coverage questions skip the shared course-choice guidance and boost the
+syllabus line that names the requested tool. The validator still requires the
+quoted span to name that tool or topic; only framing words such as "cover",
+"teach" or "use" are not required to appear in the quote.
+
+The file is **public**: it holds only curriculum-level facts (titles, tool and
+topic names), never lesson bodies. Course material is scanned locally for names
+and nothing from it is written out. Regenerate it after a course changes:
+
+```bash
+gh repo clone towardsai/agentic-ai-engineering-course /tmp/ae -- --depth 1
+gh repo clone towardsai/agent-course-notebooks /tmp/ae-nb -- --depth 1
+gh repo clone towardsai/course-full-stack-ai-engineering /tmp/fs -- --depth 1
+gh repo clone towardsai/ai-tutor-rag-system /tmp/fs-nb -- --depth 1
+gh repo clone towardsai/course-python-primer /tmp/py -- --depth 1
+uv run python scripts/build_course_syllabus.py \
+  --source agent-engineering=/tmp/ae/lessons \
+  --source agent-engineering=/tmp/ae-nb/notebooks \
+  --source full-stack-ai-engineering=/tmp/fs \
+  --source full-stack-ai-engineering=/tmp/fs-nb/notebooks \
+  --source python-for-ai-engineering=/tmp/py/lessons
+```
+
+With `HF_TOKEN` set (read access to the private
+`towardsai-tutors/ai-tutor-vector-db` dataset), the script also scans
+`thinkific/lessons.jsonl`; `--lessons-jsonl PATH` reads a local copy instead.
+Review the diff of the generated sentences before committing.
+
+A course's syllabus is served only while its canonical towardsai.com page is
+fresh evidence, and only while the file is younger than
+`HELPER_SYLLABUS_MAX_AGE_DAYS` (180 by default). `/healthz` reports the
+countdown under `syllabus`, and the keepalive fails when fewer than 21 days
+remain.
+
 ## Monitoring
 
 `GET /healthz` reports liveness and evidence-catalog freshness together:

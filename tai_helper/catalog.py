@@ -88,6 +88,9 @@ EVIDENCE_AUTHORITIES = {
 }
 MAX_FUTURE_SKEW_SECONDS = 5 * 60
 MAX_EVIDENCE_SPAN_CHARS = 320
+SYLLABUS_FILE = "course_syllabus.json"
+SYLLABUS_KIND = "course_syllabus"
+SAFE_CHUNK_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$")
 GENERIC_RETRIEVAL_TERMS = {
     "access",
     "academy",
@@ -120,6 +123,19 @@ GENERIC_RETRIEVAL_TERMS = {
     "towards",
     "training",
     "true",
+    # Coverage-question verbs ("which course teaches RAG?"). Syllabus chunks
+    # say "covers"; the tool or topic is what must match.
+    "cover",
+    "covered",
+    "covering",
+    "teach",
+    "teache",
+    "teaching",
+    "taught",
+    "use",
+    "used",
+    "using",
+    "mention",
     "zero",
     "one",
     "two",
@@ -501,6 +517,75 @@ def freshness() -> dict[str, Any]:
             else None
         ),
         "fresh": evidence_pages > 0,
+    }
+
+
+COVERAGE_VERB_RE = re.compile(
+    r"\b(?:cover(?:s|ed|ing)?|teach(?:es|ing)?|taught|use[sd]?|using|"
+    r"mention(?:s|ed)?|include[sd]?|go(?:es)? (?:into|over)|is there|are there)\b",
+    re.IGNORECASE,
+)
+# Names too generic to signal a coverage question on their own.
+_GENERIC_COVERAGE_NAMES = frozenset({"python", "ai agents"})
+
+
+@lru_cache(maxsize=4)
+def _coverage_name_patterns(
+    signature: tuple[str, int, int],
+) -> tuple[re.Pattern[str], ...]:
+    _generated_at, courses = _syllabus_cached(signature)
+    names: set[str] = set()
+    for course in courses:
+        for key in ("tools", "topics"):
+            names.update(
+                str(item.get("name", ""))
+                for item in course.get(key, [])
+                if isinstance(item, dict)
+            )
+        for key in ("mentioned_in_passing", "not_mentioned"):
+            names.update(str(name) for name in course.get(key, []))
+    patterns = []
+    for name in sorted(names):
+        name = name.removeprefix("the ").strip()
+        if not name or name.casefold() in _GENERIC_COVERAGE_NAMES:
+            continue
+        patterns.append(re.compile(rf"(?<!\w){re.escape(name)}(?!\w)", re.IGNORECASE))
+    return tuple(patterns)
+
+
+def coverage_names(text: str) -> tuple[re.Pattern[str], ...]:
+    """Return syllabus tool/topic names asked about in a coverage question."""
+
+    if not COVERAGE_VERB_RE.search(text):
+        return ()
+    patterns = _coverage_name_patterns(_catalog_signature(SYLLABUS_FILE))
+    return tuple(pattern for pattern in patterns if pattern.search(text))
+
+
+def coverage_intent(text: str) -> bool:
+    """True for "does a course cover/teach/use <tool or topic>?" questions.
+
+    These are answered from the course syllabus rather than the shared
+    course-choice guidance, which would answer a different question.
+    """
+
+    return bool(coverage_names(text))
+
+
+def syllabus_freshness() -> dict[str, Any]:
+    """Report the course syllabus age; past its window coverage answers abstain."""
+
+    max_age_days = max(settings.syllabus_max_age_days, 0)
+    age_days = _syllabus_age_days()
+    served = {str(chunk["offer_id"]) for chunk in syllabus_chunks()}
+    return {
+        "courses": len(served),
+        "maxAgeDays": max_age_days,
+        "ageDays": round(age_days, 2) if age_days is not None else None,
+        "expiresInDays": (
+            round(max_age_days - age_days, 2) if age_days is not None else None
+        ),
+        "fresh": bool(served),
     }
 
 
@@ -1123,9 +1208,141 @@ def source_for_url(url: str) -> dict[str, Any] | None:
     return None
 
 
+@lru_cache(maxsize=4)
+def _syllabus_cached(
+    signature: tuple[str, int, int],
+) -> tuple[datetime | None, tuple[dict[str, Any], ...]]:
+    """Load data/course_syllabus.json, keeping only well-formed course entries.
+
+    Every evidence span must be short and occur verbatim in its chunk, exactly
+    like scraped pages, so the grounding validator treats both the same way.
+    """
+
+    path = repo_root() / "data" / signature[0]
+    try:
+        payload = json.loads(path.read_text())
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return None, ()
+    if not isinstance(payload, dict) or not isinstance(payload.get("courses"), list):
+        return None, ()
+    courses = []
+    for course in payload["courses"]:
+        if not isinstance(course, dict):
+            continue
+        citation = urlparse(str(course.get("citation_url", "")))
+        raw_chunks = course.get("chunks")
+        valid = (
+            bool(str(course.get("offer_id", "")).strip())
+            and citation.scheme == "https"
+            and citation.hostname == "towardsai.com"
+            and isinstance(raw_chunks, list)
+            and bool(raw_chunks)
+            and all(
+                isinstance(chunk, dict)
+                and SAFE_CHUNK_ID_RE.fullmatch(str(chunk.get("chunk_id", "")))
+                and isinstance(chunk.get("evidence_spans"), list)
+                and bool(chunk["evidence_spans"])
+                and all(
+                    isinstance(span, dict)
+                    and SAFE_CHUNK_ID_RE.fullmatch(str(span.get("span_id", "")))
+                    and 0
+                    < len(SPACE_RE.sub(" ", str(span.get("text", ""))).strip())
+                    <= MAX_EVIDENCE_SPAN_CHARS
+                    and SPACE_RE.sub(" ", str(span["text"])).strip()
+                    in SPACE_RE.sub(" ", str(chunk.get("text", ""))).strip()
+                    for span in chunk["evidence_spans"]
+                )
+                for chunk in raw_chunks
+            )
+        )
+        if valid:
+            courses.append(course)
+    return _parse_timestamp(payload.get("generated_at")), tuple(courses)
+
+
+def syllabus_payload() -> tuple[datetime | None, tuple[dict[str, Any], ...]]:
+    return _syllabus_cached(_catalog_signature(SYLLABUS_FILE))
+
+
+def _syllabus_age_days() -> float | None:
+    generated_at, _courses = syllabus_payload()
+    if generated_at is None:
+        return None
+    return (datetime.now(UTC) - generated_at).total_seconds() / 86_400
+
+
+def syllabus_chunks(
+    fresh_pages: list[dict[str, Any]] | None = None,
+) -> tuple[dict[str, Any], ...]:
+    """Return course-syllabus chunks that may be used as evidence.
+
+    A course's syllabus is served only while its canonical towardsai.com page
+    is itself fresh evidence, and only while the syllabus file is younger than
+    ``HELPER_SYLLABUS_MAX_AGE_DAYS``. The citation is the course page's
+    curriculum section, so visitors land on the public outline.
+    """
+
+    generated_at, courses = syllabus_payload()
+    age_days = _syllabus_age_days()
+    if (
+        generated_at is None
+        or age_days is None
+        or not -1 <= age_days <= max(settings.syllabus_max_age_days, 0)
+    ):
+        return ()
+    fresh = list(_fresh_pages()) if fresh_pages is None else fresh_pages
+    canonical_pages = {
+        str(page.get("offer_id")): page
+        for page in fresh
+        if page.get("offer_id")
+        and str(page.get("host", "")).removeprefix("www.") == "towardsai.com"
+    }
+    seen_ids = {
+        str(chunk["chunk_id"]).strip() for page in fresh for chunk in page["chunks"]
+    }
+    result: list[dict[str, Any]] = []
+    for course in courses:
+        offer_id = str(course["offer_id"])
+        page = canonical_pages.get(offer_id)
+        citation_url = str(course["citation_url"])
+        if page is None or _canonical_key(str(page.get("url", ""))) != _canonical_key(
+            citation_url
+        ):
+            continue
+        title = f"{course.get('name') or page.get('title', '')} curriculum"
+        for raw_chunk in course["chunks"]:
+            chunk_id = str(raw_chunk["chunk_id"]).strip()
+            if chunk_id in seen_ids:
+                continue
+            seen_ids.add(chunk_id)
+            heading = str(raw_chunk.get("heading", "")).strip()
+            result.append(
+                {
+                    "chunk_id": chunk_id,
+                    "title": title,
+                    "url": citation_url,
+                    "host": str(page.get("host", "")),
+                    "path": str(page.get("path", "")),
+                    "kind": SYLLABUS_KIND,
+                    "offer_id": offer_id,
+                    "entity_id": str(page.get("entity_id", "")),
+                    "heading": heading,
+                    "headings": [heading] if heading else [],
+                    "text": SPACE_RE.sub(" ", str(raw_chunk.get("text", ""))).strip(),
+                    "chunk_index": None,
+                    "evidence_spans": list(raw_chunk["evidence_spans"]),
+                    "authority": page.get("authority", _authority(page)),
+                    "fetched_at": generated_at.isoformat(),
+                    "status": page.get("status", "active"),
+                }
+            )
+    return tuple(result)
+
+
 def chunks() -> tuple[dict[str, Any], ...]:
     result: list[dict[str, Any]] = []
-    for page in pages():
+    fresh = pages()
+    for page in fresh:
         raw_chunks = page["chunks"]
         for raw_chunk in raw_chunks:
             text = SPACE_RE.sub(" ", str(raw_chunk.get("text", ""))).strip()
@@ -1153,6 +1370,7 @@ def chunks() -> tuple[dict[str, Any], ...]:
                     "status": page.get("status", "active"),
                 }
             )
+    result.extend(syllabus_chunks(fresh))
     return tuple(result)
 
 
@@ -1396,7 +1614,11 @@ def retrieve(
         "/academy/building-llms-for-production",
     }
     if normalized_query == "i want help deciding which course to take":
-        corpus = [chunk for chunk in corpus if chunk.get("path") in course_paths]
+        corpus = [
+            chunk
+            for chunk in corpus
+            if chunk.get("path") in course_paths and chunk.get("kind") != SYLLABUS_KIND
+        ]
     elif normalized_query == "i want help to integrate ai into my company":
         corpus = [
             chunk
@@ -1464,6 +1686,7 @@ def retrieve(
         if not term.replace(".", "", 1).isdigit()
     }
     current_key = _canonical_key(current_url)
+    asked_names = coverage_names(query)
     scored: list[tuple[float, int, dict[str, Any]]] = []
 
     for index, (chunk, terms) in enumerate(zip(corpus, document_terms, strict=True)):
@@ -1480,6 +1703,14 @@ def retrieve(
         metadata_matches = set(query_counts) & metadata_tokens
         all_matches = matched | metadata_matches
         route_boost = _routing_boost(query, chunk)
+        if (
+            asked_names
+            and chunk.get("kind") == SYLLABUS_KIND
+            and any(name.search(str(chunk.get("text", ""))) for name in asked_names)
+        ):
+            # A coverage question is answered by the syllabus line naming the
+            # tool or topic, even when course pages repeat the word more often.
+            route_boost += 24.0
         if fact_fields and target_offer_ids:
             # Typed evidence has already passed the strict offer/field/qualifier
             # gate. It should not be discarded merely because the visitor used
@@ -1530,6 +1761,10 @@ def retrieve(
         if current_key == _canonical_key(str(chunk.get("url", ""))):
             score += 1.0
         score *= 0.85 + min(_authority(chunk), 5.0) * 0.05
+        if chunk.get("kind") == SYLLABUS_KIND and not asked_names:
+            # Outside coverage questions the course page itself leads; the
+            # syllabus only fills in remaining slots.
+            score *= 0.5
         if score >= 1.0:
             scored.append((score, index, chunk))
 
@@ -1685,4 +1920,6 @@ def coupon_followup(text: str, history: list[str]) -> bool:
 def clear_catalog_caches() -> None:
     """Clear catalog caches after an on-disk refresh or in tests."""
     _pages_payload_cached.cache_clear()
+    _syllabus_cached.cache_clear()
+    _coverage_name_patterns.cache_clear()
     assistant_notes.cache_clear()

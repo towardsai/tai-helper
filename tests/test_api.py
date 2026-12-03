@@ -865,3 +865,81 @@ def test_out_of_scope_chat_offers_community_and_professional_help() -> None:
     assert body["status"] == "out_of_scope"
     assert "https://discord.gg/learnaitogether" in body["answer"]
     assert "https://towardsai.com/academy/mentorship/" in body["answer"]
+
+
+def test_followup_it_is_resolved_to_the_course_the_visitor_named() -> None:
+    """Louis's helper QA (2026-12-03): after the course finder, "What are the
+    prerequisites for it?" abstained because "it" named no course, so the
+    validator could not match the prerequisites evidence to a course."""
+
+    import json as _json
+    import re as _re
+
+    from tai_helper import llm
+    from tai_helper.catalog import retrieve
+    from tai_helper.schemas import HelperChatRequest
+
+    history = [
+        {"role": "user", "content": "I want help deciding which course to take."},
+        {"role": "assistant", "content": "Happy to help you choose."},
+        {
+            "role": "user",
+            "content": "About me: coding background: Comfortable in Python; main goal: "
+            "Build AI agents. I'm considering Full Stack AI Engineering.",
+        },
+        {"role": "assistant", "content": "Your route: Full Stack AI Engineering."},
+    ]
+    payload = HelperChatRequest(
+        query="What are the prerequisites for it?",
+        selectedPrompt=history[0]["content"],
+        history=history,
+        context={"url": "https://towardsai.com/academy/"},
+    )
+    resolved = api._grounding_query(payload, payload.query)
+    assert resolved.startswith("What are the prerequisites for it? (")
+    assert "full stack ai engineering" in resolved.casefold()
+    assert "Build AI agents" not in resolved
+
+    pages = retrieve(api._retrieval_query(payload), current_url=payload.context.url)
+    prompt = llm.build_prompt(
+        query=payload.query,
+        selected_prompt=payload.selectedPrompt,
+        current_url=payload.context.url,
+        page_title="",
+        history=[(t.role, t.content) for t in payload.history],
+        selected_pages=pages,
+    )
+    current = None
+    spans = []
+    for chunk_id, _sid, text in _re.findall(
+        r'<EVIDENCE_CHUNK chunk_id="([^"]+)">|<SPAN span_id="([^"]+)">(.*?)</SPAN>',
+        prompt,
+        _re.DOTALL,
+    ):
+        if chunk_id:
+            current = chunk_id
+        else:
+            spans.append((current, text))
+    chunk_id, text = next((c, t) for c, t in spans if "Intermediate Python" in t)
+    answer = _json.dumps(
+        {"status": "answered", "claims": [{"text": text, "chunk_id": chunk_id, "quote": text}]}
+    )
+    assert llm.validate_grounded_result(answer, pages, query=payload.query).status != "answered"
+    assert llm.validate_grounded_result(answer, pages, query=resolved).status == "answered"
+
+
+def test_grounding_query_leaves_self_contained_questions_alone() -> None:
+    from tai_helper.schemas import HelperChatRequest
+
+    payload = HelperChatRequest(
+        query="Which course teaches RAG?",
+        selectedPrompt="I want help deciding which course to take.",
+        history=[{"role": "user", "content": "I'm considering Agent Engineering."}],
+    )
+    assert api._grounding_query(payload, payload.query) == payload.query
+
+
+def test_which_course_questions_have_a_prompt_rule() -> None:
+    from tai_helper import llm
+
+    assert "asks which course covers" in llm.SYSTEM_INSTRUCTION

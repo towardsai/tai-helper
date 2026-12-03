@@ -15,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from . import llm
 from .academy_guidance import guidance_answer
 from .catalog import (
+    OFFER_QUERY_ALIASES,
     allowed_paths_by_host,
     coupon_intent,
     coverage_intent,
@@ -22,6 +23,7 @@ from .catalog import (
     forced_prompts,
     freshness,
     in_scope,
+    offer_ids_for_query,
     page_is_allowed,
     retrieve,
     sources_from_pages,
@@ -154,6 +156,37 @@ def _user_history_text(payload: HelperChatRequest) -> list[str]:
         for turn in payload.history[-settings.max_history_turns :]
         if turn.role == "user"
     ]
+
+
+_REFERENT = re.compile(
+    r"\b(it|its|this|that|these|those|them|they|this one|that one|the course)\b",
+    re.IGNORECASE,
+)
+
+
+def _grounding_query(payload: HelperChatRequest, query: str) -> str:
+    """Name the course a follow-up like "what are the prerequisites for it?"
+    refers to, so the validator can match the evidence to that course.
+
+    Only the visitor's own earlier sentences that name an offer are used (the
+    course finder sends "I'm considering X." as a visitor turn); assistant text
+    never decides the target.
+    """
+
+    if offer_ids_for_query(query) or not _REFERENT.search(query):
+        return query
+    # Only the course names go in: other words from the earlier sentence would
+    # count as extra qualifiers the answer must address.
+    for turn in reversed(_user_history_text(payload)):
+        lowered = re.sub(r"\s+", " ", turn.casefold())
+        names = []
+        for offer_id in sorted(offer_ids_for_query(turn)):
+            found = [a for a in OFFER_QUERY_ALIASES.get(offer_id, ()) if a in lowered]
+            if found:
+                names.append(max(found, key=len))
+        if names:
+            return f"{query} ({' and '.join(names)})"
+    return query
 
 
 def _retrieval_query(payload: HelperChatRequest) -> str:
@@ -396,7 +429,7 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
                         llm.generate_grounded_answer,
                         prompt,
                         selected_pages,
-                        query=query,
+                        query=_grounding_query(payload, query),
                         target_offer_ids=target_offer_ids,
                     )
                 usage = grounded.usage

@@ -107,13 +107,26 @@ Grounding rules (higher priority than helpfulness):
   ALLOWED_EVIDENCE_SPAN shown for that chunk. Never quote an arbitrary substring,
   omit a qualifier or negation, edit, combine, or use ellipses in a quote.
 
+Talking with the visitor (Louis, 2026-12-03: reply to what they type, in your own words):
+- Add "reply": one or two short sentences in your own words that respond to what
+  the visitor just said (for example "Since you're already an expert and mainly
+  want mentorship, here is what fits."). It must not state any course fact,
+  price, number, date, URL or inclusion: those only appear in claims.
+- When you need to know more to recommend a course (their coding background,
+  goal, or how they like to learn), add "follow_up": one short natural question.
+  Never ask about something the visitor already told you in the conversation.
+- If the visitor is choosing a course and the evidence has nothing directly
+  relevant yet, return {"status":"clarify","claims":[],"reply":"...","follow_up":"...?"}
+  instead of not_found.
+
 Output rules:
 - Return exactly one JSON object and nothing else (no Markdown fences).
 - For a supported answer use:
-  {"status":"answered","claims":[{"text":"One supported sentence.","chunk_id":"chunk_id_here","quote":"exact contiguous source quote"}]}
+  {"status":"answered","reply":"Short personal lead-in.","claims":[{"text":"One supported sentence.","chunk_id":"chunk_id_here","quote":"exact contiguous source quote"}],"follow_up":"Optional question?"}
 - If support is absent, ambiguous, conflicting, or insufficient, use exactly:
   {"status":"not_found","claims":[]}
-- Do not include an answer field, preamble, uncited sentence, or extra key.
+- Do not include an answer field or any key other than status, claims, reply and
+  follow_up. reply and follow_up are optional (follow_up is required for clarify).
 - Keep supported answers to at most 6 short claims. Include URLs only when the
   exact URL occurs in the quoted evidence.
 """
@@ -178,7 +191,7 @@ class GroundedClaim:
     quote: str
 
 
-GroundingStatus = Literal["answered", "not_found", "validation_failure"]
+GroundingStatus = Literal["answered", "clarify", "not_found", "validation_failure"]
 
 
 @dataclass(frozen=True)
@@ -196,7 +209,7 @@ class GroundingResult:
 
     @property
     def is_answered(self) -> bool:
-        return self.valid and self.status == "answered"
+        return self.valid and self.status in {"answered", "clarify"} and bool(self.answer)
 
     @property
     def cited_chunk_ids(self) -> tuple[str, ...]:
@@ -1083,6 +1096,43 @@ def _validate_query_grounding(
     return ""
 
 
+_CONVERSATIONAL_LIMITS = {"reply": 280, "follow_up": 200}
+
+
+def _conversational_text(value: Any, key: str, *, question: bool) -> tuple[str, str]:
+    """Check the model's own-words reply or follow-up question.
+
+    These carry no citations, so they may not hold any fact the validator
+    could otherwise check: no URL, price, percentage, number or number word.
+    """
+
+    if value is None:
+        return "", ""
+    if not isinstance(value, str):
+        return "", f"{key} must be a string"
+    text = _normalize_text(value)
+    if not text:
+        return "", ""
+    if len(text) > _CONVERSATIONAL_LIMITS[key]:
+        return "", f"{key} is too long"
+    if any(_critical_facts(text).values()):
+        return "", f"{key} may not contain URLs, prices, percentages or numbers"
+    if question and not text.endswith("?"):
+        return "", "follow_up must be a question"
+    if question and text.count("?") > 1:
+        return "", "follow_up must be one question"
+    return text, ""
+
+
+def _compose_answer(reply: str, claims: list[GroundedClaim], follow_up: str) -> str:
+    parts = [reply] if reply else []
+    if claims:
+        parts.append(" ".join(claim.text for claim in claims))
+    if follow_up:
+        parts.append(follow_up)
+    return "\n\n".join(parts)
+
+
 def validate_grounded_result(
     raw_result: LLMResult | str,
     selected_pages: list[dict[str, Any]],
@@ -1107,17 +1157,43 @@ def validate_grounded_result(
     except (json.JSONDecodeError, TypeError, ValueError) as exc:
         return _validation_failure(raw, f"malformed JSON: {exc}")
 
-    if not isinstance(payload, dict) or set(payload) != {"status", "claims"}:
-        return _validation_failure(raw, "root must contain exactly status and claims")
+    if (
+        not isinstance(payload, dict)
+        or not {"status", "claims"} <= set(payload)
+        or not set(payload) <= {"status", "claims", "reply", "follow_up"}
+    ):
+        return _validation_failure(
+            raw, "root must contain status and claims, optionally reply and follow_up"
+        )
     status = payload["status"]
     claims_payload = payload["claims"]
-    if status not in {"answered", "not_found"}:
-        return _validation_failure(raw, "status must be answered or not_found")
+    if status not in {"answered", "not_found", "clarify"}:
+        return _validation_failure(raw, "status must be answered, clarify or not_found")
+    reply, reply_error = _conversational_text(payload.get("reply"), "reply", question=False)
+    if reply_error:
+        return _validation_failure(raw, reply_error)
+    follow_up, follow_error = _conversational_text(
+        payload.get("follow_up"), "follow_up", question=True
+    )
+    if follow_error:
+        return _validation_failure(raw, follow_error)
     if not isinstance(claims_payload, list):
         return _validation_failure(raw, "claims must be an array")
     if len(claims_payload) > 6:
         return _validation_failure(raw, "claims must contain at most 6 items")
 
+    if status == "clarify":
+        if claims_payload:
+            return _validation_failure(raw, "clarify must contain no claims")
+        if not follow_up:
+            return _validation_failure(raw, "clarify needs a follow_up question")
+        return GroundingResult(
+            valid=True,
+            status="clarify",
+            answer=_compose_answer(reply, [], follow_up),
+            usage=raw.usage,
+            latency_ms=raw.latency_ms,
+        )
     if status == "not_found":
         if claims_payload:
             return _validation_failure(raw, "not_found must contain no claims")
@@ -1177,7 +1253,7 @@ def validate_grounded_result(
     return GroundingResult(
         valid=True,
         status="answered",
-        answer=" ".join(claim.text for claim in claims),
+        answer=_compose_answer(reply, claims, follow_up),
         claims=tuple(claims),
         cited_chunks=tuple(cited_chunks),
         usage=raw.usage,
@@ -1532,7 +1608,8 @@ def generate_grounded_answer(
         f"{prompt}\n\n"
         "<NON_EVIDENCE_RETRY_INSTRUCTION>\n"
         "Your previous response could not pass the deterministic grounding "
-        "validator. Return not_found, or select fewer claims that each copy "
+        "validator. Return not_found, clarify with a follow_up question and "
+        "no claims, or select fewer claims that each copy "
         "one complete directly relevant ALLOWED_EVIDENCE_SPAN exactly. A "
         "single valid claim is better than adding an uncertain claim.\n"
         "</NON_EVIDENCE_RETRY_INSTRUCTION>"

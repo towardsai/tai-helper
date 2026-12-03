@@ -40,14 +40,10 @@
     "intro": "Happy to help you choose. A few quick questions so I can point you to the course that fits you, not just a popular one.",
     "otherLabel": "Something else",
     // Shown in the text box while the finder runs: typed questions get answered.
-    "askPlaceholder": "Tap an option, or ask me anything",
-    // After answering a question typed mid-way, before asking the finder question again.
-    "resume": "Back to finding your course:",
-    // Said back when a visitor types an answer instead of tapping a chip, so
-    // they see what was understood. {{ANSWER}} and {{TOPIC}} are filled in.
-    "typedAck": "Got it, I'll use “%ANSWER%” as your %TOPIC%. You can also ask me anything at any point.",
-    // When typed text answers one or more finder questions (see "match" below).
-    "understoodAck": "Got it: %UNDERSTOOD%.",
+    "askPlaceholder": "Tap an option, or just tell me about yourself",
+    // Typed text during the finder goes to the model; if it cannot reply, this
+    // line plus the next unanswered question (as plain text, no buttons) follows.
+    "typedFallback": "Thanks, that helps.",
     "questions": [
       {
         "id": "background",
@@ -679,8 +675,8 @@
 
   function showInput() {
     var awaitingOther = Boolean(state.flow && state.flow.awaitingOther);
-    // During the course finder the box stays open: a visitor can always ask
-    // something, and the finder resumes after the answer.
+    // During the course finder the box stays open: typing anything switches to
+    // a typed conversation with the model (see converseFromFlow).
     form.classList.toggle("hidden", !state.firstMessageSent && !state.flow);
     if (!awaitingOther) input.placeholder = state.flow ? DECIDE_FLOW.askPlaceholder : "Ask a follow-up";
   }
@@ -704,6 +700,7 @@
   function send(text, selectedPrompt, after) {
     text = safeString(text).trim();
     if (!text || state.streaming) return;
+    var result = null;
     recordEngagement(3);
     hello.classList.add("hidden");
     appendMessage("user", text);
@@ -743,6 +740,7 @@
       })
       .then(function (payload) {
         if (generation !== state.generation) return;
+        result = payload;
         state.threadId = payload.threadId || state.threadId;
         loading.classList.remove("empty");
         loading.removeAttribute("aria-label");
@@ -782,7 +780,7 @@
         setBusy(false);
         input.value = "";
         input.style.height = "auto";
-        if (after) after();
+        if (after) after(result);
         msgs.scrollTop = msgs.scrollHeight;
       });
   }
@@ -799,10 +797,6 @@
     return safeString(text).replace(/\{\{([A-Z]+)\}\}/g, function (_match, key) {
       return courseLink(key, false);
     });
-  }
-
-  function flowQuestion(id) {
-    return DECIDE_FLOW.questions.filter(function (q) { return q.id === id; })[0];
   }
 
   function questionSkipped(question, answers) {
@@ -908,7 +902,7 @@
     msgs.scrollTop = msgs.scrollHeight;
   }
 
-  function answerQuestion(question, value, label, typed) {
+  function answerQuestion(question, value, label) {
     var flow = state.flow;
     if (!flow || DECIDE_FLOW.questions[flow.step] !== question) return;
     Array.prototype.forEach.call(msgs.querySelectorAll(".choices"), function (node) {
@@ -921,14 +915,6 @@
     input.style.height = "auto";
     showInput();
     appendMessage("user", label);
-    if (typed) {
-      appendMessage(
-        "assistant",
-        DECIDE_FLOW.typedAck
-          .replace("%ANSWER%", label.replace(/[*_`\[\]]/g, ""))
-          .replace("%TOPIC%", question.summary)
-      );
-    }
     askNextQuestion();
   }
 
@@ -980,38 +966,6 @@
     return found;
   }
 
-  function answerFromText(typed) {
-    var flow = state.flow;
-    var found = interpretTyped(typed);
-    var understood = [];
-    DECIDE_FLOW.questions.forEach(function (question) {
-      var option = found[question.id];
-      if (!option || flow.answers[question.id]) return;
-      flow.answers[question.id] = option.id;
-      flow.labels[question.id] = option.label;
-      understood.push(option.label);
-    });
-    if (!understood.length) return false;
-    Array.prototype.forEach.call(msgs.querySelectorAll(".choices"), function (node) {
-      node.parentNode.removeChild(node);
-    });
-    flow.awaitingOther = "";
-    input.value = "";
-    input.style.height = "auto";
-    appendMessage("user", typed.slice(0, 200));
-    appendMessage("assistant", DECIDE_FLOW.understoodAck.replace("%UNDERSTOOD%", understood.join(" · ")));
-    showInput();
-    askNextQuestion();
-    return true;
-  }
-
-  // Questions typed while the finder runs go to the model with what the visitor
-  // has told us so far; the finder then asks its current question again.
-  var QUESTION_START = /^(does|do|is|are|can|could|will|would|should|what|which|how|why|when|where|who|whats|what's|tell me|explain|compare|any|i want to know|is there)\b/i;
-  function looksLikeQuestion(text) {
-    return /\?\s*$/.test(text) || QUESTION_START.test(text) || text.length > 80;
-  }
-
   function flowProfile(flow) {
     return DECIDE_FLOW.questions
       .filter(function (q) { return flow.labels[q.id]; })
@@ -1019,23 +973,50 @@
       .join("; ");
   }
 
-  function askDuringFlow(text) {
+  // Once the visitor types anything, the finder stops offering buttons and the
+  // model replies in its own words (Louis, 2026-12-03: "from the point where
+  // people type, I want you to type back and customize the answers"). What the
+  // text already tells us is kept, so the model never asks it again.
+  function converseFromFlow(typed) {
     var flow = state.flow;
-    var question = DECIDE_FLOW.questions[flow.step];
+    var found = interpretTyped(typed);
+    DECIDE_FLOW.questions.forEach(function (question) {
+      var option = found[question.id];
+      if (!option || flow.answers[question.id]) return;
+      flow.answers[question.id] = option.id;
+      flow.labels[question.id] = option.label;
+    });
     Array.prototype.forEach.call(msgs.querySelectorAll(".choices"), function (node) {
       node.parentNode.removeChild(node);
     });
-    flow.awaitingOther = "";
     var profile = flowProfile(flow);
+    var missing = DECIDE_FLOW.questions.filter(function (q) {
+      return !flow.answers[q.id] && !questionSkipped(q, flow.answers);
+    });
     state.pinned = [
       { role: "user", content: DECIDE_FLOW.starter },
       { role: "assistant", content: DECIDE_FLOW.intro },
     ];
-    if (profile) state.pinned.push({ role: "user", content: ("About me so far: " + profile + ".").slice(0, 1900) });
-    send(text, DECIDE_FLOW.starter, function () {
-      if (state.flow !== flow || !question) return;
-      appendMessage("assistant", DECIDE_FLOW.resume);
-      renderQuestion(question);
+    if (profile) {
+      state.pinned.push({ role: "user", content: ("About me so far: " + profile + ".").slice(0, 1900) });
+    }
+    state.pinned.push({
+      role: "assistant",
+      content: missing.length
+        ? "To recommend a course I still need to know: " +
+          missing.map(function (q) { return q.summary; }).join(", ") +
+          ". I'll answer what you say and ask about those in my own words."
+        : "I know enough to recommend a course; I'll answer what you say directly.",
+    });
+    state.flow = null;
+    state.firstMessageSent = true;
+    prompts.classList.add("hidden");
+    send(typed, DECIDE_FLOW.starter, function (payload) {
+      var replied = payload && (payload.status === "answered" || payload.status === "clarify");
+      if (!replied && missing.length) {
+        // The model could not answer: still move the conversation on, in words.
+        appendMessage("assistant", DECIDE_FLOW.typedFallback + " " + missing[0].ask);
+      }
       showInput();
     });
   }
@@ -1099,21 +1080,7 @@
     if (state.flow) {
       var typed = safeString(input.value).trim();
       if (!typed || state.streaming) return;
-      // A short reply after "Something else" is their answer and stays in the
-      // browser like the chips. Anything that reads as a question is answered.
-      if (!looksLikeQuestion(typed) && answerFromText(typed)) return;
-      if (!looksLikeQuestion(typed)) {
-        // Anything that isn't a question answers the current finder question,
-        // and the helper says back what it understood (never a silent skip).
-        var current = state.flow.awaitingOther
-          ? flowQuestion(state.flow.awaitingOther)
-          : DECIDE_FLOW.questions[state.flow.step];
-        if (current) {
-          answerQuestion(current, "other", typed.slice(0, 200), true);
-          return;
-        }
-      }
-      askDuringFlow(typed);
+      converseFromFlow(typed);
       return;
     }
     send(input.value, state.selectedPrompt);

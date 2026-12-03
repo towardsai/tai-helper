@@ -258,3 +258,41 @@ def test_questions_typed_during_the_finder_are_answered() -> None:
     assert "About me so far" in ask
     show = function_body(source, "function showInput()")
     assert "!state.flow" in show
+
+
+def test_finder_shows_the_text_box_from_the_start() -> None:
+    """Louis (2026-12-03) could only type after "Something else", so his
+    question was swallowed as an answer. The box opens with the finder."""
+
+    source = widget_source()
+    start = function_body(source, "function startDecideFlow()")
+    assert "showInput()" in start
+
+
+def test_typed_answers_are_said_back_not_skipped() -> None:
+    source = widget_source()
+    assert '"typedAck":' in source
+    answer = function_body(source, "function answerQuestion(question, value, label, typed)")
+    assert "DECIDE_FLOW.typedAck" in answer
+    submit = source[source.index('form.addEventListener("submit"') :]
+    submit = submit[: submit.index("\n  });\n")]
+    assert 'answerQuestion(current, "other", typed.slice(0, 200), true)' in submit
+
+
+def test_widget_is_not_cached_for_long() -> None:
+    from tai_helper import api
+
+    response = api.widget()
+    assert response.headers["cache-control"].startswith("public, max-age=300")
+
+
+def test_typed_text_can_answer_several_finder_questions() -> None:
+    """"im an ai engineer, i want a course around agents" answers background
+    and goal at once (Louis, 2026-12-03); the finder must skip both."""
+
+    source = widget_source()
+    assert source.count('"match":') >= 10
+    assert "function interpretTyped(text)" in source
+    assert "function answerFromText(typed)" in source
+    ask = function_body(source, "function askNextQuestion()")
+    assert "!flow.answers[questions[index].id]" in ask

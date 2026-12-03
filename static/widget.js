@@ -43,6 +43,11 @@
     "askPlaceholder": "Tap an option, or ask me anything",
     // After answering a question typed mid-way, before asking the finder question again.
     "resume": "Back to finding your course:",
+    // Said back when a visitor types an answer instead of tapping a chip, so
+    // they see what was understood. {{ANSWER}} and {{TOPIC}} are filled in.
+    "typedAck": "Got it, I'll use “%ANSWER%” as your %TOPIC%. You can also ask me anything at any point.",
+    // When typed text answers one or more finder questions (see "match" below).
+    "understoodAck": "Got it: %UNDERSTOOD%.",
     "questions": [
       {
         "id": "background",
@@ -50,10 +55,10 @@
         "ask": "**What's your coding background?**",
         "otherPlaceholder": "Describe your coding background in a few words",
         "options": [
-          {"id": "new", "label": "New to coding"},
-          {"id": "nopy", "label": "Some coding, but not Python"},
-          {"id": "python", "label": "Comfortable in Python"},
-          {"id": "dev", "label": "Experienced developer or ML engineer"}
+          {"id": "new", "label": "New to coding", "match": "new to (coding|programming)|never (coded|programmed)|no coding|non[- ]?coder|not technical|complete beginner|beginner"},
+          {"id": "nopy", "label": "Some coding, but not Python", "match": "not (much )?python|no python|javascript|typescript|\\bjava\\b|c\\+\\+|c#|\\bphp\\b|\\bruby\\b|web dev|front[- ]?end"},
+          {"id": "python", "label": "Comfortable in Python", "match": "python|data analyst|data scientist"},
+          {"id": "dev", "label": "Experienced developer or ML engineer", "match": "(i'?m|i am|im|work as|as) an? (senior |staff |lead )?(ai|ml|machine learning|software|backend|full[- ]?stack|data|llm) (engineer|developer|scientist)|\\b(swe|developer|software engineer|ml engineer|ai engineer)\\b"}
         ]
       },
       {
@@ -62,11 +67,11 @@
         "ask": "**What's your main goal?**",
         "otherPlaceholder": "Describe your goal in a few words",
         "options": [
-          {"id": "work", "label": "Use AI tools in my job, without coding"},
-          {"id": "apps", "label": "Build LLM apps like RAG and chatbots"},
-          {"id": "agents", "label": "Build AI agents"},
-          {"id": "career", "label": "Become an AI engineer and switch careers"},
-          {"id": "company", "label": "Bring AI into my company or team"}
+          {"id": "work", "label": "Use AI tools in my job, without coding", "match": "no[- ]?code|without cod|in my (job|work)|at work|productivity"},
+          {"id": "apps", "label": "Build LLM apps like RAG and chatbots", "match": "\\brag\\b|chatbot|llm apps?|llm products?"},
+          {"id": "agents", "label": "Build AI agents", "match": "\\bagent(s|ic)?\\b"},
+          {"id": "career", "label": "Become an AI engineer and switch careers", "match": "becom(e|ing) an? |switch(ing)? (career|to|into)|transition(ing)? (to|into)|move into|career|get hired|land a job"},
+          {"id": "company", "label": "Bring AI into my company or team", "match": "my (company|team|employees|org|organization|business)|for (my|our) team"}
         ]
       },
       {
@@ -77,8 +82,8 @@
         // Company programmes are scoped with the team, so skip this question.
         "skipWhenGoal": ["company"],
         "options": [
-          {"id": "self", "label": "Self-paced course"},
-          {"id": "mentor", "label": "I want a mentor and feedback"}
+          {"id": "self", "label": "Self-paced course", "match": "self[- ]?paced|on my own|at my own pace"},
+          {"id": "mentor", "label": "I want a mentor and feedback", "match": "mentor|feedback|coach|someone to (help|guide)"}
         ]
       }
     ],
@@ -850,13 +855,15 @@
     state.flow = { step: -1, answers: {}, labels: {}, awaitingOther: "" };
     appendMessage("assistant", DECIDE_FLOW.intro);
     askNextQuestion();
+    // The text box is open for the whole finder: typed questions get answered.
+    showInput();
   }
 
   function askNextQuestion() {
     var flow = state.flow;
     var questions = DECIDE_FLOW.questions;
     for (var index = flow.step + 1; index < questions.length; index += 1) {
-      if (!questionSkipped(questions[index], flow.answers)) {
+      if (!questionSkipped(questions[index], flow.answers) && !flow.answers[questions[index].id]) {
         flow.step = index;
         renderQuestion(questions[index]);
         return;
@@ -899,7 +906,7 @@
     msgs.scrollTop = msgs.scrollHeight;
   }
 
-  function answerQuestion(question, value, label) {
+  function answerQuestion(question, value, label, typed) {
     var flow = state.flow;
     if (!flow || DECIDE_FLOW.questions[flow.step] !== question) return;
     Array.prototype.forEach.call(msgs.querySelectorAll(".choices"), function (node) {
@@ -912,6 +919,14 @@
     input.style.height = "auto";
     showInput();
     appendMessage("user", label);
+    if (typed) {
+      appendMessage(
+        "assistant",
+        DECIDE_FLOW.typedAck
+          .replace("%ANSWER%", label.replace(/[*_`\[\]]/g, ""))
+          .replace("%TOPIC%", question.summary)
+      );
+    }
     askNextQuestion();
   }
 
@@ -941,6 +956,51 @@
     setBusy(false);
     showInput();
     input.focus();
+  }
+
+  // Read free text like "im an ai engineer, i want a course around agents":
+  // every unanswered finder question whose option "match" fits gets answered.
+  // A visitor who says they want to *become* an engineer is not one yet.
+  function interpretTyped(text) {
+    var found = {};
+    var lowered = text.toLowerCase();
+    DECIDE_FLOW.questions.forEach(function (question) {
+      for (var i = 0; i < question.options.length; i += 1) {
+        var option = question.options[i];
+        if (!option.match) continue;
+        if (option.id === "dev" && /becom(e|ing) an? |switch(ing)? (career|to|into)|transition(ing)? (to|into)|move into/.test(lowered)) continue;
+        if (new RegExp(option.match, "i").test(lowered)) {
+          found[question.id] = option;
+          return;
+        }
+      }
+    });
+    return found;
+  }
+
+  function answerFromText(typed) {
+    var flow = state.flow;
+    var found = interpretTyped(typed);
+    var understood = [];
+    DECIDE_FLOW.questions.forEach(function (question) {
+      var option = found[question.id];
+      if (!option || flow.answers[question.id]) return;
+      flow.answers[question.id] = option.id;
+      flow.labels[question.id] = option.label;
+      understood.push(option.label);
+    });
+    if (!understood.length) return false;
+    Array.prototype.forEach.call(msgs.querySelectorAll(".choices"), function (node) {
+      node.parentNode.removeChild(node);
+    });
+    flow.awaitingOther = "";
+    input.value = "";
+    input.style.height = "auto";
+    appendMessage("user", typed.slice(0, 200));
+    appendMessage("assistant", DECIDE_FLOW.understoodAck.replace("%UNDERSTOOD%", understood.join(" · ")));
+    showInput();
+    askNextQuestion();
+    return true;
   }
 
   // Questions typed while the finder runs go to the model with what the visitor
@@ -1039,9 +1099,17 @@
       if (!typed || state.streaming) return;
       // A short reply after "Something else" is their answer and stays in the
       // browser like the chips. Anything that reads as a question is answered.
-      if (state.flow.awaitingOther && !looksLikeQuestion(typed)) {
-        answerQuestion(flowQuestion(state.flow.awaitingOther), "other", typed.slice(0, 200));
-        return;
+      if (!looksLikeQuestion(typed) && answerFromText(typed)) return;
+      if (!looksLikeQuestion(typed)) {
+        // Anything that isn't a question answers the current finder question,
+        // and the helper says back what it understood (never a silent skip).
+        var current = state.flow.awaitingOther
+          ? flowQuestion(state.flow.awaitingOther)
+          : DECIDE_FLOW.questions[state.flow.step];
+        if (current) {
+          answerQuestion(current, "other", typed.slice(0, 200), true);
+          return;
+        }
       }
       askDuringFlow(typed);
       return;

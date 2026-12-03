@@ -108,7 +108,7 @@
       }
     ],
     "focus": "",
-    "exclude": "\\b(our (?:team|staff|company|developers|software developers)|our employees|enterprise training|corporate training|notre entreprise|nos employés)\\b"
+    "exclude": "\\b(our (?:team|staff|company|developers|software developers)|our employees|enterprise training|corporate training|notre entreprise|nos employés)\\b|\\b(?:how much|price|pricing|costs?|tuition|installments?|instalments?|monthly payments?|combien|prix|co[uû]t|mensualit[eé]s?)\\b"
   },
   {
     "id": "orders",

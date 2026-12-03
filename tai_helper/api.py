@@ -331,7 +331,13 @@ def widget() -> FileResponse:
     path = STATIC_DIR / "widget.js"
     if not path.is_file():
         raise HTTPException(status_code=404, detail="Widget not found")
-    return FileResponse(path, media_type="application/javascript")
+    # Without a cache header browsers kept an old widget for hours after a
+    # deploy (Louis saw a fixed bug again on 2026-12-03). Five minutes max.
+    return FileResponse(
+        path,
+        media_type="application/javascript",
+        headers={"Cache-Control": "public, max-age=300, must-revalidate"},
+    )
 
 
 @app.get("/api/helper/config")

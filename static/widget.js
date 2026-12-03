@@ -58,7 +58,7 @@
           {"id": "new", "label": "New to coding", "match": "new to (coding|programming)|never (coded|programmed)|no coding|non[- ]?coder|not technical|complete beginner|beginner"},
           {"id": "nopy", "label": "Some coding, but not Python", "match": "not (much )?python|no python|javascript|typescript|\\bjava\\b|c\\+\\+|c#|\\bphp\\b|\\bruby\\b|web dev|front[- ]?end"},
           {"id": "python", "label": "Comfortable in Python", "match": "python|data analyst|data scientist"},
-          {"id": "dev", "label": "Experienced developer or ML engineer", "match": "(i'?m|i am|im|work as|as) an? (senior |staff |lead )?(ai|ml|machine learning|software|backend|full[- ]?stack|data|llm) (engineer|developer|scientist)|\\b(swe|developer|software engineer|ml engineer|ai engineer)\\b"}
+          {"id": "dev", "label": "Experienced developer or ML engineer", "match": "(i'?m|i am|im|work as|as) an? (senior |staff |lead )?(ai|ml|machine learning|software|backend|full[- ]?stack|data|llm) (engineer|developer|scientist)|\\b(swe|developer|software engineer|ml engineer|ai engineer|expert|senior|experienced|professional|seasoned)\\b|years of (experience|coding)"}
         ]
       },
       {
@@ -862,7 +862,9 @@
   function askNextQuestion() {
     var flow = state.flow;
     var questions = DECIDE_FLOW.questions;
-    for (var index = flow.step + 1; index < questions.length; index += 1) {
+    // Scan from the start: typed text may answer a later question while the
+    // current one is still open, and that one must be asked again, not skipped.
+    for (var index = 0; index < questions.length; index += 1) {
       if (!questionSkipped(questions[index], flow.answers) && !flow.answers[questions[index].id]) {
         flow.step = index;
         renderQuestion(questions[index]);
@@ -968,7 +970,7 @@
       for (var i = 0; i < question.options.length; i += 1) {
         var option = question.options[i];
         if (!option.match) continue;
-        if (option.id === "dev" && /becom(e|ing) an? |switch(ing)? (career|to|into)|transition(ing)? (to|into)|move into/.test(lowered)) continue;
+        if (option.id === "dev" && /becom(e|ing) an? |switch(ing)? (career|to|into)|transition(ing)? (to|into)|move into|not (an? )?(expert|experienced|senior|professional)|no experience/.test(lowered)) continue;
         if (new RegExp(option.match, "i").test(lowered)) {
           found[question.id] = option;
           return;

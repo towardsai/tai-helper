@@ -39,7 +39,10 @@ GROUNDING_RESPONSE_SCHEMA: dict[str, Any] = {
     "additionalProperties": False,
     "required": ["status", "claims"],
     "properties": {
-        "status": {"type": "string", "enum": ["answered", "not_found"]},
+        "status": {"type": "string", "enum": ["answered", "clarify", "not_found"]},
+        # Own words around the cited claims (fact-free; see _conversational_text).
+        "reply": {"type": "string", "maxLength": 280},
+        "follow_up": {"type": "string", "maxLength": 200},
         "claims": {
             "type": "array",
             "maxItems": 6,
@@ -1134,7 +1137,10 @@ def _conversational_text(value: Any, key: str, *, question: bool) -> tuple[str, 
         return "", ""
     if len(text) > _CONVERSATIONAL_LIMITS[key]:
         return "", f"{key} is too long"
-    if any(_critical_facts(text).values()):
+    facts = _critical_facts(text)
+    # "one" is everyday speech here ("the one that fits"), not a count claim.
+    facts["number words"] -= {"one"}
+    if any(facts.values()):
         return "", f"{key} may not contain URLs, prices, percentages or numbers"
     if question and not text.endswith("?"):
         return "", "follow_up must be a question"

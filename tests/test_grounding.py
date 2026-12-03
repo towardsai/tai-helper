@@ -1170,3 +1170,10 @@ def test_clarify_needs_a_question_and_no_claims() -> None:
     assert llm.validate_grounded_result(no_question, [MENTORSHIP_PAGE]).status == (
         "validation_failure"
     )
+
+
+def test_gemini_schema_lets_the_model_send_its_own_words() -> None:
+    # Live, replies never appeared because the schema forbade these keys.
+    props = llm.GROUNDING_RESPONSE_SCHEMA["properties"]
+    assert {"reply", "follow_up"} <= set(props)
+    assert "clarify" in props["status"]["enum"]

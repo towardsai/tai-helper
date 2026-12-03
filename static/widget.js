@@ -39,6 +39,10 @@
     "starter": "I want help deciding which course to take.",
     "intro": "Happy to help you choose. A few quick questions so I can point you to the course that fits you, not just a popular one.",
     "otherLabel": "Something else",
+    // Shown in the text box while the finder runs: typed questions get answered.
+    "askPlaceholder": "Tap an option, or ask me anything",
+    // After answering a question typed mid-way, before asking the finder question again.
+    "resume": "Back to finding your course:",
     "questions": [
       {
         "id": "background",
@@ -670,8 +674,10 @@
 
   function showInput() {
     var awaitingOther = Boolean(state.flow && state.flow.awaitingOther);
-    form.classList.toggle("hidden", !state.firstMessageSent && !awaitingOther);
-    if (!awaitingOther) input.placeholder = "Ask a follow-up";
+    // During the course finder the box stays open: a visitor can always ask
+    // something, and the finder resumes after the answer.
+    form.classList.toggle("hidden", !state.firstMessageSent && !state.flow);
+    if (!awaitingOther) input.placeholder = state.flow ? DECIDE_FLOW.askPlaceholder : "Ask a follow-up";
   }
 
   function showTyping() {
@@ -690,7 +696,7 @@
     return state.pinned.concat(room ? prior.slice(-room) : []);
   }
 
-  function send(text, selectedPrompt) {
+  function send(text, selectedPrompt, after) {
     text = safeString(text).trim();
     if (!text || state.streaming) return;
     recordEngagement(3);
@@ -771,6 +777,7 @@
         setBusy(false);
         input.value = "";
         input.style.height = "auto";
+        if (after) after();
         msgs.scrollTop = msgs.scrollHeight;
       });
   }
@@ -936,6 +943,41 @@
     input.focus();
   }
 
+  // Questions typed while the finder runs go to the model with what the visitor
+  // has told us so far; the finder then asks its current question again.
+  var QUESTION_START = /^(does|do|is|are|can|could|will|would|should|what|which|how|why|when|where|who|whats|what's|tell me|explain|compare|any|i want to know|is there)\b/i;
+  function looksLikeQuestion(text) {
+    return /\?\s*$/.test(text) || QUESTION_START.test(text) || text.length > 80;
+  }
+
+  function flowProfile(flow) {
+    return DECIDE_FLOW.questions
+      .filter(function (q) { return flow.labels[q.id]; })
+      .map(function (q) { return q.summary + ": " + flow.labels[q.id]; })
+      .join("; ");
+  }
+
+  function askDuringFlow(text) {
+    var flow = state.flow;
+    var question = DECIDE_FLOW.questions[flow.step];
+    Array.prototype.forEach.call(msgs.querySelectorAll(".choices"), function (node) {
+      node.parentNode.removeChild(node);
+    });
+    flow.awaitingOther = "";
+    var profile = flowProfile(flow);
+    state.pinned = [
+      { role: "user", content: DECIDE_FLOW.starter },
+      { role: "assistant", content: DECIDE_FLOW.intro },
+    ];
+    if (profile) state.pinned.push({ role: "user", content: ("About me so far: " + profile + ".").slice(0, 1900) });
+    send(text, DECIDE_FLOW.starter, function () {
+      if (state.flow !== flow || !question) return;
+      appendMessage("assistant", DECIDE_FLOW.resume);
+      renderQuestion(question);
+      showInput();
+    });
+  }
+
   function startStarter(text) {
     if (state.streaming || state.flow || state.firstMessageSent) return;
     state.selectedPrompt = text;
@@ -992,10 +1034,16 @@
   resetBtn.addEventListener("click", resetConversation);
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (state.flow && state.flow.awaitingOther) {
-      // A typed "Something else" answer stays in the browser like the chips.
-      var typed = safeString(input.value).trim().slice(0, 200);
-      if (typed) answerQuestion(flowQuestion(state.flow.awaitingOther), "other", typed);
+    if (state.flow) {
+      var typed = safeString(input.value).trim();
+      if (!typed || state.streaming) return;
+      // A short reply after "Something else" is their answer and stays in the
+      // browser like the chips. Anything that reads as a question is answered.
+      if (state.flow.awaitingOther && !looksLikeQuestion(typed)) {
+        answerQuestion(flowQuestion(state.flow.awaitingOther), "other", typed.slice(0, 200));
+        return;
+      }
+      askDuringFlow(typed);
       return;
     }
     send(input.value, state.selectedPrompt);

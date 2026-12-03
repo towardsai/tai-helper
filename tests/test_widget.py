@@ -145,7 +145,9 @@ def test_decide_flow_runs_without_any_request() -> None:
 
     source = widget_source()
     start = source.index("// ---- \"Help me decide\" course finder")
-    end = source.index("function startStarter(")
+    # askDuringFlow (after this block) is the one deliberate model call:
+    # a question the visitor types mid-way.
+    end = source.index("// Questions typed while the finder runs")
     assert "fetch(" not in source[start:end]
     assert "send(" not in source[start:end]
     starter = function_body(source, "function startStarter(text)")
@@ -239,3 +241,20 @@ def test_decide_flow_links_resolve_to_catalogued_towardsai_pages() -> None:
         for pick in rec["picks"]:
             assert pick["course"] in courses
             assert pick["why"].strip()
+
+
+def test_questions_typed_during_the_finder_are_answered() -> None:
+    """Louis: a question typed mid-finder must get an answer, not be taken as
+    the answer to the finder's question."""
+
+    source = widget_source()
+    submit = source[source.index('form.addEventListener("submit"') :]
+    submit = submit[: submit.index("\n  });\n")]
+    assert "looksLikeQuestion(typed)" in submit
+    assert "askDuringFlow(typed)" in submit
+    ask = function_body(source, "function askDuringFlow(text)")
+    assert "send(text, DECIDE_FLOW.starter" in ask
+    assert "renderQuestion(question)" in ask
+    assert "About me so far" in ask
+    show = function_body(source, "function showInput()")
+    assert "!state.flow" in show

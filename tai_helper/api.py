@@ -425,6 +425,8 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
                         selected_pages,
                     )
                 if grounded is None:
+                    grounded = llm.extract_which_course_covers(query, selected_pages)
+                if grounded is None:
                     grounded = await asyncio.to_thread(
                         llm.generate_grounded_answer,
                         prompt,

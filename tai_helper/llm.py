@@ -1185,6 +1185,82 @@ def validate_grounded_result(
     )
 
 
+_WHICH_COURSE_RE = re.compile(
+    r"\b(?:which|what)\s+(?:of\s+(?:your|the)\s+)?(?:course|courses|class|classes|program|programs|one)\b"
+)
+_WHICH_COURSE_STOP = frozenset(
+    {"which", "what", "course", "courses", "class", "classes", "program", "programs",
+     "one", "of", "your", "the", "a", "an", "do", "does", "is", "are", "should",
+     "i", "me", "take", "you", "has", "have", "there", "in", "on", "for", "to",
+     "and", "or", "best", "towards", "most", "more"}
+)
+
+
+def extract_which_course_covers(
+    query: str,
+    selected_pages: list[dict[str, Any]],
+) -> GroundingResult | None:
+    """Answer "which course covers/teaches X?" from the course syllabi.
+
+    Live, the model often returned not_found for a singular "which course"
+    question when several courses match. The syllabus already holds one
+    "<Course> covers X ..." span per course, so quote the first matching span of
+    each course (at most 4) and send them through the same validator. Returns
+    None when the question is not of this shape or no syllabus span matches,
+    so the model path still runs.
+    """
+
+    lowered = _normalize_text(query).casefold()
+    if not _WHICH_COURSE_RE.search(lowered):
+        return None
+    terms = [
+        word
+        for word in re.findall(r"[a-z0-9][a-z0-9+.#-]*", lowered)
+        if word not in _WHICH_COURSE_STOP and word not in _COVERAGE_QUERY_TERMS
+    ]
+    terms = [word.rstrip(".?") for word in terms if word.rstrip(".?")]
+    if not terms:
+        return None
+
+    evidence: list[tuple[EvidenceChunk, EvidenceSpan]] = []
+    seen_offers: set[str] = set()
+    for chunk in evidence_chunks(selected_pages):
+        if chunk.kind != SYLLABUS_KIND or chunk.offer_id in seen_offers:
+            continue
+        for span in chunk.evidence_spans:
+            text = span.text.casefold()
+            if " covers " not in text:
+                continue
+            # Only the topic named right after "covers" counts, not a lesson
+            # title later in the sentence ("covers RAG in the lesson ... Fine-tuning?").
+            topic = re.split(r" in the | as described|, as |\.$", text.split(" covers ", 1)[1])[0]
+            if all(re.search(rf"(?<![a-z0-9]){re.escape(t)}(?![a-z0-9])", topic) for t in terms):
+                evidence.append((chunk, span))
+                seen_offers.add(chunk.offer_id)
+                break
+        if len(evidence) == 4:
+            break
+    if not evidence:
+        return None
+
+    raw = json.dumps(
+        {
+            "status": "answered",
+            "claims": [
+                {"text": span.text, "chunk_id": chunk.chunk_id, "quote": span.text}
+                for chunk, span in evidence
+            ],
+        },
+        ensure_ascii=False,
+    )
+    result = validate_grounded_result(
+        LLMResult(raw, usage={"provider": "deterministic_extraction"}),
+        selected_pages,
+        query=query,
+    )
+    return result if result.is_answered else None
+
+
 def extract_enterprise_software_to_ai_engineer(
     query: str,
     selected_pages: list[dict[str, Any]],

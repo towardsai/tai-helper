@@ -380,3 +380,41 @@ def test_builder_parses_curriculum_and_keeps_spans_short() -> None:
     assert all(
         span["text"] in chunk["text"] for chunk in chunks for span in chunk["evidence_spans"]
     )
+
+
+def test_which_course_questions_are_answered_from_every_matching_syllabus() -> None:
+    """Live (2026-12-03) the model returned not_found for "Which course teaches
+    RAG?" although each course's syllabus says it covers RAG."""
+
+    from tai_helper import llm as _llm
+    from tai_helper.catalog import retrieve as _retrieve
+
+    query = "Which course teaches RAG?"
+    result = _llm.extract_which_course_covers(query, _retrieve(query))
+    assert result is not None and result.status == "answered"
+    assert "Agent Engineering covers RAG" in result.answer
+    assert "Full Stack AI Engineering covers RAG" in result.answer
+    assert result.usage["provider"] == "deterministic_extraction"
+
+
+def test_which_course_matches_the_covered_topic_not_a_lesson_title() -> None:
+    from tai_helper import llm as _llm
+    from tai_helper.catalog import retrieve as _retrieve
+
+    query = "Which courses cover fine-tuning?"
+    result = _llm.extract_which_course_covers(query, _retrieve(query))
+    assert result is not None
+    assert "covers RAG" not in result.answer
+    assert "covers fine-tuning" in result.answer
+
+
+def test_which_course_extractor_leaves_other_questions_to_the_model() -> None:
+    from tai_helper import llm as _llm
+    from tai_helper.catalog import retrieve as _retrieve
+
+    for query in (
+        "Which course should I take?",
+        "Does Agent Engineering cover LangChain?",
+        "Which course teaches DSPy?",
+    ):
+        assert _llm.extract_which_course_covers(query, _retrieve(query)) is None

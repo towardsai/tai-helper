@@ -944,3 +944,38 @@ def test_which_course_questions_have_a_prompt_rule() -> None:
 
     assert "asks which course (or courses) covers" in llm.SYSTEM_INSTRUCTION
     assert "not ambiguous when several courses match" in llm.SYSTEM_INSTRUCTION
+
+
+def test_advisor_messages_reach_the_model_with_the_course_choice_prompt(monkeypatch) -> None:
+    """Louis (2026-12-03): what a visitor types while choosing a course gets a
+    model reply in its own words, not the off-topic refusal or canned text."""
+    reset_limiters()
+    seen: dict[str, str] = {}
+
+    def fake_generate(prompt, selected_pages, *, query="", target_offer_ids=None):
+        seen["prompt"] = prompt
+        seen["query"] = query
+        return GroundingResult(
+            valid=True,
+            status="clarify",
+            answer="Happy to help.\n\nWhat would you like to build?",
+        )
+
+    monkeypatch.setattr(api.llm, "generate_grounded_answer", fake_generate)
+    request = payload(query="i'm a product manager, lots of meetings")
+    request["history"] = [{"role": "user", "content": FIRST_PROMPT}]
+    request["advisor"] = True
+    body = client.post("/api/helper/chat", json=request, headers=HEADERS).json()
+
+    assert body["status"] == "answered"
+    assert body["answer"].endswith("What would you like to build?")
+    assert "NON_EVIDENCE_COURSE_CHOICE_MODE" in seen["prompt"]
+    assert seen["query"] == ""
+
+
+def test_without_the_advisor_flag_off_topic_text_is_still_refused() -> None:
+    reset_limiters()
+    request = payload(query="i'm a product manager, lots of meetings")
+    request["history"] = [{"role": "user", "content": FIRST_PROMPT}]
+    body = client.post("/api/helper/chat", json=request, headers=HEADERS).json()
+    assert body["status"] == "out_of_scope"

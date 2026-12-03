@@ -615,6 +615,21 @@ def _context_block(
     )
 
 
+ADVISOR_INSTRUCTION = """
+<NON_EVIDENCE_COURSE_CHOICE_MODE>
+The visitor is choosing a course and typed this message in their own words.
+"reply" is REQUIRED: one or two warm sentences that respond specifically to what
+they said (their background, goal or wish) and name the course or offer that
+fits them best. Names only: every fact about it goes in claims.
+Then add claims quoting the evidence that shows why that course or offer fits.
+If you still need their coding background, main goal or learning style to be
+sure (see the conversation), add a follow_up asking for it. Never ask about
+something they already told you. If nothing in the evidence fits yet, return
+clarify with a reply and a follow_up instead of not_found.
+</NON_EVIDENCE_COURSE_CHOICE_MODE>
+"""
+
+
 def build_prompt(
     *,
     query: str,
@@ -623,11 +638,12 @@ def build_prompt(
     page_title: str,
     history: list[tuple[str, str]],
     selected_pages: list[dict[str, Any]],
+    advisor: bool = False,
 ) -> str:
     turns = "\n".join(
         f"{role}: {content[:800]}" for role, content in history[-8:] if content.strip()
     )
-    return f"""The visitor is on a public Towards AI page.
+    prompt = f"""The visitor is on a public Towards AI page.
 
 <NON_EVIDENCE_REQUEST_CONTEXT>
 Current URL: {current_url or "unknown"}
@@ -661,6 +677,9 @@ If the evidence contains no directly relevant facts, return not_found.
 You cannot confirm it. Do not use not_found when the evidence contains supported
 correcting facts.
 """
+    if advisor:
+        prompt += ADVISOR_INSTRUCTION
+    return prompt
 
 
 def _clean_usage(usage: dict[str, Any]) -> dict[str, Any]:

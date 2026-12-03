@@ -1111,3 +1111,62 @@ def test_competitor_comparison_spans_are_never_offer_evidence(
 
     assert result.status == "validation_failure"
     assert "competitor comparison" in result.validation_error
+
+
+def test_reply_and_follow_up_wrap_the_cited_claims() -> None:
+    """Louis (2026-12-03): the helper must type back in its own words."""
+    sentence = "Members also receive two live sessions every week."
+    payload = json.loads(_model_json(text=sentence, quote=sentence))
+    payload["reply"] = "Since you're already an expert and mainly want mentorship, this fits."
+    payload["follow_up"] = "Do you also want a course, or only the mentoring?"
+    result = llm.validate_grounded_result(json.dumps(payload), [MENTORSHIP_PAGE])
+
+    assert result.is_answered
+    assert result.answer == "\n\n".join(
+        [payload["reply"], sentence, payload["follow_up"]]
+    )
+
+
+def test_clarify_asks_a_question_without_claims() -> None:
+    raw = json.dumps(
+        {
+            "status": "clarify",
+            "claims": [],
+            "reply": "Happy to help you find mentoring that fits.",
+            "follow_up": "What would you most like a mentor's help with?",
+        }
+    )
+    result = llm.validate_grounded_result(raw, [MENTORSHIP_PAGE])
+
+    assert result.is_answered
+    assert result.status == "clarify"
+    assert result.answer.endswith("What would you most like a mentor's help with?")
+    assert result.cited_chunks == ()
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        {"reply": "The mentorship costs $199 a month."},
+        {"reply": "You get two calls every week."},
+        {"reply": "See https://towardsai.com/academy/ for details."},
+        {"follow_up": "Tell me your goal."},
+        {"follow_up": "What is your goal? And your level?"},
+        {"reply": "x" * 400},
+        {"reply": 3},
+    ],
+)
+def test_own_words_may_not_carry_unchecked_facts(extra: dict) -> None:
+    sentence = "Members also receive two live sessions every week."
+    payload = {**json.loads(_model_json(text=sentence, quote=sentence)), **extra}
+    result = llm.validate_grounded_result(json.dumps(payload), [MENTORSHIP_PAGE])
+
+    assert result.status == "validation_failure"
+    assert result.answer == ""
+
+
+def test_clarify_needs_a_question_and_no_claims() -> None:
+    no_question = json.dumps({"status": "clarify", "claims": [], "reply": "Sure."})
+    assert llm.validate_grounded_result(no_question, [MENTORSHIP_PAGE]).status == (
+        "validation_failure"
+    )

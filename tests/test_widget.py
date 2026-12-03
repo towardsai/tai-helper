@@ -145,17 +145,13 @@ def test_decide_flow_runs_without_any_request() -> None:
 
     source = widget_source()
     start = source.index("// ---- \"Help me decide\" course finder")
-    # askDuringFlow (after this block) is the one deliberate model call:
-    # a question the visitor types mid-way.
-    end = source.index("// Questions typed while the finder runs")
+    # converseFromFlow (after this block) is the one deliberate model call:
+    # anything the visitor types mid-way.
+    end = source.index("// Once the visitor types anything")
     assert "fetch(" not in source[start:end]
     assert "send(" not in source[start:end]
     starter = function_body(source, "function startStarter(text)")
     assert "startDecideFlow()" in starter
-    # typed "Something else" answers stay local too
-    submit = source[source.index('form.addEventListener("submit"') :]
-    submit = submit[: submit.index("\n  });\n")]
-    assert submit.index("answerQuestion(") < submit.index("send(")
 
 
 def test_decide_flow_followups_carry_the_visitor_profile() -> None:
@@ -243,19 +239,23 @@ def test_decide_flow_links_resolve_to_catalogued_towardsai_pages() -> None:
             assert pick["why"].strip()
 
 
-def test_questions_typed_during_the_finder_are_answered() -> None:
-    """Louis: a question typed mid-finder must get an answer, not be taken as
-    the answer to the finder's question."""
+def test_anything_typed_during_the_finder_gets_a_typed_reply() -> None:
+    """Louis (2026-12-03): "from the point where people type, I want you to
+    type back and customize the answers and not give options like these"."""
 
     source = widget_source()
     submit = source[source.index('form.addEventListener("submit"') :]
     submit = submit[: submit.index("\n  });\n")]
-    assert "looksLikeQuestion(typed)" in submit
-    assert "askDuringFlow(typed)" in submit
-    ask = function_body(source, "function askDuringFlow(text)")
-    assert "send(text, DECIDE_FLOW.starter" in ask
-    assert "renderQuestion(question)" in ask
-    assert "About me so far" in ask
+    assert "converseFromFlow(typed)" in submit
+    assert "answerQuestion(" not in submit
+    converse = function_body(source, "function converseFromFlow(typed)")
+    assert "interpretTyped(typed)" in converse
+    assert "About me so far" in converse
+    assert "I still need to know" in converse
+    assert "state.flow = null" in converse
+    assert "send(typed, DECIDE_FLOW.starter" in converse
+    # no option buttons after typing: renderQuestion is never called from here
+    assert "renderQuestion(" not in converse
     show = function_body(source, "function showInput()")
     assert "!state.flow" in show
 
@@ -267,16 +267,6 @@ def test_finder_shows_the_text_box_from_the_start() -> None:
     source = widget_source()
     start = function_body(source, "function startDecideFlow()")
     assert "showInput()" in start
-
-
-def test_typed_answers_are_said_back_not_skipped() -> None:
-    source = widget_source()
-    assert '"typedAck":' in source
-    answer = function_body(source, "function answerQuestion(question, value, label, typed)")
-    assert "DECIDE_FLOW.typedAck" in answer
-    submit = source[source.index('form.addEventListener("submit"') :]
-    submit = submit[: submit.index("\n  });\n")]
-    assert 'answerQuestion(current, "other", typed.slice(0, 200), true)' in submit
 
 
 def test_widget_is_not_cached_for_long() -> None:
@@ -293,7 +283,6 @@ def test_typed_text_can_answer_several_finder_questions() -> None:
     source = widget_source()
     assert source.count('"match":') >= 10
     assert "function interpretTyped(text)" in source
-    assert "function answerFromText(typed)" in source
     ask = function_body(source, "function askNextQuestion()")
     assert "!flow.answers[questions[index].id]" in ask
 

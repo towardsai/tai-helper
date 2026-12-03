@@ -805,6 +805,19 @@ def generate_answer(prompt: str) -> LLMResult:
     started = time.monotonic()
     primary_error: Exception | None = None
 
+    if settings.primary_provider == "gemini" and settings.gemini_api_key:
+        try:
+            return _with_latency(_generate_gemini_answer(prompt), started)
+        except Exception:
+            if not settings.primary_api_key:
+                raise
+            logger.warning(
+                "Gemini generation failed; falling back to OpenRouter.", exc_info=True
+            )
+            result = _generate_primary_answer(prompt)
+            result.usage["fallback_from"] = GEMINI_PROVIDER
+            return _with_latency(result, started)
+
     if settings.primary_api_key:
         try:
             result = _generate_primary_answer(prompt)

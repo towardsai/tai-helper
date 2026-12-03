@@ -942,4 +942,5 @@ def test_grounding_query_leaves_self_contained_questions_alone() -> None:
 def test_which_course_questions_have_a_prompt_rule() -> None:
     from tai_helper import llm
 
-    assert "asks which course covers" in llm.SYSTEM_INSTRUCTION
+    assert "asks which course (or courses) covers" in llm.SYSTEM_INSTRUCTION
+    assert "not ambiguous when several courses match" in llm.SYSTEM_INSTRUCTION

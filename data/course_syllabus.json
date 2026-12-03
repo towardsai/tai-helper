@@ -1,0 +1,3216 @@
+{
+  "generated_at": "2026-12-03T11:35:13.251923+00:00",
+  "note": "Curriculum-level facts only: public module and lesson titles plus tool and topic names. Regenerate with scripts/build_course_syllabus.py.",
+  "private_lesson_corpus_read": false,
+  "courses": [
+    {
+      "offer_id": "agent-engineering",
+      "name": "Agent Engineering",
+      "url": "https://towardsai.com/academy/agent-engineering/",
+      "citation_url": "https://towardsai.com/academy/agent-engineering/#curriculum",
+      "curriculum_url": "https://academy.towardsai.net/courses/agent-engineering",
+      "material_scanned": [
+        "github.com/towardsai/agentic-ai-engineering-course/lessons",
+        "github.com/towardsai/agent-course-notebooks/notebooks"
+      ],
+      "modules": [
+        {
+          "title": "Part 1: Foundations of Agents and Workflows",
+          "lessons": [
+            "Lesson 0: Build a Research and Writing Agent with MCP",
+            "Lesson 1, Part 1: The AI Engineer & The Agent Landscape",
+            "Lesson 1, Part 2: Inside the Systems You Build",
+            "Lesson 1, Part 3: How to Run the Code Exercises",
+            "Lesson 2: LLM Workflows vs. AI Agents -The AI Engineer's Dilemma",
+            "Lesson 3: Context Engineering",
+            "Lesson 4: Structured Outputs",
+            "Lesson 5: LLM Workflow Patterns",
+            "Lesson 6: Tools",
+            "Lesson 7: Planning and Reasoning",
+            "Lesson 8: ReAct Practice",
+            "Lesson 9: RAG Focus",
+            "Lesson 10: Memory for Agents",
+            "Lesson 11: Multimodal Data"
+          ]
+        },
+        {
+          "title": "Part 2A: Building Agentic Systems; Preparing to Build our Central Research Agent and Writing Workflow",
+          "lessons": [
+            "Lesson 12: Central Project: Scope & Design",
+            "Lesson 13: Agent Frameworks Overview & Comparison",
+            "Lesson 14: LLM Agent System Design Considerations and Framework",
+            "Running the Agents"
+          ]
+        },
+        {
+          "title": "Part 2B: Building Agentic Systems; Building our Central Research Agent",
+          "lessons": [
+            "Lesson 15: Nova End-to-End Project Walkthrough",
+            "Lesson 16: Foundations of Agentic Systems with FastMCP",
+            "Lesson 17: Initial Data Ingestion and Tooling",
+            "Lesson 18: The Research Loop: Query Generation, Perplexity, and Human Feedback",
+            "Lesson 19: Final Outputs and Agent Completion"
+          ]
+        },
+        {
+          "title": "Part 2C: Building Agentic Systems; Building our Central Writing Workflow",
+          "lessons": [
+            "Lesson 20: Brown End-to-End Project Walkthrough",
+            "Lesson 21: Behind the Scenes of Iterating AI Architectures with the Brown Writing Agent",
+            "Lesson 22: Implementing the Foundations of the Writing Workflow",
+            "Lesson 23: Reviewing and Editing Through the Evaluator-Optimizer Pattern",
+            "Lesson 24: Human-in-the-Loop Through MCP Servers",
+            "Lesson 25: Orchestrate and Integrate Our Capstone Agents",
+            "Lesson 26: End-to-End Demo: Generating a Course Lesson"
+          ]
+        },
+        {
+          "title": "Part 3: Evaluation, Observability, Optimizations, and Deployment",
+          "lessons": [
+            "Lesson 27: Agent Observability with Opik",
+            "Lesson 28: Creating Datasets for AI Evals",
+            "Lesson 29: Defining the Evaluation Processes and Metrics Theory",
+            "Lesson 30: Evaluating the Writing Workflow",
+            "Lesson 31: Continuous Integration for AI Engineering",
+            "Lesson 32: Preparing For Deployment: Authentication and Docker",
+            "Lesson 33: Preparing For Deployment: Database and File Download/Upload",
+            "Lesson 34: Continuous Deployment for AI Engineering",
+            "Lesson 35: MCP vs. Skills vs. CLI",
+            "Lesson 36: Creating Proper Agent Skills"
+          ]
+        },
+        {
+          "title": "Part 4: Instructions for Students Capstone Project and Certification",
+          "lessons": [
+            "Part 4: Building Your Own MCP Server (To Receive Certification)",
+            "Part 4: Project Submission"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "LangChain",
+          "kind": "tool",
+          "where": [
+            "the lesson “Lesson 22: Implementing the Foundations of the Writing Workflow”",
+            "the lesson “Lesson 11: Multimodal Data”",
+            "the lesson “Lesson 26: End-to-End Demo: Generating a Course Lesson”"
+          ],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "LangGraph",
+          "kind": "tool",
+          "where": [
+            "the lesson “Lesson 26: End-to-End Demo: Generating a Course Lesson”",
+            "the lesson “Lesson 23: Reviewing and Editing Through the Evaluator-Optimizer Pattern”",
+            "the lesson “Lesson 11: Multimodal Data”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "MCP",
+          "kind": "tool",
+          "where": [
+            "the lesson “Lesson 24: Human-in-the-Loop Through MCP Servers”",
+            "the lesson “Lesson 0: Build a Research and Writing Agent with MCP”",
+            "the lesson “Lesson 35: MCP vs Skills vs CLI”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "FastMCP",
+          "kind": "tool",
+          "where": [
+            "the lesson “Lesson 16: Foundations of Agentic Systems with FastMCP”",
+            "the lesson “Lesson 24: Human-in-the-Loop Through MCP Servers”",
+            "the lesson “Lesson 25: Orchestrate and Integrate Our Capstone Agents”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "Pydantic",
+          "kind": "tool",
+          "where": [
+            "the lesson “Lesson 22: Implementing the Foundations of the Writing Workflow”",
+            "the lesson “Lesson 4: Structured Outputs”",
+            "the lesson “Lesson 23: Reviewing and Editing Through the Evaluator-Optimizer Pattern”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "the Google Gemini API",
+          "kind": "tool",
+          "where": [
+            "the lesson “Lesson 4: Structured Outputs”",
+            "the lesson “Lesson 11: Multimodal Data”",
+            "the lesson “Lesson 5: LLM Workflow Patterns”"
+          ],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "Perplexity",
+          "kind": "tool",
+          "where": [
+            "the lesson “Lesson 18: The Research Loop: Query Generation, Perplexity, and Human Feedback”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "ChromaDB",
+          "kind": "tool",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        },
+        {
+          "name": "mem0",
+          "kind": "tool",
+          "where": [
+            "the lesson “Lesson 10: Memory for Agents”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "Firecrawl",
+          "kind": "tool",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "Tavily",
+          "kind": "tool",
+          "where": [],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "gitingest",
+          "kind": "tool",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "Opik",
+          "kind": "tool",
+          "where": [
+            "the lesson “Lesson 27: Agent Observability with Opik”",
+            "the lesson “Lesson 30: Evaluating the Writing Workflow”",
+            "the lesson “Lesson 28: Creating Datasets for AI Evals”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "Docker",
+          "kind": "tool",
+          "where": [
+            "the lesson “Lesson 32: Preparing For Deployment: Authentication and Docker”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "GitHub Actions",
+          "kind": "tool",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        },
+        {
+          "name": "Google Cloud (GCP)",
+          "kind": "tool",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "Descope",
+          "kind": "tool",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "Claude",
+          "kind": "tool",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        },
+        {
+          "name": "Gemini",
+          "kind": "tool",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        },
+        {
+          "name": "Claude Code",
+          "kind": "tool",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        },
+        {
+          "name": "Cursor",
+          "kind": "tool",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        }
+      ],
+      "topics": [
+        {
+          "name": "RAG",
+          "kind": "topic",
+          "where": [
+            "the lesson “Lesson 9: RAG Focus”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "agentic RAG",
+          "kind": "topic",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        },
+        {
+          "name": "prompt engineering",
+          "kind": "topic",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        },
+        {
+          "name": "context engineering",
+          "kind": "topic",
+          "where": [
+            "the lesson “Lesson 3: Context Engineering”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "structured outputs",
+          "kind": "topic",
+          "where": [
+            "the lesson “Lesson 4: Structured Outputs”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "function calling and tool use",
+          "kind": "topic",
+          "where": [
+            "the lesson “Lesson 6: Tools”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "AI agents",
+          "kind": "topic",
+          "where": [
+            "the lesson “Lesson 0: Build a Research and Writing Agent with MCP”",
+            "the lesson “Lesson 1, Part 1: The AI Engineer & The Agent Landscape”",
+            "the lesson “Lesson 2: LLM Workflows vs AI Agents -The AI Engineer's Dilemma”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "multi-agent systems",
+          "kind": "topic",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        },
+        {
+          "name": "ReAct",
+          "kind": "topic",
+          "where": [
+            "the lesson “Lesson 8: ReAct Practice”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "agent memory",
+          "kind": "topic",
+          "where": [
+            "the lesson “Lesson 10: Memory for Agents”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "evaluation",
+          "kind": "topic",
+          "where": [
+            "the lesson “Lesson 28: Creating Datasets for AI Evals”",
+            "the lesson “Lesson 29: Defining the Evaluation Processes and Metrics Theory”",
+            "the lesson “Lesson 30: Evaluating the Writing Workflow”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "observability",
+          "kind": "topic",
+          "where": [
+            "the lesson “Lesson 27: Agent Observability with Opik”",
+            "the module “Part 3: Evaluation, Observability, Optimizations, and Deployment”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "human-in-the-loop",
+          "kind": "topic",
+          "where": [
+            "the lesson “Lesson 24: Human-in-the-Loop Through MCP Servers”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "multimodal AI",
+          "kind": "topic",
+          "where": [
+            "the lesson “Lesson 11: Multimodal Data”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "deployment",
+          "kind": "topic",
+          "where": [
+            "the lesson “Lesson 32: Preparing For Deployment: Authentication and Docker”",
+            "the lesson “Lesson 33: Preparing For Deployment: Database and File Download/Upload”",
+            "the lesson “Lesson 34: Continuous Deployment for AI Engineering”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "CI/CD",
+          "kind": "topic",
+          "where": [
+            "the lesson “Lesson 31: Continuous Integration for AI Engineering”",
+            "the lesson “Lesson 34: Continuous Deployment for AI Engineering”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "web scraping",
+          "kind": "topic",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        },
+        {
+          "name": "Python",
+          "kind": "topic",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        }
+      ],
+      "notes": [
+        "Agent Engineering builds structured outputs, workflow patterns, tools and the ReAct loop from scratch in Python with the Gemini API and Pydantic, without an agent framework (Lessons 4, 5, 6 and 8).",
+        "Agent Engineering uses LangChain to build the multimodal ReAct agent in Lesson 11 and for chat-model and tool abstractions in the writing workflow.",
+        "Agent Engineering orchestrates its writing workflow with LangGraph workflows, starting in Lesson 23."
+      ],
+      "mentioned_in_passing": [
+        "LlamaIndex",
+        "CrewAI",
+        "AutoGen",
+        "Haystack",
+        "PydanticAI",
+        "LangSmith"
+      ],
+      "not_mentioned": [
+        "DSPy",
+        "smolagents",
+        "Semantic Kernel",
+        "OpenAI Agents SDK",
+        "Qdrant",
+        "Pinecone",
+        "Weaviate",
+        "Langfuse",
+        "Streamlit",
+        "n8n"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "syllabus-agent-engineering-modules-0",
+          "heading": "Agent Engineering syllabus: modules and lessons",
+          "text": "Agent Engineering module “Part 1: Foundations of Agents and Workflows” includes “Lesson 0: Build a Research and Writing Agent with MCP”; “Lesson 1, Part 1: The AI Engineer & The Agent Landscape”; “Lesson 1, Part 2: Inside the Systems You Build”; “Lesson 1, Part 3: How to Run the Code Exercises”. Agent Engineering module “Part 1: Foundations of Agents and Workflows” includes “Lesson 2: LLM Workflows vs AI Agents -The AI Engineer's Dilemma”; “Lesson 3: Context Engineering”; “Lesson 4: Structured Outputs”; “Lesson 5: LLM Workflow Patterns”; “Lesson 6: Tools”; “Lesson 7: Planning and Reasoning”. Agent Engineering module “Part 1: Foundations of Agents and Workflows” includes “Lesson 8: ReAct Practice”; “Lesson 9: RAG Focus”; “Lesson 10: Memory for Agents”; “Lesson 11: Multimodal Data”. Agent Engineering module “Part 2A: Building Agentic Systems; Preparing to Build our Central Research Agent and Writing Workflow” includes “Lesson 12: Central Project: Scope & Design”; “Lesson 13: Agent Frameworks Overview & Comparison”; “Lesson 14: LLM Agent System Design Considerations and Framework”. Agent Engineering module “Part 2A: Building Agentic Systems; Preparing to Build our Central Research Agent and Writing Workflow” includes “Running the Agents”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-agent-engineering-modules-0:span-0",
+              "text": "Agent Engineering module “Part 1: Foundations of Agents and Workflows” includes “Lesson 0: Build a Research and Writing Agent with MCP”; “Lesson 1, Part 1: The AI Engineer & The Agent Landscape”; “Lesson 1, Part 2: Inside the Systems You Build”; “Lesson 1, Part 3: How to Run the Code Exercises”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-modules-0:span-1",
+              "text": "Agent Engineering module “Part 1: Foundations of Agents and Workflows” includes “Lesson 2: LLM Workflows vs AI Agents -The AI Engineer's Dilemma”; “Lesson 3: Context Engineering”; “Lesson 4: Structured Outputs”; “Lesson 5: LLM Workflow Patterns”; “Lesson 6: Tools”; “Lesson 7: Planning and Reasoning”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-modules-0:span-2",
+              "text": "Agent Engineering module “Part 1: Foundations of Agents and Workflows” includes “Lesson 8: ReAct Practice”; “Lesson 9: RAG Focus”; “Lesson 10: Memory for Agents”; “Lesson 11: Multimodal Data”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-modules-0:span-3",
+              "text": "Agent Engineering module “Part 2A: Building Agentic Systems; Preparing to Build our Central Research Agent and Writing Workflow” includes “Lesson 12: Central Project: Scope & Design”; “Lesson 13: Agent Frameworks Overview & Comparison”; “Lesson 14: LLM Agent System Design Considerations and Framework”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-modules-0:span-4",
+              "text": "Agent Engineering module “Part 2A: Building Agentic Systems; Preparing to Build our Central Research Agent and Writing Workflow” includes “Running the Agents”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-agent-engineering-modules-1",
+          "heading": "Agent Engineering syllabus: modules and lessons",
+          "text": "Agent Engineering module “Part 2B: Building Agentic Systems; Building our Central Research Agent” includes “Lesson 15: Nova End-to-End Project Walkthrough”; “Lesson 16: Foundations of Agentic Systems with FastMCP”; “Lesson 17: Initial Data Ingestion and Tooling”. Agent Engineering module “Part 2B: Building Agentic Systems; Building our Central Research Agent” includes “Lesson 18: The Research Loop: Query Generation, Perplexity, and Human Feedback”; “Lesson 19: Final Outputs and Agent Completion”. Agent Engineering module “Part 2C: Building Agentic Systems; Building our Central Writing Workflow” includes “Lesson 20: Brown End-to-End Project Walkthrough”; “Lesson 21: Behind the Scenes of Iterating AI Architectures with the Brown Writing Agent”; “Lesson 22: Implementing the Foundations of the Writing Workflow”. Agent Engineering module “Part 2C: Building Agentic Systems; Building our Central Writing Workflow” includes “Lesson 23: Reviewing and Editing Through the Evaluator-Optimizer Pattern”; “Lesson 24: Human-in-the-Loop Through MCP Servers”; “Lesson 25: Orchestrate and Integrate Our Capstone Agents”. Agent Engineering module “Part 2C: Building Agentic Systems; Building our Central Writing Workflow” includes “Lesson 26: End-to-End Demo: Generating a Course Lesson”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-agent-engineering-modules-1:span-0",
+              "text": "Agent Engineering module “Part 2B: Building Agentic Systems; Building our Central Research Agent” includes “Lesson 15: Nova End-to-End Project Walkthrough”; “Lesson 16: Foundations of Agentic Systems with FastMCP”; “Lesson 17: Initial Data Ingestion and Tooling”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-modules-1:span-1",
+              "text": "Agent Engineering module “Part 2B: Building Agentic Systems; Building our Central Research Agent” includes “Lesson 18: The Research Loop: Query Generation, Perplexity, and Human Feedback”; “Lesson 19: Final Outputs and Agent Completion”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-modules-1:span-2",
+              "text": "Agent Engineering module “Part 2C: Building Agentic Systems; Building our Central Writing Workflow” includes “Lesson 20: Brown End-to-End Project Walkthrough”; “Lesson 21: Behind the Scenes of Iterating AI Architectures with the Brown Writing Agent”; “Lesson 22: Implementing the Foundations of the Writing Workflow”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-modules-1:span-3",
+              "text": "Agent Engineering module “Part 2C: Building Agentic Systems; Building our Central Writing Workflow” includes “Lesson 23: Reviewing and Editing Through the Evaluator-Optimizer Pattern”; “Lesson 24: Human-in-the-Loop Through MCP Servers”; “Lesson 25: Orchestrate and Integrate Our Capstone Agents”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-modules-1:span-4",
+              "text": "Agent Engineering module “Part 2C: Building Agentic Systems; Building our Central Writing Workflow” includes “Lesson 26: End-to-End Demo: Generating a Course Lesson”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-agent-engineering-modules-2",
+          "heading": "Agent Engineering syllabus: modules and lessons",
+          "text": "Agent Engineering module “Part 3: Evaluation, Observability, Optimizations, and Deployment” includes “Lesson 27: Agent Observability with Opik”; “Lesson 28: Creating Datasets for AI Evals”; “Lesson 29: Defining the Evaluation Processes and Metrics Theory”; “Lesson 30: Evaluating the Writing Workflow”. Agent Engineering module “Part 3: Evaluation, Observability, Optimizations, and Deployment” includes “Lesson 31: Continuous Integration for AI Engineering”; “Lesson 32: Preparing For Deployment: Authentication and Docker”; “Lesson 33: Preparing For Deployment: Database and File Download/Upload”. Agent Engineering module “Part 3: Evaluation, Observability, Optimizations, and Deployment” includes “Lesson 34: Continuous Deployment for AI Engineering”; “Lesson 35: MCP vs Skills vs CLI”; “Lesson 36: Creating Proper Agent Skills”. Agent Engineering module “Part 4: Instructions for Students Capstone Project and Certification” includes “Part 4: Building Your Own MCP Server (To Receive Certification)”; “Part 4: Project Submission”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-agent-engineering-modules-2:span-0",
+              "text": "Agent Engineering module “Part 3: Evaluation, Observability, Optimizations, and Deployment” includes “Lesson 27: Agent Observability with Opik”; “Lesson 28: Creating Datasets for AI Evals”; “Lesson 29: Defining the Evaluation Processes and Metrics Theory”; “Lesson 30: Evaluating the Writing Workflow”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-modules-2:span-1",
+              "text": "Agent Engineering module “Part 3: Evaluation, Observability, Optimizations, and Deployment” includes “Lesson 31: Continuous Integration for AI Engineering”; “Lesson 32: Preparing For Deployment: Authentication and Docker”; “Lesson 33: Preparing For Deployment: Database and File Download/Upload”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-modules-2:span-2",
+              "text": "Agent Engineering module “Part 3: Evaluation, Observability, Optimizations, and Deployment” includes “Lesson 34: Continuous Deployment for AI Engineering”; “Lesson 35: MCP vs Skills vs CLI”; “Lesson 36: Creating Proper Agent Skills”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-modules-2:span-3",
+              "text": "Agent Engineering module “Part 4: Instructions for Students Capstone Project and Certification” includes “Part 4: Building Your Own MCP Server (To Receive Certification)”; “Part 4: Project Submission”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-agent-engineering-tools-0",
+          "heading": "Agent Engineering syllabus: tools, frameworks and libraries",
+          "text": "Agent Engineering builds structured outputs, workflow patterns, tools and the ReAct loop from scratch in Python with the Gemini API and Pydantic, without an agent framework (Lessons 4, 5, 6 and 8). Agent Engineering uses LangChain to build the multimodal ReAct agent in Lesson 11 and for chat-model and tool abstractions in the writing workflow. Agent Engineering orchestrates its writing workflow with LangGraph workflows, starting in Lesson 23. Agent Engineering covers LangChain in the lesson “Lesson 22: Implementing the Foundations of the Writing Workflow”, the lesson “Lesson 11: Multimodal Data” and the lesson “Lesson 26: End-to-End Demo: Generating a Course Lesson”. Agent Engineering covers LangGraph in the lesson “Lesson 26: End-to-End Demo: Generating a Course Lesson”, the lesson “Lesson 23: Reviewing and Editing Through the Evaluator-Optimizer Pattern” and the lesson “Lesson 11: Multimodal Data”. Agent Engineering covers MCP in the lesson “Lesson 24: Human-in-the-Loop Through MCP Servers”, the lesson “Lesson 0: Build a Research and Writing Agent with MCP” and the lesson “Lesson 35: MCP vs Skills vs CLI”. Agent Engineering covers FastMCP in the lesson “Lesson 16: Foundations of Agentic Systems with FastMCP”, the lesson “Lesson 24: Human-in-the-Loop Through MCP Servers” and the lesson “Lesson 25: Orchestrate and Integrate Our Capstone Agents”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-agent-engineering-tools-0:span-0",
+              "text": "Agent Engineering builds structured outputs, workflow patterns, tools and the ReAct loop from scratch in Python with the Gemini API and Pydantic, without an agent framework (Lessons 4, 5, 6 and 8)."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-0:span-1",
+              "text": "Agent Engineering uses LangChain to build the multimodal ReAct agent in Lesson 11 and for chat-model and tool abstractions in the writing workflow."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-0:span-2",
+              "text": "Agent Engineering orchestrates its writing workflow with LangGraph workflows, starting in Lesson 23."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-0:span-3",
+              "text": "Agent Engineering covers LangChain in the lesson “Lesson 22: Implementing the Foundations of the Writing Workflow”, the lesson “Lesson 11: Multimodal Data” and the lesson “Lesson 26: End-to-End Demo: Generating a Course Lesson”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-0:span-4",
+              "text": "Agent Engineering covers LangGraph in the lesson “Lesson 26: End-to-End Demo: Generating a Course Lesson”, the lesson “Lesson 23: Reviewing and Editing Through the Evaluator-Optimizer Pattern” and the lesson “Lesson 11: Multimodal Data”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-0:span-5",
+              "text": "Agent Engineering covers MCP in the lesson “Lesson 24: Human-in-the-Loop Through MCP Servers”, the lesson “Lesson 0: Build a Research and Writing Agent with MCP” and the lesson “Lesson 35: MCP vs Skills vs CLI”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-0:span-6",
+              "text": "Agent Engineering covers FastMCP in the lesson “Lesson 16: Foundations of Agentic Systems with FastMCP”, the lesson “Lesson 24: Human-in-the-Loop Through MCP Servers” and the lesson “Lesson 25: Orchestrate and Integrate Our Capstone Agents”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-agent-engineering-tools-1",
+          "heading": "Agent Engineering syllabus: tools, frameworks and libraries",
+          "text": "Agent Engineering covers Pydantic in the lesson “Lesson 22: Implementing the Foundations of the Writing Workflow”, the lesson “Lesson 4: Structured Outputs” and the lesson “Lesson 23: Reviewing and Editing Through the Evaluator-Optimizer Pattern”. Agent Engineering covers the Google Gemini API in the lesson “Lesson 4: Structured Outputs”, the lesson “Lesson 11: Multimodal Data” and the lesson “Lesson 5: LLM Workflow Patterns”. Agent Engineering covers Perplexity in the lesson “Lesson 18: The Research Loop: Query Generation, Perplexity, and Human Feedback”. Agent Engineering covers ChromaDB, as described on the course page. Agent Engineering covers mem0 in the lesson “Lesson 10: Memory for Agents”. Agent Engineering covers Firecrawl in the course project code. Agent Engineering covers Tavily in the course project code. Agent Engineering covers gitingest in the course project code. Agent Engineering covers Opik in the lesson “Lesson 27: Agent Observability with Opik”, the lesson “Lesson 30: Evaluating the Writing Workflow” and the lesson “Lesson 28: Creating Datasets for AI Evals”. Agent Engineering covers Docker in the lesson “Lesson 32: Preparing For Deployment: Authentication and Docker”. Agent Engineering covers GitHub Actions, as described on the course page. Agent Engineering covers Google Cloud (GCP) in the course project code. Agent Engineering covers Descope in the course project code. Agent Engineering covers Claude, as described on the course page.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-agent-engineering-tools-1:span-0",
+              "text": "Agent Engineering covers Pydantic in the lesson “Lesson 22: Implementing the Foundations of the Writing Workflow”, the lesson “Lesson 4: Structured Outputs” and the lesson “Lesson 23: Reviewing and Editing Through the Evaluator-Optimizer Pattern”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-1:span-1",
+              "text": "Agent Engineering covers the Google Gemini API in the lesson “Lesson 4: Structured Outputs”, the lesson “Lesson 11: Multimodal Data” and the lesson “Lesson 5: LLM Workflow Patterns”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-1:span-2",
+              "text": "Agent Engineering covers Perplexity in the lesson “Lesson 18: The Research Loop: Query Generation, Perplexity, and Human Feedback”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-1:span-3",
+              "text": "Agent Engineering covers ChromaDB, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-1:span-4",
+              "text": "Agent Engineering covers mem0 in the lesson “Lesson 10: Memory for Agents”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-1:span-5",
+              "text": "Agent Engineering covers Firecrawl in the course project code."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-1:span-6",
+              "text": "Agent Engineering covers Tavily in the course project code."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-1:span-7",
+              "text": "Agent Engineering covers gitingest in the course project code."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-1:span-8",
+              "text": "Agent Engineering covers Opik in the lesson “Lesson 27: Agent Observability with Opik”, the lesson “Lesson 30: Evaluating the Writing Workflow” and the lesson “Lesson 28: Creating Datasets for AI Evals”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-1:span-9",
+              "text": "Agent Engineering covers Docker in the lesson “Lesson 32: Preparing For Deployment: Authentication and Docker”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-1:span-10",
+              "text": "Agent Engineering covers GitHub Actions, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-1:span-11",
+              "text": "Agent Engineering covers Google Cloud (GCP) in the course project code."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-1:span-12",
+              "text": "Agent Engineering covers Descope in the course project code."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-1:span-13",
+              "text": "Agent Engineering covers Claude, as described on the course page."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-agent-engineering-tools-2",
+          "heading": "Agent Engineering syllabus: tools, frameworks and libraries",
+          "text": "Agent Engineering covers Gemini, as described on the course page. Agent Engineering covers Claude Code, as described on the course page. Agent Engineering covers Cursor, as described on the course page. Agent Engineering mentions LlamaIndex, CrewAI, AutoGen, Haystack, PydanticAI and LangSmith in lesson text but does not use them in its course code or list them in its curriculum. Agent Engineering does not mention DSPy, smolagents, Semantic Kernel, OpenAI Agents SDK, Qdrant, Pinecone, Weaviate, Langfuse, Streamlit or n8n in its curriculum, course page or course material.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-agent-engineering-tools-2:span-0",
+              "text": "Agent Engineering covers Gemini, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-2:span-1",
+              "text": "Agent Engineering covers Claude Code, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-2:span-2",
+              "text": "Agent Engineering covers Cursor, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-2:span-3",
+              "text": "Agent Engineering mentions LlamaIndex, CrewAI, AutoGen, Haystack, PydanticAI and LangSmith in lesson text but does not use them in its course code or list them in its curriculum."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-tools-2:span-4",
+              "text": "Agent Engineering does not mention DSPy, smolagents, Semantic Kernel, OpenAI Agents SDK, Qdrant, Pinecone, Weaviate, Langfuse, Streamlit or n8n in its curriculum, course page or course material."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-agent-engineering-topics-0",
+          "heading": "Agent Engineering syllabus: topics",
+          "text": "Agent Engineering covers RAG in the lesson “Lesson 9: RAG Focus”. Agent Engineering covers agentic RAG, as described on the course page. Agent Engineering covers prompt engineering, as described on the course page. Agent Engineering covers context engineering in the lesson “Lesson 3: Context Engineering”. Agent Engineering covers structured outputs in the lesson “Lesson 4: Structured Outputs”. Agent Engineering covers function calling and tool use in the lesson “Lesson 6: Tools”. Agent Engineering covers AI agents in the lesson “Lesson 0: Build a Research and Writing Agent with MCP”, the lesson “Lesson 1, Part 1: The AI Engineer & The Agent Landscape” and the lesson “Lesson 2: LLM Workflows vs AI Agents -The AI Engineer's Dilemma”. Agent Engineering covers multi-agent systems, as described on the course page. Agent Engineering covers ReAct in the lesson “Lesson 8: ReAct Practice”. Agent Engineering covers agent memory in the lesson “Lesson 10: Memory for Agents”. Agent Engineering covers evaluation in the lesson “Lesson 28: Creating Datasets for AI Evals”, the lesson “Lesson 29: Defining the Evaluation Processes and Metrics Theory” and the lesson “Lesson 30: Evaluating the Writing Workflow”. Agent Engineering covers observability in the lesson “Lesson 27: Agent Observability with Opik” and the module “Part 3: Evaluation, Observability, Optimizations, and Deployment”. Agent Engineering covers human-in-the-loop in the lesson “Lesson 24: Human-in-the-Loop Through MCP Servers”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-agent-engineering-topics-0:span-0",
+              "text": "Agent Engineering covers RAG in the lesson “Lesson 9: RAG Focus”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-0:span-1",
+              "text": "Agent Engineering covers agentic RAG, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-0:span-2",
+              "text": "Agent Engineering covers prompt engineering, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-0:span-3",
+              "text": "Agent Engineering covers context engineering in the lesson “Lesson 3: Context Engineering”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-0:span-4",
+              "text": "Agent Engineering covers structured outputs in the lesson “Lesson 4: Structured Outputs”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-0:span-5",
+              "text": "Agent Engineering covers function calling and tool use in the lesson “Lesson 6: Tools”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-0:span-6",
+              "text": "Agent Engineering covers AI agents in the lesson “Lesson 0: Build a Research and Writing Agent with MCP”, the lesson “Lesson 1, Part 1: The AI Engineer & The Agent Landscape” and the lesson “Lesson 2: LLM Workflows vs AI Agents -The AI Engineer's Dilemma”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-0:span-7",
+              "text": "Agent Engineering covers multi-agent systems, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-0:span-8",
+              "text": "Agent Engineering covers ReAct in the lesson “Lesson 8: ReAct Practice”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-0:span-9",
+              "text": "Agent Engineering covers agent memory in the lesson “Lesson 10: Memory for Agents”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-0:span-10",
+              "text": "Agent Engineering covers evaluation in the lesson “Lesson 28: Creating Datasets for AI Evals”, the lesson “Lesson 29: Defining the Evaluation Processes and Metrics Theory” and the lesson “Lesson 30: Evaluating the Writing Workflow”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-0:span-11",
+              "text": "Agent Engineering covers observability in the lesson “Lesson 27: Agent Observability with Opik” and the module “Part 3: Evaluation, Observability, Optimizations, and Deployment”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-0:span-12",
+              "text": "Agent Engineering covers human-in-the-loop in the lesson “Lesson 24: Human-in-the-Loop Through MCP Servers”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-agent-engineering-topics-1",
+          "heading": "Agent Engineering syllabus: topics",
+          "text": "Agent Engineering covers multimodal AI in the lesson “Lesson 11: Multimodal Data”. Agent Engineering covers deployment in the lesson “Lesson 32: Preparing For Deployment: Authentication and Docker”, the lesson “Lesson 33: Preparing For Deployment: Database and File Download/Upload” and the lesson “Lesson 34: Continuous Deployment for AI Engineering”. Agent Engineering covers CI/CD in the lesson “Lesson 31: Continuous Integration for AI Engineering” and the lesson “Lesson 34: Continuous Deployment for AI Engineering”. Agent Engineering covers web scraping, as described on the course page. Agent Engineering covers Python, as described on the course page.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-agent-engineering-topics-1:span-0",
+              "text": "Agent Engineering covers multimodal AI in the lesson “Lesson 11: Multimodal Data”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-1:span-1",
+              "text": "Agent Engineering covers deployment in the lesson “Lesson 32: Preparing For Deployment: Authentication and Docker”, the lesson “Lesson 33: Preparing For Deployment: Database and File Download/Upload” and the lesson “Lesson 34: Continuous Deployment for AI Engineering”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-1:span-2",
+              "text": "Agent Engineering covers CI/CD in the lesson “Lesson 31: Continuous Integration for AI Engineering” and the lesson “Lesson 34: Continuous Deployment for AI Engineering”."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-1:span-3",
+              "text": "Agent Engineering covers web scraping, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-agent-engineering-topics-1:span-4",
+              "text": "Agent Engineering covers Python, as described on the course page."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "offer_id": "full-stack-ai-engineering",
+      "name": "Full Stack AI Engineering",
+      "url": "https://towardsai.com/academy/full-stack-ai-engineering/",
+      "citation_url": "https://towardsai.com/academy/full-stack-ai-engineering/#curriculum",
+      "curriculum_url": "https://academy.towardsai.net/courses/beginner-to-advanced-llm-dev",
+      "material_scanned": [
+        "github.com/towardsai/course-full-stack-ai-engineering",
+        "github.com/towardsai/ai-tutor-rag-system/notebooks"
+      ],
+      "modules": [
+        {
+          "title": "Course Introduction and Understanding LLMs (9 Lessons)",
+          "lessons": [
+            "From Beginner to Advanced LLM Developer | The Towards AI Academy",
+            "Course Introduction and Logistics",
+            "Syllabus In-Depth",
+            "How to use LLMs via API",
+            "An LLM Developer’s Role is to Address AI’s Weaknesses and Increase its Capabilities",
+            "Why Prompt Engineering, RAG, Tools, and Fine-tuning?",
+            "Understanding AI and Large Language Models without Math or Code",
+            "Alien Intelligence Leads to Unintuitive Mistakes",
+            "Course Tools Guide"
+          ]
+        },
+        {
+          "title": "Part 1: Building our RAG AI Tutor - Using LLMs (10 Lessons)",
+          "lessons": [
+            "Part 1: Section Overview: Building Our RAG AI Tutor; Introduction to Using LLMs",
+            "To use a LLM or to not use it?",
+            "Choosing your LLM Part 1: Open vs Closed Source and Key Comparison Metrics",
+            "Choosing your LLM Part 2: Key Benchmarks and Leaderboards",
+            "What is Prompting? Talking with AI Models...",
+            "Prompting 101",
+            "What is Prompt Injection? Can you Hack a Prompt?",
+            "Building our AI Tutor System Prompt. Introducing Prompt Injection and Hacking",
+            "Evaluating and Iterating Prompts"
+          ]
+        },
+        {
+          "title": "Part 1: Building our RAG AI Tutor - RAG Basics (6 Lessons)",
+          "lessons": [
+            "Part 1: Section Overview: Building Our RAG AI Tutor; Using Basic RAG for Our Project",
+            "What is RAG?",
+            "RAG 101",
+            "Building your Knowledge Base for RAG",
+            "Building a basic RAG pipeline from scratch",
+            "Build an OpenAI GPT with our AI blog data"
+          ]
+        },
+        {
+          "title": "Part 1: Building our RAG AI Tutor - RAG with Llamaindex (7 Lessons)",
+          "lessons": [
+            "Part 1: Section Overview: Building Our RAG AI Tutor; Developing a RAG AI Tutor With LLamaIndex",
+            "Basic RAG with LlamaIndex",
+            "How vector DBs work and when to use one",
+            "Using a Vector Database",
+            "Improving Data Sources and Prompts",
+            "RAG Evaluations",
+            "Evaluating your RAG Pipeline"
+          ]
+        },
+        {
+          "title": "Part 1: Building our RAG AI Tutor - Using other LLMs and Embedding Models (6 Lessons)",
+          "lessons": [
+            "Part 1: Section Overview: Building Our RAG AI Tutor; Using Other LLMs and Embedding Models",
+            "Security, Privacy & Cost; Comparing 5 key ways to access LLMs",
+            "Using Llama 3.1 70B on Together.ai and comparing RAG performance",
+            "Ollama Tutorial: Running Deepseek Distill Locally",
+            "Multimodal LLMs and Their Role in RAG Pipelines",
+            "How to Select the Right Embedding Model for Your Use Case?"
+          ]
+        },
+        {
+          "title": "Part 1: Building our RAG AI Tutor - Collecting, Filtering and Cleaning Data (8 Lessons)",
+          "lessons": [
+            "Part 1: Section Overview: Building Our RAG AI Tutor; Collecting, Filtering, and Cleaning Data for RAG and LLM Pipelines",
+            "Scraping Data from Websites",
+            "Scraping via API with Firecrawl",
+            "Perplexity Web API",
+            "Web Search API",
+            "Structuring Your Data: OpenAI Structured JSON Outputs",
+            "Parsing Data with LlamaParse",
+            "Choosing Data Sources and Building our AI Tutor Dataset"
+          ]
+        },
+        {
+          "title": "Part 1: Building our RAG AI Tutor - Advanced RAG (10 Lessons)",
+          "lessons": [
+            "Part 1: Section Overview: Building our RAG AI Tutor; Advanced RAG; How we Find and Use the Most Relevant Data!",
+            "Larger Context Window; More Chunks",
+            "LLM as a judge; Ranking Chunks",
+            "Search with Metadata Filtering",
+            "Advanced Search Techniques: From Keywords to Graphs",
+            "Hybrid search",
+            "Query Variation and Augmentation",
+            "Re-Ranking",
+            "What is Indexing? Indexing Methods for Vector Retrieval",
+            "Advanced Retrieval"
+          ]
+        },
+        {
+          "title": "Part 1: Building our RAG AI Tutor - Fine-Tuning (6 Lessons)",
+          "lessons": [
+            "Part 1: Section Overview: Building Our RAG AI Tutor; Fine-Tuning",
+            "Optimizing the model - inference and fine-tuning",
+            "Fine-tuning 101",
+            "GPT4o-Mini Fine Tuning in our project",
+            "Is fine-tuning an embedding model worth? When should you do it? Why? What is it?",
+            "Fine-Tuning Embedding Models with LlamaIndex"
+          ]
+        },
+        {
+          "title": "Part 1: Building our RAG AI Tutor - Expanded RAG Toolkit (10 Lessons)",
+          "lessons": [
+            "Part 1: Section Overview: Building Our RAG AI Tutor; Expanded RAG Toolkit",
+            "Non-Technical Skills for Effective LLM Development",
+            "Adding Question Validation and Routing",
+            "An Introduction to Reasoning Language Models",
+            "Reinforcement Fine-Tuning for OpenAI",
+            "Enabling Conversational Memory in LLMs",
+            "Adding Speech with GPT-4o Audio",
+            "Long Context LLMs vs. RAG",
+            "Long Context LLMs & Context Caching vs RAG",
+            "Graph ML and GraphRAG"
+          ]
+        },
+        {
+          "title": "Part 1: Building our RAG AI Tutor - APIs, UI and Deployment (5 Lessons)",
+          "lessons": [
+            "Part 1: Section Overview: Building and Deploying the Final RAG Chatbot",
+            "Bringing it all together: Building the final AI Tutor",
+            "How to make an API?",
+            "Building and Deploying a Gradio UI on Hugging Face Spaces",
+            "Quick Tips for Improving LLM Apps Once in Production"
+          ]
+        },
+        {
+          "title": "Part 2: Expanding Your Toolkit Beyond our AI Tutor - More LLM Capabilities and Useful AI Models (4 Lessons)",
+          "lessons": [
+            "Part 2 Intro; Introducing more tools, models & frameworks for LLM projects",
+            "Part 2: Section Overview: More LLM Capabilities & Other Useful AI Models",
+            "Image Generation (Diffusion) and Speech models",
+            "Generating and Editing Images via the OpenAI API",
+            "LLM Agents: LLM Pipelines and Tool Use for Complex Tasks"
+          ]
+        },
+        {
+          "title": "Part 2: More LLM Frameworks and Tools (9 Lessons)",
+          "lessons": [
+            "Part 2: Section Overview: More LLM Frameworks and Tools",
+            "More LLM framework options; LangChain vs. LlamaIndex vs. OpenAI Assistants",
+            "LangChain Introduction 101",
+            "Access More AI Models with Hugging Face’s APIs",
+            "Building Agents with OpenAI Assistants",
+            "LangChain OpenGPT",
+            "Extending LLM Capabilities with Anthropic's Model Context Protocol (MCP)",
+            "Observability or tracing in production; Langsmith, Phoenix and Langfuse",
+            "More APIs and tools"
+          ]
+        },
+        {
+          "title": "Part 2: LLM Optimization (6 Lessons)",
+          "lessons": [
+            "Part 2: Section Overview: LLM Optimizations for Deployment",
+            "Best tips for Pruning and Distillation (Minitron Paper)",
+            "Model Distillation and Teacher-Student Models",
+            "LLM Deployment Optimisation; Quantization, Pruning, Speculative Decoding",
+            "Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP)",
+            "Deploying an LLM Using Latitude.sh"
+          ]
+        },
+        {
+          "title": "Part 3: LLM Ecosystem Economics; Choose the Right Niche and Business Strategy for your LLM Pipeline (9 Lessons)",
+          "lessons": [
+            "Part 3 Intro (optional); Deciding which LLM RAG project to build yourself",
+            "What will drive Enterprise adoption of Generative AI?",
+            "Who are the Generative AI Winners? How will Adoption Reshape the Economy?",
+            "Impact of Large Language Models on Different Job Categories",
+            "175 LLM Project ideas; Choosing your industry, niche, primary function and target users",
+            "What Makes a Defensible Product Built with Foundation LLMs?",
+            "AI LLM/RAG deep dive; Perplexity",
+            "LLM/RAG deep dive; Consensus",
+            "AI/LLM Deep dive; Harvey AI"
+          ]
+        },
+        {
+          "title": "Part 4: Project + Extra tools",
+          "lessons": [
+            "Part 4; Building Your Own advanced LLM + RAG Project to receive certification",
+            "Project Submission",
+            "Staying Ahead of AI Developments"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "LangChain",
+          "kind": "tool",
+          "where": [
+            "the lesson “More LLM framework options; LangChain vs LlamaIndex vs OpenAI Assistants”",
+            "the lesson “LangChain Introduction 101”",
+            "the lesson “LangChain OpenGPT”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "LlamaIndex",
+          "kind": "tool",
+          "where": [
+            "the lesson “More APIs and tools”",
+            "the lesson “Fine-Tuning Embedding Models with LlamaIndex”",
+            "the lesson “Staying Ahead of AI Developments”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "LlamaParse",
+          "kind": "tool",
+          "where": [
+            "the lesson “Parsing Data with LlamaParse”",
+            "the lesson “Long Context LLMs & Context Caching vs RAG”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "CrewAI",
+          "kind": "tool",
+          "where": [
+            "the lesson “More APIs and tools”"
+          ],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "OpenAI Assistants API",
+          "kind": "tool",
+          "where": [
+            "the lesson “More LLM framework options; LangChain vs LlamaIndex vs OpenAI Assistants”",
+            "the lesson “Building Agents with OpenAI Assistants”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "MCP",
+          "kind": "tool",
+          "where": [
+            "the lesson “Extending LLM Capabilities with Anthropic's Model Context Protocol (MCP)”"
+          ],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "Pydantic",
+          "kind": "tool",
+          "where": [
+            "the lesson “Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP)”",
+            "the lesson “Staying Ahead of AI Developments”",
+            "the lesson “Evaluating your RAG Pipeline”"
+          ],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "the OpenAI API",
+          "kind": "tool",
+          "where": [
+            "the lesson “Structuring Your Data: OpenAI Structured JSON Outputs”",
+            "the lesson “Generating and Editing Images via the OpenAI API”",
+            "the lesson “Build an OpenAI GPT with our AI blog data”"
+          ],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "the Anthropic Claude API",
+          "kind": "tool",
+          "where": [
+            "the lesson “Extending LLM Capabilities with Anthropic's Model Context Protocol (MCP)”",
+            "the lesson “Evaluating your RAG Pipeline”"
+          ],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "the Google Gemini API",
+          "kind": "tool",
+          "where": [
+            "the lesson “Building a basic RAG pipeline from scratch”",
+            "the lesson “Using Llama 3.1 70B on Together.ai and comparing RAG performance”",
+            "the lesson “Basic RAG with LlamaIndex”"
+          ],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "Hugging Face",
+          "kind": "tool",
+          "where": [
+            "the lesson “Access More AI Models with Hugging Face’s APIs”",
+            "the lesson “Building and Deploying a Gradio UI on Hugging Face Spaces”",
+            "the lesson “Staying Ahead of AI Developments”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "Ollama",
+          "kind": "tool",
+          "where": [
+            "the lesson “Ollama Tutorial: Running Deepseek Distill Locally”"
+          ],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "Together AI",
+          "kind": "tool",
+          "where": [
+            "the lesson “Using Llama 3.1 70B on Together.ai and comparing RAG performance”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "Perplexity",
+          "kind": "tool",
+          "where": [
+            "the lesson “Perplexity Web API”",
+            "the lesson “AI LLM/RAG deep dive; Perplexity”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "DeepSeek",
+          "kind": "tool",
+          "where": [
+            "the lesson “Ollama Tutorial: Running Deepseek Distill Locally”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "ChromaDB",
+          "kind": "tool",
+          "where": [
+            "the lesson “Larger Context Window; More Chunks”",
+            "the lesson “Adding Question Validation and Routing”",
+            "the lesson “Adding Speech with GPT-4o Audio”"
+          ],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "Qdrant",
+          "kind": "tool",
+          "where": [
+            "the lesson “Search with Metadata Filtering”"
+          ],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "Firecrawl",
+          "kind": "tool",
+          "where": [
+            "the lesson “Scraping via API with Firecrawl”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "LangSmith",
+          "kind": "tool",
+          "where": [
+            "the lesson “Observability or tracing in production; Langsmith, Phoenix and Langfuse”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "Langfuse",
+          "kind": "tool",
+          "where": [
+            "the lesson “Observability or tracing in production; Langsmith, Phoenix and Langfuse”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "Arize Phoenix",
+          "kind": "tool",
+          "where": [
+            "the lesson “Observability or tracing in production; Langsmith, Phoenix and Langfuse”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "Gradio",
+          "kind": "tool",
+          "where": [
+            "the lesson “Building and Deploying a Gradio UI on Hugging Face Spaces”",
+            "the lesson “Staying Ahead of AI Developments”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "FastAPI",
+          "kind": "tool",
+          "where": [
+            "the lesson “How to make an API?”",
+            "the lesson “Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP)”",
+            "the lesson “Staying Ahead of AI Developments”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "Google Cloud (GCP)",
+          "kind": "tool",
+          "where": [
+            "the lesson “Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP)”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "PyTorch",
+          "kind": "tool",
+          "where": [
+            "the lesson “Staying Ahead of AI Developments”",
+            "the lesson “Access More AI Models with Hugging Face’s APIs”",
+            "the lesson “Fine-Tuning Embedding Models with LlamaIndex”"
+          ],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "Hugging Face Transformers",
+          "kind": "tool",
+          "where": [
+            "the lesson “Staying Ahead of AI Developments”",
+            "the lesson “Access More AI Models with Hugging Face’s APIs”",
+            "the lesson “Query Variation and Augmentation”"
+          ],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "Custom GPTs",
+          "kind": "tool",
+          "where": [
+            "the lesson “Build an OpenAI GPT with our AI blog data”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        }
+      ],
+      "topics": [
+        {
+          "name": "RAG",
+          "kind": "topic",
+          "where": [
+            "the lesson “Why Prompt Engineering, RAG, Tools, and Fine-tuning?”",
+            "the lesson “Part 1: Section Overview: Building Our RAG AI Tutor; Introduction to Using LLMs”",
+            "the lesson “Part 1: Section Overview: Building Our RAG AI Tutor; Using Basic RAG for Our Project”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "GraphRAG",
+          "kind": "topic",
+          "where": [
+            "the lesson “Graph ML and GraphRAG”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "fine-tuning",
+          "kind": "topic",
+          "where": [
+            "the lesson “Why Prompt Engineering, RAG, Tools, and Fine-tuning?”",
+            "the lesson “Part 1: Section Overview: Building Our RAG AI Tutor; Fine-Tuning”",
+            "the lesson “Optimizing the model - inference and fine-tuning”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "prompt engineering",
+          "kind": "topic",
+          "where": [
+            "the lesson “Why Prompt Engineering, RAG, Tools, and Fine-tuning?”",
+            "the lesson “What is Prompting? – Talking with AI Models”",
+            "the lesson “Prompting 101”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "prompt injection",
+          "kind": "topic",
+          "where": [
+            "the lesson “What is Prompt Injection? – Can you Hack a Prompt?”",
+            "the lesson “Building our AI Tutor System Prompt: Introducing Prompt Injection and Hacking”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "context engineering",
+          "kind": "topic",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        },
+        {
+          "name": "structured outputs",
+          "kind": "topic",
+          "where": [
+            "the lesson “Structuring Your Data: OpenAI Structured JSON Outputs”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "function calling and tool use",
+          "kind": "topic",
+          "where": [
+            "the lesson “LLM Agents: LLM Pipelines and Tool Use for Complex Tasks”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "AI agents",
+          "kind": "topic",
+          "where": [
+            "the lesson “LLM Agents: LLM Pipelines and Tool Use for Complex Tasks”",
+            "the lesson “Building Agents with OpenAI Assistants”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "agent memory",
+          "kind": "topic",
+          "where": [
+            "the lesson “Enabling Conversational Memory in LLMs”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "embeddings",
+          "kind": "topic",
+          "where": [
+            "the lesson “Part 1: Section Overview: Building Our RAG AI Tutor; Using Other LLMs and Embedding Models”",
+            "the lesson “How to Select the Right Embedding Model for Your Use Case?”",
+            "the lesson “Is fine-tuning an embedding model worth? – When should you do it? – Why? – What is it?”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "vector databases",
+          "kind": "topic",
+          "where": [
+            "the lesson “How vector DBs work and when to use one”",
+            "the lesson “Using a Vector Database”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "reranking",
+          "kind": "topic",
+          "where": [
+            "the lesson “Re-Ranking”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "hybrid search",
+          "kind": "topic",
+          "where": [
+            "the lesson “Hybrid search”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "evaluation",
+          "kind": "topic",
+          "where": [
+            "the lesson “Evaluating and Iterating Prompts”",
+            "the lesson “RAG Evaluations”",
+            "the lesson “Evaluating your RAG Pipeline”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "observability",
+          "kind": "topic",
+          "where": [
+            "the lesson “Observability or tracing in production; Langsmith, Phoenix and Langfuse”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "multimodal AI",
+          "kind": "topic",
+          "where": [
+            "the lesson “Multimodal LLMs and Their Role in RAG Pipelines”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "deployment",
+          "kind": "topic",
+          "where": [
+            "the lesson “Part 1: Section Overview: Building and Deploying the Final RAG Chatbot”",
+            "the lesson “Building and Deploying a Gradio UI on Hugging Face Spaces”",
+            "the lesson “Part 2: Section Overview: LLM Optimizations for Deployment”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "quantization",
+          "kind": "topic",
+          "where": [
+            "the lesson “LLM Deployment Optimisation; Quantization, Pruning, Speculative Decoding”",
+            "the lesson “Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP)”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "distillation",
+          "kind": "topic",
+          "where": [
+            "the lesson “Best tips for Pruning and Distillation (Minitron Paper)”",
+            "the lesson “Model Distillation and Teacher-Student Models”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "reasoning models",
+          "kind": "topic",
+          "where": [
+            "the lesson “An Introduction to Reasoning Language Models”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "web scraping",
+          "kind": "topic",
+          "where": [
+            "the lesson “Scraping Data from Websites”",
+            "the lesson “Scraping via API with Firecrawl”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "Python",
+          "kind": "topic",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        }
+      ],
+      "notes": [],
+      "mentioned_in_passing": [
+        "LangGraph",
+        "Haystack",
+        "Pinecone",
+        "Weaviate",
+        "Streamlit",
+        "n8n"
+      ],
+      "not_mentioned": [
+        "AutoGen",
+        "DSPy",
+        "smolagents",
+        "Semantic Kernel",
+        "PydanticAI",
+        "OpenAI Agents SDK"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "syllabus-full-stack-ai-engineering-modules-0",
+          "heading": "Full Stack AI Engineering syllabus: modules and lessons",
+          "text": "Full Stack AI Engineering module “Course Introduction and Understanding LLMs (9 Lessons)” includes “From Beginner to Advanced LLM Developer | The Towards AI Academy”; “Course Introduction and Logistics”; “Syllabus In-Depth”; “How to use LLMs via API”. Full Stack AI Engineering module “Course Introduction and Understanding LLMs (9 Lessons)” includes “An LLM Developer’s Role is to Address AI’s Weaknesses and Increase its Capabilities”; “Why Prompt Engineering, RAG, Tools, and Fine-tuning?”; “Understanding AI and Large Language Models without Math or Code”. Full Stack AI Engineering module “Course Introduction and Understanding LLMs (9 Lessons)” includes “Alien Intelligence Leads to Unintuitive Mistakes”; “Course Tools Guide”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Using LLMs (10 Lessons)” includes “Part 1: Section Overview: Building Our RAG AI Tutor; Introduction to Using LLMs”; “To use a LLM or to not use it?”; “Choosing your LLM Part 1: Open vs Closed Source and Key Comparison Metrics”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Using LLMs (10 Lessons)” includes “Choosing your LLM Part 2: Key Benchmarks and Leaderboards”; “What is Prompting? – Talking with AI Models”; “Prompting 101”; “What is Prompt Injection? – Can you Hack a Prompt?”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-0:span-0",
+              "text": "Full Stack AI Engineering module “Course Introduction and Understanding LLMs (9 Lessons)” includes “From Beginner to Advanced LLM Developer | The Towards AI Academy”; “Course Introduction and Logistics”; “Syllabus In-Depth”; “How to use LLMs via API”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-0:span-1",
+              "text": "Full Stack AI Engineering module “Course Introduction and Understanding LLMs (9 Lessons)” includes “An LLM Developer’s Role is to Address AI’s Weaknesses and Increase its Capabilities”; “Why Prompt Engineering, RAG, Tools, and Fine-tuning?”; “Understanding AI and Large Language Models without Math or Code”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-0:span-2",
+              "text": "Full Stack AI Engineering module “Course Introduction and Understanding LLMs (9 Lessons)” includes “Alien Intelligence Leads to Unintuitive Mistakes”; “Course Tools Guide”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-0:span-3",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Using LLMs (10 Lessons)” includes “Part 1: Section Overview: Building Our RAG AI Tutor; Introduction to Using LLMs”; “To use a LLM or to not use it?”; “Choosing your LLM Part 1: Open vs Closed Source and Key Comparison Metrics”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-0:span-4",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Using LLMs (10 Lessons)” includes “Choosing your LLM Part 2: Key Benchmarks and Leaderboards”; “What is Prompting? – Talking with AI Models”; “Prompting 101”; “What is Prompt Injection? – Can you Hack a Prompt?”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-full-stack-ai-engineering-modules-1",
+          "heading": "Full Stack AI Engineering syllabus: modules and lessons",
+          "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Using LLMs (10 Lessons)” includes “Building our AI Tutor System Prompt: Introducing Prompt Injection and Hacking”; “Evaluating and Iterating Prompts”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - RAG Basics (6 Lessons)” includes “Part 1: Section Overview: Building Our RAG AI Tutor; Using Basic RAG for Our Project”; “What is RAG?”; “RAG 101”; “Building your Knowledge Base for RAG”; “Building a basic RAG pipeline from scratch”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - RAG Basics (6 Lessons)” includes “Build an OpenAI GPT with our AI blog data”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - RAG with Llamaindex (7 Lessons)” includes “Part 1: Section Overview: Building Our RAG AI Tutor; Developing a RAG AI Tutor With LLamaIndex”; “Basic RAG with LlamaIndex”; “How vector DBs work and when to use one”; “Using a Vector Database”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - RAG with Llamaindex (7 Lessons)” includes “Improving Data Sources and Prompts”; “RAG Evaluations”; “Evaluating your RAG Pipeline”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Using other LLMs and Embedding Models (6 Lessons)” includes “Part 1: Section Overview: Building Our RAG AI Tutor; Using Other LLMs and Embedding Models”; “Security, Privacy & Cost; Comparing 5 key ways to access LLMs”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-1:span-0",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Using LLMs (10 Lessons)” includes “Building our AI Tutor System Prompt: Introducing Prompt Injection and Hacking”; “Evaluating and Iterating Prompts”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-1:span-1",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - RAG Basics (6 Lessons)” includes “Part 1: Section Overview: Building Our RAG AI Tutor; Using Basic RAG for Our Project”; “What is RAG?”; “RAG 101”; “Building your Knowledge Base for RAG”; “Building a basic RAG pipeline from scratch”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-1:span-2",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - RAG Basics (6 Lessons)” includes “Build an OpenAI GPT with our AI blog data”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-1:span-3",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - RAG with Llamaindex (7 Lessons)” includes “Part 1: Section Overview: Building Our RAG AI Tutor; Developing a RAG AI Tutor With LLamaIndex”; “Basic RAG with LlamaIndex”; “How vector DBs work and when to use one”; “Using a Vector Database”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-1:span-4",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - RAG with Llamaindex (7 Lessons)” includes “Improving Data Sources and Prompts”; “RAG Evaluations”; “Evaluating your RAG Pipeline”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-1:span-5",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Using other LLMs and Embedding Models (6 Lessons)” includes “Part 1: Section Overview: Building Our RAG AI Tutor; Using Other LLMs and Embedding Models”; “Security, Privacy & Cost; Comparing 5 key ways to access LLMs”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-full-stack-ai-engineering-modules-2",
+          "heading": "Full Stack AI Engineering syllabus: modules and lessons",
+          "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Using other LLMs and Embedding Models (6 Lessons)” includes “Using Llama 3.1 70B on Together.ai and comparing RAG performance”; “Ollama Tutorial: Running Deepseek Distill Locally”; “Multimodal LLMs and Their Role in RAG Pipelines”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Using other LLMs and Embedding Models (6 Lessons)” includes “How to Select the Right Embedding Model for Your Use Case?”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Collecting, Filtering and Cleaning Data (8 Lessons)” includes “Part 1: Section Overview: Building Our RAG AI Tutor; Collecting, Filtering, and Cleaning Data for RAG and LLM Pipelines”; “Scraping Data from Websites”; “Scraping via API with Firecrawl”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Collecting, Filtering and Cleaning Data (8 Lessons)” includes “Perplexity Web API”; “Web Search API”; “Structuring Your Data: OpenAI Structured JSON Outputs”; “Parsing Data with LlamaParse”; “Choosing Data Sources and Building our AI Tutor Dataset”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Advanced RAG (10 Lessons)” includes “Part 1: Section Overview: Building our RAG AI Tutor; Advanced RAG; How we Find and Use the Most Relevant Data!”; “Larger Context Window; More Chunks”; “LLM as a judge; Ranking Chunks”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-2:span-0",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Using other LLMs and Embedding Models (6 Lessons)” includes “Using Llama 3.1 70B on Together.ai and comparing RAG performance”; “Ollama Tutorial: Running Deepseek Distill Locally”; “Multimodal LLMs and Their Role in RAG Pipelines”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-2:span-1",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Using other LLMs and Embedding Models (6 Lessons)” includes “How to Select the Right Embedding Model for Your Use Case?”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-2:span-2",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Collecting, Filtering and Cleaning Data (8 Lessons)” includes “Part 1: Section Overview: Building Our RAG AI Tutor; Collecting, Filtering, and Cleaning Data for RAG and LLM Pipelines”; “Scraping Data from Websites”; “Scraping via API with Firecrawl”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-2:span-3",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Collecting, Filtering and Cleaning Data (8 Lessons)” includes “Perplexity Web API”; “Web Search API”; “Structuring Your Data: OpenAI Structured JSON Outputs”; “Parsing Data with LlamaParse”; “Choosing Data Sources and Building our AI Tutor Dataset”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-2:span-4",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Advanced RAG (10 Lessons)” includes “Part 1: Section Overview: Building our RAG AI Tutor; Advanced RAG; How we Find and Use the Most Relevant Data!”; “Larger Context Window; More Chunks”; “LLM as a judge; Ranking Chunks”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-full-stack-ai-engineering-modules-3",
+          "heading": "Full Stack AI Engineering syllabus: modules and lessons",
+          "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Advanced RAG (10 Lessons)” includes “Search with Metadata Filtering”; “Advanced Search Techniques: From Keywords to Graphs”; “Hybrid search”; “Query Variation and Augmentation”; “Re-Ranking”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Advanced RAG (10 Lessons)” includes “What is Indexing? – Indexing Methods for Vector Retrieval”; “Advanced Retrieval”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Fine-Tuning (6 Lessons)” includes “Part 1: Section Overview: Building Our RAG AI Tutor; Fine-Tuning”; “Optimizing the model - inference and fine-tuning”; “Fine-tuning 101”; “GPT4o-Mini Fine Tuning in our project”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Fine-Tuning (6 Lessons)” includes “Is fine-tuning an embedding model worth? – When should you do it? – Why? – What is it?”; “Fine-Tuning Embedding Models with LlamaIndex”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Expanded RAG Toolkit (10 Lessons)” includes “Part 1: Section Overview: Building Our RAG AI Tutor; Expanded RAG Toolkit”; “Non-Technical Skills for Effective LLM Development”; “Adding Question Validation and Routing”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-3:span-0",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Advanced RAG (10 Lessons)” includes “Search with Metadata Filtering”; “Advanced Search Techniques: From Keywords to Graphs”; “Hybrid search”; “Query Variation and Augmentation”; “Re-Ranking”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-3:span-1",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Advanced RAG (10 Lessons)” includes “What is Indexing? – Indexing Methods for Vector Retrieval”; “Advanced Retrieval”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-3:span-2",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Fine-Tuning (6 Lessons)” includes “Part 1: Section Overview: Building Our RAG AI Tutor; Fine-Tuning”; “Optimizing the model - inference and fine-tuning”; “Fine-tuning 101”; “GPT4o-Mini Fine Tuning in our project”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-3:span-3",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Fine-Tuning (6 Lessons)” includes “Is fine-tuning an embedding model worth? – When should you do it? – Why? – What is it?”; “Fine-Tuning Embedding Models with LlamaIndex”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-3:span-4",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Expanded RAG Toolkit (10 Lessons)” includes “Part 1: Section Overview: Building Our RAG AI Tutor; Expanded RAG Toolkit”; “Non-Technical Skills for Effective LLM Development”; “Adding Question Validation and Routing”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-full-stack-ai-engineering-modules-4",
+          "heading": "Full Stack AI Engineering syllabus: modules and lessons",
+          "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Expanded RAG Toolkit (10 Lessons)” includes “An Introduction to Reasoning Language Models”; “Reinforcement Fine-Tuning for OpenAI”; “Enabling Conversational Memory in LLMs”; “Adding Speech with GPT-4o Audio”; “Long Context LLMs vs RAG”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Expanded RAG Toolkit (10 Lessons)” includes “Long Context LLMs & Context Caching vs RAG”; “Graph ML and GraphRAG”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - APIs, UI and Deployment (5 Lessons)” includes “Part 1: Section Overview: Building and Deploying the Final RAG Chatbot”; “Bringing it all together: Building the final AI Tutor”; “How to make an API?”. Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - APIs, UI and Deployment (5 Lessons)” includes “Building and Deploying a Gradio UI on Hugging Face Spaces”; “Quick Tips for Improving LLM Apps Once in Production”. Full Stack AI Engineering module “Part 2: Expanding Your Toolkit Beyond our AI Tutor - More LLM Capabilities and Useful AI Models (4 Lessons)” includes “Part 2 Intro; Introducing more tools, models & frameworks for LLM projects”; “Part 2: Section Overview: More LLM Capabilities & Other Useful AI Models”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-4:span-0",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Expanded RAG Toolkit (10 Lessons)” includes “An Introduction to Reasoning Language Models”; “Reinforcement Fine-Tuning for OpenAI”; “Enabling Conversational Memory in LLMs”; “Adding Speech with GPT-4o Audio”; “Long Context LLMs vs RAG”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-4:span-1",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - Expanded RAG Toolkit (10 Lessons)” includes “Long Context LLMs & Context Caching vs RAG”; “Graph ML and GraphRAG”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-4:span-2",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - APIs, UI and Deployment (5 Lessons)” includes “Part 1: Section Overview: Building and Deploying the Final RAG Chatbot”; “Bringing it all together: Building the final AI Tutor”; “How to make an API?”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-4:span-3",
+              "text": "Full Stack AI Engineering module “Part 1: Building our RAG AI Tutor - APIs, UI and Deployment (5 Lessons)” includes “Building and Deploying a Gradio UI on Hugging Face Spaces”; “Quick Tips for Improving LLM Apps Once in Production”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-4:span-4",
+              "text": "Full Stack AI Engineering module “Part 2: Expanding Your Toolkit Beyond our AI Tutor - More LLM Capabilities and Useful AI Models (4 Lessons)” includes “Part 2 Intro; Introducing more tools, models & frameworks for LLM projects”; “Part 2: Section Overview: More LLM Capabilities & Other Useful AI Models”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-full-stack-ai-engineering-modules-5",
+          "heading": "Full Stack AI Engineering syllabus: modules and lessons",
+          "text": "Full Stack AI Engineering module “Part 2: Expanding Your Toolkit Beyond our AI Tutor - More LLM Capabilities and Useful AI Models (4 Lessons)” includes “Image Generation (Diffusion) and Speech models”; “Generating and Editing Images via the OpenAI API”; “LLM Agents: LLM Pipelines and Tool Use for Complex Tasks”. Full Stack AI Engineering module “Part 2: More LLM Frameworks and Tools (9 Lessons)” includes “Part 2: Section Overview: More LLM Frameworks and Tools”; “More LLM framework options; LangChain vs LlamaIndex vs OpenAI Assistants”; “LangChain Introduction 101”; “Access More AI Models with Hugging Face’s APIs”. Full Stack AI Engineering module “Part 2: More LLM Frameworks and Tools (9 Lessons)” includes “Building Agents with OpenAI Assistants”; “LangChain OpenGPT”; “Extending LLM Capabilities with Anthropic's Model Context Protocol (MCP)”; “Observability or tracing in production; Langsmith, Phoenix and Langfuse”. Full Stack AI Engineering module “Part 2: More LLM Frameworks and Tools (9 Lessons)” includes “More APIs and tools”. Full Stack AI Engineering module “Part 2: LLM Optimization (6 Lessons)” includes “Part 2: Section Overview: LLM Optimizations for Deployment”; “Best tips for Pruning and Distillation (Minitron Paper)”; “Model Distillation and Teacher-Student Models”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-5:span-0",
+              "text": "Full Stack AI Engineering module “Part 2: Expanding Your Toolkit Beyond our AI Tutor - More LLM Capabilities and Useful AI Models (4 Lessons)” includes “Image Generation (Diffusion) and Speech models”; “Generating and Editing Images via the OpenAI API”; “LLM Agents: LLM Pipelines and Tool Use for Complex Tasks”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-5:span-1",
+              "text": "Full Stack AI Engineering module “Part 2: More LLM Frameworks and Tools (9 Lessons)” includes “Part 2: Section Overview: More LLM Frameworks and Tools”; “More LLM framework options; LangChain vs LlamaIndex vs OpenAI Assistants”; “LangChain Introduction 101”; “Access More AI Models with Hugging Face’s APIs”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-5:span-2",
+              "text": "Full Stack AI Engineering module “Part 2: More LLM Frameworks and Tools (9 Lessons)” includes “Building Agents with OpenAI Assistants”; “LangChain OpenGPT”; “Extending LLM Capabilities with Anthropic's Model Context Protocol (MCP)”; “Observability or tracing in production; Langsmith, Phoenix and Langfuse”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-5:span-3",
+              "text": "Full Stack AI Engineering module “Part 2: More LLM Frameworks and Tools (9 Lessons)” includes “More APIs and tools”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-5:span-4",
+              "text": "Full Stack AI Engineering module “Part 2: LLM Optimization (6 Lessons)” includes “Part 2: Section Overview: LLM Optimizations for Deployment”; “Best tips for Pruning and Distillation (Minitron Paper)”; “Model Distillation and Teacher-Student Models”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-full-stack-ai-engineering-modules-6",
+          "heading": "Full Stack AI Engineering syllabus: modules and lessons",
+          "text": "Full Stack AI Engineering module “Part 2: LLM Optimization (6 Lessons)” includes “LLM Deployment Optimisation; Quantization, Pruning, Speculative Decoding”; “Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP)”; “Deploying an LLM Using Latitude.sh”. Full Stack AI Engineering module “Part 3: LLM Ecosystem Economics; Choose the Right Niche and Business Strategy for your LLM Pipeline (9 Lessons)” includes “Part 3 Intro (optional); Deciding which LLM RAG project to build yourself”; “What will drive Enterprise adoption of Generative AI?”. Full Stack AI Engineering module “Part 3: LLM Ecosystem Economics; Choose the Right Niche and Business Strategy for your LLM Pipeline (9 Lessons)” includes “Who are the Generative AI Winners? – How will Adoption Reshape the Economy?”; “Impact of Large Language Models on Different Job Categories”. Full Stack AI Engineering module “Part 3: LLM Ecosystem Economics; Choose the Right Niche and Business Strategy for your LLM Pipeline (9 Lessons)” includes “175 LLM Project ideas; Choosing your industry, niche, primary function and target users”; “What Makes a Defensible Product Built with Foundation LLMs?”. Full Stack AI Engineering module “Part 3: LLM Ecosystem Economics; Choose the Right Niche and Business Strategy for your LLM Pipeline (9 Lessons)” includes “AI LLM/RAG deep dive; Perplexity”; “LLM/RAG deep dive; Consensus”; “AI/LLM Deep dive; Harvey AI”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-6:span-0",
+              "text": "Full Stack AI Engineering module “Part 2: LLM Optimization (6 Lessons)” includes “LLM Deployment Optimisation; Quantization, Pruning, Speculative Decoding”; “Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP)”; “Deploying an LLM Using Latitude.sh”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-6:span-1",
+              "text": "Full Stack AI Engineering module “Part 3: LLM Ecosystem Economics; Choose the Right Niche and Business Strategy for your LLM Pipeline (9 Lessons)” includes “Part 3 Intro (optional); Deciding which LLM RAG project to build yourself”; “What will drive Enterprise adoption of Generative AI?”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-6:span-2",
+              "text": "Full Stack AI Engineering module “Part 3: LLM Ecosystem Economics; Choose the Right Niche and Business Strategy for your LLM Pipeline (9 Lessons)” includes “Who are the Generative AI Winners? – How will Adoption Reshape the Economy?”; “Impact of Large Language Models on Different Job Categories”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-6:span-3",
+              "text": "Full Stack AI Engineering module “Part 3: LLM Ecosystem Economics; Choose the Right Niche and Business Strategy for your LLM Pipeline (9 Lessons)” includes “175 LLM Project ideas; Choosing your industry, niche, primary function and target users”; “What Makes a Defensible Product Built with Foundation LLMs?”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-6:span-4",
+              "text": "Full Stack AI Engineering module “Part 3: LLM Ecosystem Economics; Choose the Right Niche and Business Strategy for your LLM Pipeline (9 Lessons)” includes “AI LLM/RAG deep dive; Perplexity”; “LLM/RAG deep dive; Consensus”; “AI/LLM Deep dive; Harvey AI”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-full-stack-ai-engineering-modules-7",
+          "heading": "Full Stack AI Engineering syllabus: modules and lessons",
+          "text": "Full Stack AI Engineering module “Part 4: Project + Extra tools” includes “Part 4; Building Your Own advanced LLM + RAG Project to receive certification”; “Project Submission”; “Staying Ahead of AI Developments”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-modules-7:span-0",
+              "text": "Full Stack AI Engineering module “Part 4: Project + Extra tools” includes “Part 4; Building Your Own advanced LLM + RAG Project to receive certification”; “Project Submission”; “Staying Ahead of AI Developments”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-full-stack-ai-engineering-tools-0",
+          "heading": "Full Stack AI Engineering syllabus: tools, frameworks and libraries",
+          "text": "Full Stack AI Engineering covers LangChain in the lesson “More LLM framework options; LangChain vs LlamaIndex vs OpenAI Assistants”, the lesson “LangChain Introduction 101” and the lesson “LangChain OpenGPT”. Full Stack AI Engineering covers LlamaIndex in the lesson “More APIs and tools”, the lesson “Fine-Tuning Embedding Models with LlamaIndex” and the lesson “Staying Ahead of AI Developments”. Full Stack AI Engineering covers LlamaParse in the lesson “Parsing Data with LlamaParse” and the lesson “Long Context LLMs & Context Caching vs RAG”. Full Stack AI Engineering covers CrewAI in the lesson “More APIs and tools”. Full Stack AI Engineering covers OpenAI Assistants API in the lesson “More LLM framework options; LangChain vs LlamaIndex vs OpenAI Assistants” and the lesson “Building Agents with OpenAI Assistants”. Full Stack AI Engineering covers MCP in the lesson “Extending LLM Capabilities with Anthropic's Model Context Protocol (MCP)”. Full Stack AI Engineering covers Pydantic in the lesson “Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP)”, the lesson “Staying Ahead of AI Developments” and the lesson “Evaluating your RAG Pipeline”. Full Stack AI Engineering covers the OpenAI API in the lesson “Structuring Your Data: OpenAI Structured JSON Outputs”, the lesson “Generating and Editing Images via the OpenAI API” and the lesson “Build an OpenAI GPT with our AI blog data”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-0:span-0",
+              "text": "Full Stack AI Engineering covers LangChain in the lesson “More LLM framework options; LangChain vs LlamaIndex vs OpenAI Assistants”, the lesson “LangChain Introduction 101” and the lesson “LangChain OpenGPT”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-0:span-1",
+              "text": "Full Stack AI Engineering covers LlamaIndex in the lesson “More APIs and tools”, the lesson “Fine-Tuning Embedding Models with LlamaIndex” and the lesson “Staying Ahead of AI Developments”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-0:span-2",
+              "text": "Full Stack AI Engineering covers LlamaParse in the lesson “Parsing Data with LlamaParse” and the lesson “Long Context LLMs & Context Caching vs RAG”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-0:span-3",
+              "text": "Full Stack AI Engineering covers CrewAI in the lesson “More APIs and tools”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-0:span-4",
+              "text": "Full Stack AI Engineering covers OpenAI Assistants API in the lesson “More LLM framework options; LangChain vs LlamaIndex vs OpenAI Assistants” and the lesson “Building Agents with OpenAI Assistants”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-0:span-5",
+              "text": "Full Stack AI Engineering covers MCP in the lesson “Extending LLM Capabilities with Anthropic's Model Context Protocol (MCP)”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-0:span-6",
+              "text": "Full Stack AI Engineering covers Pydantic in the lesson “Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP)”, the lesson “Staying Ahead of AI Developments” and the lesson “Evaluating your RAG Pipeline”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-0:span-7",
+              "text": "Full Stack AI Engineering covers the OpenAI API in the lesson “Structuring Your Data: OpenAI Structured JSON Outputs”, the lesson “Generating and Editing Images via the OpenAI API” and the lesson “Build an OpenAI GPT with our AI blog data”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-full-stack-ai-engineering-tools-1",
+          "heading": "Full Stack AI Engineering syllabus: tools, frameworks and libraries",
+          "text": "Full Stack AI Engineering covers the Anthropic Claude API in the lesson “Extending LLM Capabilities with Anthropic's Model Context Protocol (MCP)” and the lesson “Evaluating your RAG Pipeline”. Full Stack AI Engineering covers the Google Gemini API in the lesson “Building a basic RAG pipeline from scratch”, the lesson “Using Llama 3.1 70B on Together.ai and comparing RAG performance” and the lesson “Basic RAG with LlamaIndex”. Full Stack AI Engineering covers Hugging Face in the lesson “Access More AI Models with Hugging Face’s APIs”, the lesson “Building and Deploying a Gradio UI on Hugging Face Spaces” and the lesson “Staying Ahead of AI Developments”. Full Stack AI Engineering covers Ollama in the lesson “Ollama Tutorial: Running Deepseek Distill Locally”. Full Stack AI Engineering covers Together AI in the lesson “Using Llama 3.1 70B on Together.ai and comparing RAG performance”. Full Stack AI Engineering covers Perplexity in the lesson “Perplexity Web API” and the lesson “AI LLM/RAG deep dive; Perplexity”. Full Stack AI Engineering covers DeepSeek in the lesson “Ollama Tutorial: Running Deepseek Distill Locally”. Full Stack AI Engineering covers ChromaDB in the lesson “Larger Context Window; More Chunks”, the lesson “Adding Question Validation and Routing” and the lesson “Adding Speech with GPT-4o Audio”. Full Stack AI Engineering covers Qdrant in the lesson “Search with Metadata Filtering”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-1:span-0",
+              "text": "Full Stack AI Engineering covers the Anthropic Claude API in the lesson “Extending LLM Capabilities with Anthropic's Model Context Protocol (MCP)” and the lesson “Evaluating your RAG Pipeline”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-1:span-1",
+              "text": "Full Stack AI Engineering covers the Google Gemini API in the lesson “Building a basic RAG pipeline from scratch”, the lesson “Using Llama 3.1 70B on Together.ai and comparing RAG performance” and the lesson “Basic RAG with LlamaIndex”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-1:span-2",
+              "text": "Full Stack AI Engineering covers Hugging Face in the lesson “Access More AI Models with Hugging Face’s APIs”, the lesson “Building and Deploying a Gradio UI on Hugging Face Spaces” and the lesson “Staying Ahead of AI Developments”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-1:span-3",
+              "text": "Full Stack AI Engineering covers Ollama in the lesson “Ollama Tutorial: Running Deepseek Distill Locally”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-1:span-4",
+              "text": "Full Stack AI Engineering covers Together AI in the lesson “Using Llama 3.1 70B on Together.ai and comparing RAG performance”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-1:span-5",
+              "text": "Full Stack AI Engineering covers Perplexity in the lesson “Perplexity Web API” and the lesson “AI LLM/RAG deep dive; Perplexity”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-1:span-6",
+              "text": "Full Stack AI Engineering covers DeepSeek in the lesson “Ollama Tutorial: Running Deepseek Distill Locally”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-1:span-7",
+              "text": "Full Stack AI Engineering covers ChromaDB in the lesson “Larger Context Window; More Chunks”, the lesson “Adding Question Validation and Routing” and the lesson “Adding Speech with GPT-4o Audio”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-1:span-8",
+              "text": "Full Stack AI Engineering covers Qdrant in the lesson “Search with Metadata Filtering”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-full-stack-ai-engineering-tools-2",
+          "heading": "Full Stack AI Engineering syllabus: tools, frameworks and libraries",
+          "text": "Full Stack AI Engineering covers Firecrawl in the lesson “Scraping via API with Firecrawl”. Full Stack AI Engineering covers LangSmith in the lesson “Observability or tracing in production; Langsmith, Phoenix and Langfuse”. Full Stack AI Engineering covers Langfuse in the lesson “Observability or tracing in production; Langsmith, Phoenix and Langfuse”. Full Stack AI Engineering covers Arize Phoenix in the lesson “Observability or tracing in production; Langsmith, Phoenix and Langfuse”. Full Stack AI Engineering covers Gradio in the lesson “Building and Deploying a Gradio UI on Hugging Face Spaces” and the lesson “Staying Ahead of AI Developments”. Full Stack AI Engineering covers FastAPI in the lesson “How to make an API?”, the lesson “Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP)” and the lesson “Staying Ahead of AI Developments”. Full Stack AI Engineering covers Google Cloud (GCP) in the lesson “Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP)”. Full Stack AI Engineering covers PyTorch in the lesson “Staying Ahead of AI Developments”, the lesson “Access More AI Models with Hugging Face’s APIs” and the lesson “Fine-Tuning Embedding Models with LlamaIndex”. Full Stack AI Engineering covers Hugging Face Transformers in the lesson “Staying Ahead of AI Developments”, the lesson “Access More AI Models with Hugging Face’s APIs” and the lesson “Query Variation and Augmentation”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-2:span-0",
+              "text": "Full Stack AI Engineering covers Firecrawl in the lesson “Scraping via API with Firecrawl”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-2:span-1",
+              "text": "Full Stack AI Engineering covers LangSmith in the lesson “Observability or tracing in production; Langsmith, Phoenix and Langfuse”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-2:span-2",
+              "text": "Full Stack AI Engineering covers Langfuse in the lesson “Observability or tracing in production; Langsmith, Phoenix and Langfuse”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-2:span-3",
+              "text": "Full Stack AI Engineering covers Arize Phoenix in the lesson “Observability or tracing in production; Langsmith, Phoenix and Langfuse”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-2:span-4",
+              "text": "Full Stack AI Engineering covers Gradio in the lesson “Building and Deploying a Gradio UI on Hugging Face Spaces” and the lesson “Staying Ahead of AI Developments”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-2:span-5",
+              "text": "Full Stack AI Engineering covers FastAPI in the lesson “How to make an API?”, the lesson “Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP)” and the lesson “Staying Ahead of AI Developments”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-2:span-6",
+              "text": "Full Stack AI Engineering covers Google Cloud (GCP) in the lesson “Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP)”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-2:span-7",
+              "text": "Full Stack AI Engineering covers PyTorch in the lesson “Staying Ahead of AI Developments”, the lesson “Access More AI Models with Hugging Face’s APIs” and the lesson “Fine-Tuning Embedding Models with LlamaIndex”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-2:span-8",
+              "text": "Full Stack AI Engineering covers Hugging Face Transformers in the lesson “Staying Ahead of AI Developments”, the lesson “Access More AI Models with Hugging Face’s APIs” and the lesson “Query Variation and Augmentation”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-full-stack-ai-engineering-tools-3",
+          "heading": "Full Stack AI Engineering syllabus: tools, frameworks and libraries",
+          "text": "Full Stack AI Engineering covers Custom GPTs in the lesson “Build an OpenAI GPT with our AI blog data”. Full Stack AI Engineering mentions LangGraph, Haystack, Pinecone, Weaviate, Streamlit and n8n in lesson text but does not use them in its course code or list them in its curriculum. Full Stack AI Engineering does not mention AutoGen, DSPy, smolagents, Semantic Kernel, PydanticAI or OpenAI Agents SDK in its curriculum, course page or course material.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-3:span-0",
+              "text": "Full Stack AI Engineering covers Custom GPTs in the lesson “Build an OpenAI GPT with our AI blog data”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-3:span-1",
+              "text": "Full Stack AI Engineering mentions LangGraph, Haystack, Pinecone, Weaviate, Streamlit and n8n in lesson text but does not use them in its course code or list them in its curriculum."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-tools-3:span-2",
+              "text": "Full Stack AI Engineering does not mention AutoGen, DSPy, smolagents, Semantic Kernel, PydanticAI or OpenAI Agents SDK in its curriculum, course page or course material."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-full-stack-ai-engineering-topics-0",
+          "heading": "Full Stack AI Engineering syllabus: topics",
+          "text": "Full Stack AI Engineering covers RAG in the lesson “Why Prompt Engineering, RAG, Tools, and Fine-tuning?”, the lesson “Part 1: Section Overview: Building Our RAG AI Tutor; Introduction to Using LLMs” and the lesson “Part 1: Section Overview: Building Our RAG AI Tutor; Using Basic RAG for Our Project”. Full Stack AI Engineering covers GraphRAG in the lesson “Graph ML and GraphRAG”. Full Stack AI Engineering covers fine-tuning in the lesson “Why Prompt Engineering, RAG, Tools, and Fine-tuning?”, the lesson “Part 1: Section Overview: Building Our RAG AI Tutor; Fine-Tuning” and the lesson “Optimizing the model - inference and fine-tuning”. Full Stack AI Engineering covers prompt engineering in the lesson “Why Prompt Engineering, RAG, Tools, and Fine-tuning?”, the lesson “What is Prompting? – Talking with AI Models” and the lesson “Prompting 101”. Full Stack AI Engineering covers prompt injection in the lesson “What is Prompt Injection? – Can you Hack a Prompt?” and the lesson “Building our AI Tutor System Prompt: Introducing Prompt Injection and Hacking”. Full Stack AI Engineering covers context engineering, as described on the course page. Full Stack AI Engineering covers structured outputs in the lesson “Structuring Your Data: OpenAI Structured JSON Outputs”. Full Stack AI Engineering covers function calling and tool use in the lesson “LLM Agents: LLM Pipelines and Tool Use for Complex Tasks”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-0:span-0",
+              "text": "Full Stack AI Engineering covers RAG in the lesson “Why Prompt Engineering, RAG, Tools, and Fine-tuning?”, the lesson “Part 1: Section Overview: Building Our RAG AI Tutor; Introduction to Using LLMs” and the lesson “Part 1: Section Overview: Building Our RAG AI Tutor; Using Basic RAG for Our Project”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-0:span-1",
+              "text": "Full Stack AI Engineering covers GraphRAG in the lesson “Graph ML and GraphRAG”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-0:span-2",
+              "text": "Full Stack AI Engineering covers fine-tuning in the lesson “Why Prompt Engineering, RAG, Tools, and Fine-tuning?”, the lesson “Part 1: Section Overview: Building Our RAG AI Tutor; Fine-Tuning” and the lesson “Optimizing the model - inference and fine-tuning”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-0:span-3",
+              "text": "Full Stack AI Engineering covers prompt engineering in the lesson “Why Prompt Engineering, RAG, Tools, and Fine-tuning?”, the lesson “What is Prompting? – Talking with AI Models” and the lesson “Prompting 101”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-0:span-4",
+              "text": "Full Stack AI Engineering covers prompt injection in the lesson “What is Prompt Injection? – Can you Hack a Prompt?” and the lesson “Building our AI Tutor System Prompt: Introducing Prompt Injection and Hacking”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-0:span-5",
+              "text": "Full Stack AI Engineering covers context engineering, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-0:span-6",
+              "text": "Full Stack AI Engineering covers structured outputs in the lesson “Structuring Your Data: OpenAI Structured JSON Outputs”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-0:span-7",
+              "text": "Full Stack AI Engineering covers function calling and tool use in the lesson “LLM Agents: LLM Pipelines and Tool Use for Complex Tasks”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-full-stack-ai-engineering-topics-1",
+          "heading": "Full Stack AI Engineering syllabus: topics",
+          "text": "Full Stack AI Engineering covers AI agents in the lesson “LLM Agents: LLM Pipelines and Tool Use for Complex Tasks” and the lesson “Building Agents with OpenAI Assistants”. Full Stack AI Engineering covers agent memory in the lesson “Enabling Conversational Memory in LLMs”. Full Stack AI Engineering covers embeddings in the lesson “Part 1: Section Overview: Building Our RAG AI Tutor; Using Other LLMs and Embedding Models” and the lesson “How to Select the Right Embedding Model for Your Use Case?”. Full Stack AI Engineering covers vector databases in the lesson “How vector DBs work and when to use one” and the lesson “Using a Vector Database”. Full Stack AI Engineering covers reranking in the lesson “Re-Ranking”. Full Stack AI Engineering covers hybrid search in the lesson “Hybrid search”. Full Stack AI Engineering covers evaluation in the lesson “Evaluating and Iterating Prompts”, the lesson “RAG Evaluations” and the lesson “Evaluating your RAG Pipeline”. Full Stack AI Engineering covers observability in the lesson “Observability or tracing in production; Langsmith, Phoenix and Langfuse”. Full Stack AI Engineering covers multimodal AI in the lesson “Multimodal LLMs and Their Role in RAG Pipelines”. Full Stack AI Engineering covers deployment in the lesson “Part 1: Section Overview: Building and Deploying the Final RAG Chatbot”, the lesson “Building and Deploying a Gradio UI on Hugging Face Spaces” and the lesson “Part 2: Section Overview: LLM Optimizations for Deployment”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-1:span-0",
+              "text": "Full Stack AI Engineering covers AI agents in the lesson “LLM Agents: LLM Pipelines and Tool Use for Complex Tasks” and the lesson “Building Agents with OpenAI Assistants”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-1:span-1",
+              "text": "Full Stack AI Engineering covers agent memory in the lesson “Enabling Conversational Memory in LLMs”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-1:span-2",
+              "text": "Full Stack AI Engineering covers embeddings in the lesson “Part 1: Section Overview: Building Our RAG AI Tutor; Using Other LLMs and Embedding Models” and the lesson “How to Select the Right Embedding Model for Your Use Case?”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-1:span-3",
+              "text": "Full Stack AI Engineering covers vector databases in the lesson “How vector DBs work and when to use one” and the lesson “Using a Vector Database”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-1:span-4",
+              "text": "Full Stack AI Engineering covers reranking in the lesson “Re-Ranking”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-1:span-5",
+              "text": "Full Stack AI Engineering covers hybrid search in the lesson “Hybrid search”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-1:span-6",
+              "text": "Full Stack AI Engineering covers evaluation in the lesson “Evaluating and Iterating Prompts”, the lesson “RAG Evaluations” and the lesson “Evaluating your RAG Pipeline”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-1:span-7",
+              "text": "Full Stack AI Engineering covers observability in the lesson “Observability or tracing in production; Langsmith, Phoenix and Langfuse”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-1:span-8",
+              "text": "Full Stack AI Engineering covers multimodal AI in the lesson “Multimodal LLMs and Their Role in RAG Pipelines”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-1:span-9",
+              "text": "Full Stack AI Engineering covers deployment in the lesson “Part 1: Section Overview: Building and Deploying the Final RAG Chatbot”, the lesson “Building and Deploying a Gradio UI on Hugging Face Spaces” and the lesson “Part 2: Section Overview: LLM Optimizations for Deployment”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-full-stack-ai-engineering-topics-2",
+          "heading": "Full Stack AI Engineering syllabus: topics",
+          "text": "Full Stack AI Engineering covers quantization in the lesson “LLM Deployment Optimisation; Quantization, Pruning, Speculative Decoding” and the lesson “Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP)”. Full Stack AI Engineering covers distillation in the lesson “Best tips for Pruning and Distillation (Minitron Paper)” and the lesson “Model Distillation and Teacher-Student Models”. Full Stack AI Engineering covers reasoning models in the lesson “An Introduction to Reasoning Language Models”. Full Stack AI Engineering covers web scraping in the lesson “Scraping Data from Websites” and the lesson “Scraping via API with Firecrawl”. Full Stack AI Engineering covers Python, as described on the course page.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-2:span-0",
+              "text": "Full Stack AI Engineering covers quantization in the lesson “LLM Deployment Optimisation; Quantization, Pruning, Speculative Decoding” and the lesson “Deploying a Quantized LLM on CPU on Google Cloud Platform (GCP)”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-2:span-1",
+              "text": "Full Stack AI Engineering covers distillation in the lesson “Best tips for Pruning and Distillation (Minitron Paper)” and the lesson “Model Distillation and Teacher-Student Models”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-2:span-2",
+              "text": "Full Stack AI Engineering covers reasoning models in the lesson “An Introduction to Reasoning Language Models”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-2:span-3",
+              "text": "Full Stack AI Engineering covers web scraping in the lesson “Scraping Data from Websites” and the lesson “Scraping via API with Firecrawl”."
+            },
+            {
+              "span_id": "syllabus-full-stack-ai-engineering-topics-2:span-4",
+              "text": "Full Stack AI Engineering covers Python, as described on the course page."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "offer_id": "llm-primer",
+      "name": "10-Hour LLM Fundamentals",
+      "url": "https://towardsai.com/academy/llm-primer/",
+      "citation_url": "https://towardsai.com/academy/llm-primer/#curriculum",
+      "curriculum_url": "https://academy.towardsai.net/courses/llm-primer",
+      "material_scanned": [],
+      "modules": [
+        {
+          "title": "Foundational AI Knowledge and Using LLMs",
+          "lessons": [
+            "Foundational Knowledge and Using LLMs"
+          ]
+        },
+        {
+          "title": "Designing End-to-End Systems",
+          "lessons": [
+            "Building on Top of LLMs"
+          ]
+        },
+        {
+          "title": "Evaluating RAG and LLM Pipelines",
+          "lessons": [
+            "Evaluations"
+          ]
+        },
+        {
+          "title": "AI Workflows and Agents with Case Studies",
+          "lessons": [
+            "Orchestrating Agent-Based Solutions"
+          ]
+        },
+        {
+          "title": "Optimization, Guardrails and Advanced Techniques",
+          "lessons": [
+            "Guardrails, Advanced Techniques, Optimizations and Monitoring"
+          ]
+        },
+        {
+          "title": "Re-training Models",
+          "lessons": [
+            "Re-training Models"
+          ]
+        }
+      ],
+      "tools": [],
+      "topics": [
+        {
+          "name": "RAG",
+          "kind": "topic",
+          "where": [
+            "the module “Evaluating RAG and LLM Pipelines”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "fine-tuning",
+          "kind": "topic",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        },
+        {
+          "name": "AI agents",
+          "kind": "topic",
+          "where": [
+            "the lesson “Orchestrating Agent-Based Solutions”",
+            "the module “AI Workflows and Agents with Case Studies”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "evaluation",
+          "kind": "topic",
+          "where": [
+            "the lesson “Evaluations”",
+            "the module “Evaluating RAG and LLM Pipelines”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "deployment",
+          "kind": "topic",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        },
+        {
+          "name": "quantization",
+          "kind": "topic",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        },
+        {
+          "name": "distillation",
+          "kind": "topic",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        },
+        {
+          "name": "guardrails",
+          "kind": "topic",
+          "where": [
+            "the lesson “Guardrails, Advanced Techniques, Optimizations and Monitoring”",
+            "the module “Optimization, Guardrails and Advanced Techniques”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "Python",
+          "kind": "topic",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        }
+      ],
+      "notes": [],
+      "mentioned_in_passing": [],
+      "not_mentioned": [],
+      "chunks": [
+        {
+          "chunk_id": "syllabus-llm-primer-modules-0",
+          "heading": "10-Hour LLM Fundamentals syllabus: modules and lessons",
+          "text": "10-Hour LLM Fundamentals module “Foundational AI Knowledge and Using LLMs” includes “Foundational Knowledge and Using LLMs”. 10-Hour LLM Fundamentals module “Designing End-to-End Systems” includes “Building on Top of LLMs”. 10-Hour LLM Fundamentals module “Evaluating RAG and LLM Pipelines” includes “Evaluations”. 10-Hour LLM Fundamentals module “AI Workflows and Agents with Case Studies” includes “Orchestrating Agent-Based Solutions”. 10-Hour LLM Fundamentals module “Optimization, Guardrails and Advanced Techniques” includes “Guardrails, Advanced Techniques, Optimizations and Monitoring”. 10-Hour LLM Fundamentals module “Re-training Models” includes “Re-training Models”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-llm-primer-modules-0:span-0",
+              "text": "10-Hour LLM Fundamentals module “Foundational AI Knowledge and Using LLMs” includes “Foundational Knowledge and Using LLMs”."
+            },
+            {
+              "span_id": "syllabus-llm-primer-modules-0:span-1",
+              "text": "10-Hour LLM Fundamentals module “Designing End-to-End Systems” includes “Building on Top of LLMs”."
+            },
+            {
+              "span_id": "syllabus-llm-primer-modules-0:span-2",
+              "text": "10-Hour LLM Fundamentals module “Evaluating RAG and LLM Pipelines” includes “Evaluations”."
+            },
+            {
+              "span_id": "syllabus-llm-primer-modules-0:span-3",
+              "text": "10-Hour LLM Fundamentals module “AI Workflows and Agents with Case Studies” includes “Orchestrating Agent-Based Solutions”."
+            },
+            {
+              "span_id": "syllabus-llm-primer-modules-0:span-4",
+              "text": "10-Hour LLM Fundamentals module “Optimization, Guardrails and Advanced Techniques” includes “Guardrails, Advanced Techniques, Optimizations and Monitoring”."
+            },
+            {
+              "span_id": "syllabus-llm-primer-modules-0:span-5",
+              "text": "10-Hour LLM Fundamentals module “Re-training Models” includes “Re-training Models”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-llm-primer-topics-0",
+          "heading": "10-Hour LLM Fundamentals syllabus: topics",
+          "text": "10-Hour LLM Fundamentals covers RAG in the module “Evaluating RAG and LLM Pipelines”. 10-Hour LLM Fundamentals covers fine-tuning, as described on the course page. 10-Hour LLM Fundamentals covers AI agents in the lesson “Orchestrating Agent-Based Solutions” and the module “AI Workflows and Agents with Case Studies”. 10-Hour LLM Fundamentals covers evaluation in the lesson “Evaluations” and the module “Evaluating RAG and LLM Pipelines”. 10-Hour LLM Fundamentals covers deployment, as described on the course page. 10-Hour LLM Fundamentals covers quantization, as described on the course page. 10-Hour LLM Fundamentals covers distillation, as described on the course page. 10-Hour LLM Fundamentals covers guardrails in the lesson “Guardrails, Advanced Techniques, Optimizations and Monitoring” and the module “Optimization, Guardrails and Advanced Techniques”. 10-Hour LLM Fundamentals covers Python, as described on the course page.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-llm-primer-topics-0:span-0",
+              "text": "10-Hour LLM Fundamentals covers RAG in the module “Evaluating RAG and LLM Pipelines”."
+            },
+            {
+              "span_id": "syllabus-llm-primer-topics-0:span-1",
+              "text": "10-Hour LLM Fundamentals covers fine-tuning, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-llm-primer-topics-0:span-2",
+              "text": "10-Hour LLM Fundamentals covers AI agents in the lesson “Orchestrating Agent-Based Solutions” and the module “AI Workflows and Agents with Case Studies”."
+            },
+            {
+              "span_id": "syllabus-llm-primer-topics-0:span-3",
+              "text": "10-Hour LLM Fundamentals covers evaluation in the lesson “Evaluations” and the module “Evaluating RAG and LLM Pipelines”."
+            },
+            {
+              "span_id": "syllabus-llm-primer-topics-0:span-4",
+              "text": "10-Hour LLM Fundamentals covers deployment, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-llm-primer-topics-0:span-5",
+              "text": "10-Hour LLM Fundamentals covers quantization, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-llm-primer-topics-0:span-6",
+              "text": "10-Hour LLM Fundamentals covers distillation, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-llm-primer-topics-0:span-7",
+              "text": "10-Hour LLM Fundamentals covers guardrails in the lesson “Guardrails, Advanced Techniques, Optimizations and Monitoring” and the module “Optimization, Guardrails and Advanced Techniques”."
+            },
+            {
+              "span_id": "syllabus-llm-primer-topics-0:span-8",
+              "text": "10-Hour LLM Fundamentals covers Python, as described on the course page."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "offer_id": "python-for-ai-engineering",
+      "name": "Beginner Python for AI Engineering",
+      "url": "https://towardsai.com/academy/python-for-ai-engineering/",
+      "citation_url": "https://towardsai.com/academy/python-for-ai-engineering/#curriculum",
+      "curriculum_url": "https://academy.towardsai.net/courses/python-for-genai",
+      "material_scanned": [
+        "github.com/towardsai/course-python-primer/lessons"
+      ],
+      "modules": [
+        {
+          "title": "Introduction",
+          "lessons": [
+            "Course Introduction and Rationale",
+            "Course Structure",
+            "How LLMs can be used as Coding Assistants",
+            "Computer Science Fundamentals"
+          ]
+        },
+        {
+          "title": "Using LLMs",
+          "lessons": [
+            "Part 1 Overview: Using LLMs",
+            "Introduction to ChatGPT, Claude, and Gemini",
+            "Prompting 101"
+          ]
+        },
+        {
+          "title": "Beginner Code Projects",
+          "lessons": [
+            "Part 2 Overview: Beginner Code Projects",
+            "Personal Budget Tracker",
+            "Healthy Habits Tracker",
+            "Understanding Python Environments and Tools",
+            "Analyzing Coffee Shop Sales with Notebooks",
+            "Text Adventure Game"
+          ]
+        },
+        {
+          "title": "Intermediate Code Projects",
+          "lessons": [
+            "Part 3 Overview: Intermediate Code Projects",
+            "GitHub and Code Versioning",
+            "Random Password Generator",
+            "Web Scraping",
+            "Interactive Quiz App with Gradio",
+            "Personal Finance Dashboard with Charts"
+          ]
+        },
+        {
+          "title": "Code Projects Using LLMs",
+          "lessons": [
+            "Part 4 Overview: Code Projects Using LLMs",
+            "How LLMs work",
+            "News Analyzer: Summarize, Sentiment, and Tags",
+            "Chat with Your Documents: A RAG Application",
+            "Create an API for Drafting Social Posts",
+            "Future of AI-Driven Programming",
+            "The Future in Practice: Your Guide to AI Coding Tools"
+          ]
+        },
+        {
+          "title": "Next Steps and Capstone Project",
+          "lessons": [
+            "Part 5 Overview: Next Steps and Capstone Project",
+            "Where to Go From Here: Paths to Explore",
+            "Capstone Project Description"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "the OpenAI API",
+          "kind": "tool",
+          "where": [],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "Hugging Face",
+          "kind": "tool",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        },
+        {
+          "name": "Gradio",
+          "kind": "tool",
+          "where": [
+            "the lesson “Interactive Quiz App with Gradio”"
+          ],
+          "in_course_page": true,
+          "in_course_code": true,
+          "in_titles": true
+        },
+        {
+          "name": "FastAPI",
+          "kind": "tool",
+          "where": [],
+          "in_course_page": false,
+          "in_course_code": true,
+          "in_titles": false
+        },
+        {
+          "name": "ChatGPT",
+          "kind": "tool",
+          "where": [
+            "the lesson “Introduction to ChatGPT, Claude, and Gemini”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "Claude",
+          "kind": "tool",
+          "where": [
+            "the lesson “Introduction to ChatGPT, Claude, and Gemini”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "Gemini",
+          "kind": "tool",
+          "where": [
+            "the lesson “Introduction to ChatGPT, Claude, and Gemini”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "GitHub Copilot",
+          "kind": "tool",
+          "where": [],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": false
+        }
+      ],
+      "topics": [
+        {
+          "name": "RAG",
+          "kind": "topic",
+          "where": [
+            "the lesson “Chat with Your Documents: A RAG Application”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "prompt engineering",
+          "kind": "topic",
+          "where": [
+            "the lesson “Prompting 101”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "web scraping",
+          "kind": "topic",
+          "where": [
+            "the lesson “Web Scraping”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "Python",
+          "kind": "topic",
+          "where": [
+            "the lesson “Understanding Python Environments and Tools”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        }
+      ],
+      "notes": [],
+      "mentioned_in_passing": [],
+      "not_mentioned": [
+        "LangChain",
+        "LangGraph",
+        "LlamaIndex",
+        "CrewAI",
+        "AutoGen",
+        "DSPy",
+        "smolagents",
+        "Haystack",
+        "Semantic Kernel",
+        "PydanticAI",
+        "OpenAI Agents SDK",
+        "Qdrant",
+        "Pinecone",
+        "Weaviate",
+        "LangSmith",
+        "Langfuse",
+        "Streamlit",
+        "n8n"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "syllabus-python-for-ai-engineering-modules-0",
+          "heading": "Beginner Python for AI Engineering syllabus: modules and lessons",
+          "text": "Beginner Python for AI Engineering module “Introduction” includes “Course Introduction and Rationale”; “Course Structure”; “How LLMs can be used as Coding Assistants”; “Computer Science Fundamentals”. Beginner Python for AI Engineering module “Using LLMs” includes “Part 1 Overview: Using LLMs”; “Introduction to ChatGPT, Claude, and Gemini”; “Prompting 101”. Beginner Python for AI Engineering module “Beginner Code Projects” includes “Part 2 Overview: Beginner Code Projects”; “Personal Budget Tracker”; “Healthy Habits Tracker”; “Understanding Python Environments and Tools”; “Analyzing Coffee Shop Sales with Notebooks”; “Text Adventure Game”. Beginner Python for AI Engineering module “Intermediate Code Projects” includes “Part 3 Overview: Intermediate Code Projects”; “GitHub and Code Versioning”; “Random Password Generator”; “Web Scraping”; “Interactive Quiz App with Gradio”; “Personal Finance Dashboard with Charts”. Beginner Python for AI Engineering module “Code Projects Using LLMs” includes “Part 4 Overview: Code Projects Using LLMs”; “How LLMs work”; “News Analyzer: Summarize, Sentiment, and Tags”; “Chat with Your Documents: A RAG Application”; “Create an API for Drafting Social Posts”; “Future of AI-Driven Programming”. Beginner Python for AI Engineering module “Code Projects Using LLMs” includes “The Future in Practice: Your Guide to AI Coding Tools”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-python-for-ai-engineering-modules-0:span-0",
+              "text": "Beginner Python for AI Engineering module “Introduction” includes “Course Introduction and Rationale”; “Course Structure”; “How LLMs can be used as Coding Assistants”; “Computer Science Fundamentals”."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-modules-0:span-1",
+              "text": "Beginner Python for AI Engineering module “Using LLMs” includes “Part 1 Overview: Using LLMs”; “Introduction to ChatGPT, Claude, and Gemini”; “Prompting 101”."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-modules-0:span-2",
+              "text": "Beginner Python for AI Engineering module “Beginner Code Projects” includes “Part 2 Overview: Beginner Code Projects”; “Personal Budget Tracker”; “Healthy Habits Tracker”; “Understanding Python Environments and Tools”; “Analyzing Coffee Shop Sales with Notebooks”; “Text Adventure Game”."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-modules-0:span-3",
+              "text": "Beginner Python for AI Engineering module “Intermediate Code Projects” includes “Part 3 Overview: Intermediate Code Projects”; “GitHub and Code Versioning”; “Random Password Generator”; “Web Scraping”; “Interactive Quiz App with Gradio”; “Personal Finance Dashboard with Charts”."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-modules-0:span-4",
+              "text": "Beginner Python for AI Engineering module “Code Projects Using LLMs” includes “Part 4 Overview: Code Projects Using LLMs”; “How LLMs work”; “News Analyzer: Summarize, Sentiment, and Tags”; “Chat with Your Documents: A RAG Application”; “Create an API for Drafting Social Posts”; “Future of AI-Driven Programming”."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-modules-0:span-5",
+              "text": "Beginner Python for AI Engineering module “Code Projects Using LLMs” includes “The Future in Practice: Your Guide to AI Coding Tools”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-python-for-ai-engineering-modules-1",
+          "heading": "Beginner Python for AI Engineering syllabus: modules and lessons",
+          "text": "Beginner Python for AI Engineering module “Next Steps and Capstone Project” includes “Part 5 Overview: Next Steps and Capstone Project”; “Where to Go From Here: Paths to Explore”; “Capstone Project Description”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-python-for-ai-engineering-modules-1:span-0",
+              "text": "Beginner Python for AI Engineering module “Next Steps and Capstone Project” includes “Part 5 Overview: Next Steps and Capstone Project”; “Where to Go From Here: Paths to Explore”; “Capstone Project Description”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-python-for-ai-engineering-tools-0",
+          "heading": "Beginner Python for AI Engineering syllabus: tools, frameworks and libraries",
+          "text": "Beginner Python for AI Engineering covers the OpenAI API in the course project code. Beginner Python for AI Engineering covers Hugging Face, as described on the course page. Beginner Python for AI Engineering covers Gradio in the lesson “Interactive Quiz App with Gradio”. Beginner Python for AI Engineering covers FastAPI in the course project code. Beginner Python for AI Engineering covers ChatGPT in the lesson “Introduction to ChatGPT, Claude, and Gemini”. Beginner Python for AI Engineering covers Claude in the lesson “Introduction to ChatGPT, Claude, and Gemini”. Beginner Python for AI Engineering covers Gemini in the lesson “Introduction to ChatGPT, Claude, and Gemini”. Beginner Python for AI Engineering covers GitHub Copilot, as described on the course page. Beginner Python for AI Engineering does not mention LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen, DSPy, smolagents, Haystack, Semantic Kernel, PydanticAI, OpenAI Agents SDK, Qdrant, Pinecone, Weaviate, LangSmith, Langfuse, Streamlit or n8n in its curriculum, course page or course material.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-python-for-ai-engineering-tools-0:span-0",
+              "text": "Beginner Python for AI Engineering covers the OpenAI API in the course project code."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-tools-0:span-1",
+              "text": "Beginner Python for AI Engineering covers Hugging Face, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-tools-0:span-2",
+              "text": "Beginner Python for AI Engineering covers Gradio in the lesson “Interactive Quiz App with Gradio”."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-tools-0:span-3",
+              "text": "Beginner Python for AI Engineering covers FastAPI in the course project code."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-tools-0:span-4",
+              "text": "Beginner Python for AI Engineering covers ChatGPT in the lesson “Introduction to ChatGPT, Claude, and Gemini”."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-tools-0:span-5",
+              "text": "Beginner Python for AI Engineering covers Claude in the lesson “Introduction to ChatGPT, Claude, and Gemini”."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-tools-0:span-6",
+              "text": "Beginner Python for AI Engineering covers Gemini in the lesson “Introduction to ChatGPT, Claude, and Gemini”."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-tools-0:span-7",
+              "text": "Beginner Python for AI Engineering covers GitHub Copilot, as described on the course page."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-tools-0:span-8",
+              "text": "Beginner Python for AI Engineering does not mention LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen, DSPy, smolagents, Haystack, Semantic Kernel, PydanticAI, OpenAI Agents SDK, Qdrant, Pinecone, Weaviate, LangSmith, Langfuse, Streamlit or n8n in its curriculum, course page or course material."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-python-for-ai-engineering-topics-0",
+          "heading": "Beginner Python for AI Engineering syllabus: topics",
+          "text": "Beginner Python for AI Engineering covers RAG in the lesson “Chat with Your Documents: A RAG Application”. Beginner Python for AI Engineering covers prompt engineering in the lesson “Prompting 101”. Beginner Python for AI Engineering covers web scraping in the lesson “Web Scraping”. Beginner Python for AI Engineering covers Python in the lesson “Understanding Python Environments and Tools”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-python-for-ai-engineering-topics-0:span-0",
+              "text": "Beginner Python for AI Engineering covers RAG in the lesson “Chat with Your Documents: A RAG Application”."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-topics-0:span-1",
+              "text": "Beginner Python for AI Engineering covers prompt engineering in the lesson “Prompting 101”."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-topics-0:span-2",
+              "text": "Beginner Python for AI Engineering covers web scraping in the lesson “Web Scraping”."
+            },
+            {
+              "span_id": "syllabus-python-for-ai-engineering-topics-0:span-3",
+              "text": "Beginner Python for AI Engineering covers Python in the lesson “Understanding Python Environments and Tools”."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "offer_id": "ai-for-work",
+      "name": "Master AI for Work",
+      "url": "https://towardsai.com/academy/ai-for-work/",
+      "citation_url": "https://towardsai.com/academy/ai-for-work/#curriculum",
+      "curriculum_url": "https://academy.towardsai.net/courses/ai-business-professionals",
+      "material_scanned": [],
+      "modules": [
+        {
+          "title": "Module 0: Introduction",
+          "lessons": [
+            "Introduction",
+            "Course Admin and Syllabus",
+            "AI for Business Professionals: Top Tips Cheat Sheet"
+          ]
+        },
+        {
+          "title": "Module 1: Getting Started with Generative AI",
+          "lessons": [
+            "Introduction to Module 1",
+            "Prompting 101",
+            "A Brief Introduction to AI and Large Language Models (LLMs)",
+            "Alien Intelligence Leads to Unintuitive Mistakes",
+            "Introduction to ChatGPT, Claude and Gemini",
+            "Security and Privacy Risks When Using LLMs in Business",
+            "Providing \"Context\" to LLMs for Better Results [Plus RAG Chatbots]",
+            "Claude Cowork Part 1: Your AI Teammate That Actually Does the Work",
+            "Claude Cowork Part 2; Claude in Chrome, Excel and PPT + 10 Hands on Use cases"
+          ]
+        },
+        {
+          "title": "Module 2: Core LLM Use Cases with Hands-on Examples",
+          "lessons": [
+            "Introduction to Module 2",
+            "Impact of Large Language Models on Different Job Categories",
+            "AI as a Personal Tutor: Getting up to Speed on Any New Topic",
+            "AI Apps and AI Audio: Using NotebookLM to Learn on the Go",
+            "Using LLMs for Research (or Gathering “Context”) via Perplexity",
+            "Using LLMs for Writing",
+            "AI for Summarization, Parsing, and Data Extraction",
+            "5 Quick Case Studies: Iterative AI Collaboration in Professional Writing",
+            "Professional Writing AI Application Quiz",
+            "Multimodal AI: Understanding and Extracting Insights from Images",
+            "Generative AI Image and Graphic Creation",
+            "Choosing your LLM; Introducing Key Comparison Metrics, Benchmarks and Leaderboards.",
+            "Introducing AI “Reasoning Models”; OpenAI’s o1, o3, Deepseek r1, Flash 2.0 Thinking",
+            "Using Reasoning Models as a Brainstorming Partner",
+            "AI as a Brainstorming Partner - 3 Quick Case Studies",
+            "Brainstorming with Reasoning LLMs: 20 Quiz Scenarios",
+            "LLMs for Data Analysis; Using OpenAI Code Interpreter",
+            "LLMs for Data Visualization; Using Claude Artifacts for Infographics",
+            "Introducing AI Agents; OpenAI’s 3rd Level of intelligence",
+            "AI as a Research Agent; OpenAI, Gemini and Perplexity Deep Research",
+            "Case Study: Pulling together our LLM Uses; Organising a Major Conference End to End",
+            "Making Prompts Robust and Scaling Re-Use; Evaluation and Iteration; Custom GPTs",
+            "Effective Checking, Fact Verification, and Source Scrutiny"
+          ]
+        },
+        {
+          "title": "Module 3: More Models, Agents and Tools",
+          "lessons": [
+            "Introduction to Module 3",
+            "An Overview of leading LLMs; Model Families, Classes and Comp sheet",
+            "No-Code Platforms for Building Custom AI Agents for Professional Workflows",
+            "Hands-on Custom Agent Examples: Integrail, CrewAI, and Copilot Studio",
+            "Staying ahead of AI Developments",
+            "Closing of Core Course; Introduction to Role Specific Modules"
+          ]
+        },
+        {
+          "title": "Module 4: [Optional, Role Specific] AI for Sales Roles",
+          "lessons": [
+            "AI in Sales Workflows",
+            "Project: Developing a Three-Stage Sales Email Sequence for a Software Demo",
+            "Project: Navigating a B2B Sales Cycle with AI Assistance",
+            "AI in Sales - 5 Case Study Concepts",
+            "Sales Workflow AI Application Quiz"
+          ]
+        },
+        {
+          "title": "Module 5: [Optional, Role Specific] AI for Marketing",
+          "lessons": [
+            "AI in Marketing Workflows",
+            "AI in Customer Engagement Workflows",
+            "Project: Crafting a Product Launch Narrative with an LLM",
+            "Marketing Workflow Case Study: Launching the \"TerraBrew\" Eco-Friendly Coffee Subscription",
+            "AI in Marketing - 6 Case Study Concepts",
+            "Marketing Quiz Case Studies"
+          ]
+        },
+        {
+          "title": "Module 6: [Optional, Role Specific] AI for Finance Research and Analysis",
+          "lessons": [
+            "AI in Finance Research and Analysis",
+            "Real World Example: Rapid Response to Germany's Fiscal Stimulus News",
+            "Case Study: Developing an Investment Thesis with AI Augmentation",
+            "AI in Finance - Case Study Concepts",
+            "Finance Research & Trading AI Use Case Quizzes"
+          ]
+        },
+        {
+          "title": "Module 7: [Optional, Role Specific] AI for Human Resources and Recruitment",
+          "lessons": [
+            "Using LLMs in Human Resources and Recruitment Workflows",
+            "Case Study: Implementing a Data-Driven Employee Wellness Program using AI",
+            "AI in HR - Case Study Concepts",
+            "AI in HR - Quiz Case Studies"
+          ]
+        },
+        {
+          "title": "Module 8: [Optional, Role Specific] AI for Product Management and Innovation",
+          "lessons": [
+            "Using LLMs in Product Management and Innovation Workflows",
+            "Using LLMs Across the Product Management Lifecycle: Developing an AI Feature",
+            "AI in Product Management and Innovation - 4 Case Study Concepts",
+            "AI in Product Management and Innovation - Quiz Case Studies"
+          ]
+        },
+        {
+          "title": "Module 9: [Optional, Role Specific] AI for Software Development",
+          "lessons": [
+            "AI in Software Development",
+            "A Guide to AI Coding Methods and Tools: “Vibe Coding”, Copilot, and Cursor",
+            "Example Vibe Coding Scenario: Website Uptime Checker"
+          ]
+        },
+        {
+          "title": "Module 10: [Optional, Role Specific] AI for Finance and Accounting",
+          "lessons": [
+            "Using LLMs in Finance and Accounting Workflows",
+            "Project: Streamlining Quarterly Business Review (QBR) Preparation with AI",
+            "AI in Accounting and Finance - 5 Case Study Concepts",
+            "AI in Accounting and Finance - Quiz Case Studies"
+          ]
+        },
+        {
+          "title": "Module 11: [Optional, Role Specific] AI for Customer Service and Support",
+          "lessons": [
+            "Using LLMs in Customer Service and Support Workflows",
+            "AI in Customer Service and Support - Case Study Concepts",
+            "Multi-Step Workflow Case Study: Resolving Complex SaaS Technical Issues with AI Assistance",
+            "Customer Service and Support - Quiz Case Studies"
+          ]
+        },
+        {
+          "title": "Module 12: [Optional, Role Specific] AI for Professional Consulting",
+          "lessons": [
+            "How LLMs Can Be Used to Aid Workflows in Professional Consulting Roles",
+            "Multi-Step Workflow Case Study: Professional Consulting",
+            "AI in Professional Consulting - Case Study Concepts",
+            "AI in Professional Consulting - Quiz Case Studies"
+          ]
+        },
+        {
+          "title": "Module 13: [Optional, Role Specific] AI for Management and Leadership",
+          "lessons": [
+            "How LLMs Can Support Management and Leadership Workflows",
+            "Enhancing Team Efficiency with AI Tools",
+            "Management Multi-Step Workflow Case Study",
+            "AI in Management and Leadership - Case Study Concepts",
+            "AI in Management and Leadership - Quiz Case Studies"
+          ]
+        },
+        {
+          "title": "Module 14: [Optional, for Leaders] Strategic AI Adoption Guide",
+          "lessons": [
+            "A Manager’s Guide to Strategic AI Adoption",
+            "Exploring the Current Generative AI Landscape",
+            "Enterprise Adoption of Generative AI",
+            "Should You Build Your Own Internal AI? A Guide to Custom vs. Off-the-Shelf Solutions",
+            "Should you Build AI Products for Customers?",
+            "Defining your Own AI Tool by Industry, niche, primary function and target users",
+            "Customizing LLMs for Business Needs: Prompting, RAG, Tools, and Fine-Tuning",
+            "Key ways to Interact with LLMs",
+            "Ethical and Responsible AI Use",
+            "Top Tips for Managing Custom LLM Development",
+            "AI Adoption; Business Surveys",
+            "AI Enterprise Customer Case Studies"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "CrewAI",
+          "kind": "tool",
+          "where": [
+            "the lesson “Hands-on Custom Agent Examples: Integrail, CrewAI, and Copilot Studio”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "the OpenAI API",
+          "kind": "tool",
+          "where": [
+            "the lesson “LLMs for Data Analysis; Using OpenAI Code Interpreter”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "Perplexity",
+          "kind": "tool",
+          "where": [
+            "the lesson “Using LLMs for Research (or Gathering “Context”) via Perplexity”",
+            "the lesson “AI as a Research Agent; OpenAI, Gemini and Perplexity Deep Research”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "DeepSeek",
+          "kind": "tool",
+          "where": [
+            "the lesson “Introducing AI “Reasoning Models”; OpenAI’s o1, o3, Deepseek r1, Flash 2.0 Thinking”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "ChatGPT",
+          "kind": "tool",
+          "where": [
+            "the lesson “Introduction to ChatGPT, Claude and Gemini”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "Claude",
+          "kind": "tool",
+          "where": [
+            "the lesson “Introduction to ChatGPT, Claude and Gemini”",
+            "the lesson “Claude Cowork Part 1: Your AI Teammate That Actually Does the Work”",
+            "the lesson “Claude Cowork Part 2; Claude in Chrome, Excel and PPT + 10 Hands on Use cases”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "Gemini",
+          "kind": "tool",
+          "where": [
+            "the lesson “Introduction to ChatGPT, Claude and Gemini”",
+            "the lesson “AI as a Research Agent; OpenAI, Gemini and Perplexity Deep Research”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "Cursor",
+          "kind": "tool",
+          "where": [
+            "the lesson “A Guide to AI Coding Methods and Tools: “Vibe Coding”, Copilot, and Cursor”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "GitHub Copilot",
+          "kind": "tool",
+          "where": [
+            "the lesson “A Guide to AI Coding Methods and Tools: “Vibe Coding”, Copilot, and Cursor”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "Copilot Studio",
+          "kind": "tool",
+          "where": [
+            "the lesson “Hands-on Custom Agent Examples: Integrail, CrewAI, and Copilot Studio”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "NotebookLM",
+          "kind": "tool",
+          "where": [
+            "the lesson “AI Apps and AI Audio: Using NotebookLM to Learn on the Go”"
+          ],
+          "in_course_page": true,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "Custom GPTs",
+          "kind": "tool",
+          "where": [
+            "the lesson “Making Prompts Robust and Scaling Re-Use; Evaluation and Iteration; Custom GPTs”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        }
+      ],
+      "topics": [
+        {
+          "name": "RAG",
+          "kind": "topic",
+          "where": [
+            "the lesson “Providing \"Context\" to LLMs for Better Results [Plus RAG Chatbots]”",
+            "the lesson “Customizing LLMs for Business Needs: Prompting, RAG, Tools, and Fine-Tuning”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "fine-tuning",
+          "kind": "topic",
+          "where": [
+            "the lesson “Customizing LLMs for Business Needs: Prompting, RAG, Tools, and Fine-Tuning”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "prompt engineering",
+          "kind": "topic",
+          "where": [
+            "the lesson “Prompting 101”",
+            "the lesson “Customizing LLMs for Business Needs: Prompting, RAG, Tools, and Fine-Tuning”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "AI agents",
+          "kind": "topic",
+          "where": [
+            "the lesson “Introducing AI Agents; OpenAI’s 3rd Level of intelligence”",
+            "the lesson “AI as a Research Agent; OpenAI, Gemini and Perplexity Deep Research”",
+            "the lesson “No-Code Platforms for Building Custom AI Agents for Professional Workflows”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "evaluation",
+          "kind": "topic",
+          "where": [
+            "the lesson “Making Prompts Robust and Scaling Re-Use; Evaluation and Iteration; Custom GPTs”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "multimodal AI",
+          "kind": "topic",
+          "where": [
+            "the lesson “Multimodal AI: Understanding and Extracting Insights from Images”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        },
+        {
+          "name": "reasoning models",
+          "kind": "topic",
+          "where": [
+            "the lesson “Introducing AI “Reasoning Models”; OpenAI’s o1, o3, Deepseek r1, Flash 2.0 Thinking”",
+            "the lesson “Using Reasoning Models as a Brainstorming Partner”"
+          ],
+          "in_course_page": false,
+          "in_course_code": false,
+          "in_titles": true
+        }
+      ],
+      "notes": [],
+      "mentioned_in_passing": [],
+      "not_mentioned": [],
+      "chunks": [
+        {
+          "chunk_id": "syllabus-ai-for-work-modules-0",
+          "heading": "Master AI for Work syllabus: modules and lessons",
+          "text": "Master AI for Work module “Module 0: Introduction” includes “Introduction”; “Course Admin and Syllabus”; “AI for Business Professionals: Top Tips Cheat Sheet”. Master AI for Work module “Module 1: Getting Started with Generative AI” includes “Introduction to Module 1”; “Prompting 101”; “A Brief Introduction to AI and Large Language Models (LLMs)”; “Alien Intelligence Leads to Unintuitive Mistakes”; “Introduction to ChatGPT, Claude and Gemini”. Master AI for Work module “Module 1: Getting Started with Generative AI” includes “Security and Privacy Risks When Using LLMs in Business”; “Providing \"Context\" to LLMs for Better Results [Plus RAG Chatbots]”; “Claude Cowork Part 1: Your AI Teammate That Actually Does the Work”. Master AI for Work module “Module 1: Getting Started with Generative AI” includes “Claude Cowork Part 2; Claude in Chrome, Excel and PPT + 10 Hands on Use cases”. Master AI for Work module “Module 2: Core LLM Use Cases with Hands-on Examples” includes “Introduction to Module 2”; “Impact of Large Language Models on Different Job Categories”; “AI as a Personal Tutor: Getting up to Speed on Any New Topic”; “AI Apps and AI Audio: Using NotebookLM to Learn on the Go”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-ai-for-work-modules-0:span-0",
+              "text": "Master AI for Work module “Module 0: Introduction” includes “Introduction”; “Course Admin and Syllabus”; “AI for Business Professionals: Top Tips Cheat Sheet”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-0:span-1",
+              "text": "Master AI for Work module “Module 1: Getting Started with Generative AI” includes “Introduction to Module 1”; “Prompting 101”; “A Brief Introduction to AI and Large Language Models (LLMs)”; “Alien Intelligence Leads to Unintuitive Mistakes”; “Introduction to ChatGPT, Claude and Gemini”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-0:span-2",
+              "text": "Master AI for Work module “Module 1: Getting Started with Generative AI” includes “Security and Privacy Risks When Using LLMs in Business”; “Providing \"Context\" to LLMs for Better Results [Plus RAG Chatbots]”; “Claude Cowork Part 1: Your AI Teammate That Actually Does the Work”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-0:span-3",
+              "text": "Master AI for Work module “Module 1: Getting Started with Generative AI” includes “Claude Cowork Part 2; Claude in Chrome, Excel and PPT + 10 Hands on Use cases”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-0:span-4",
+              "text": "Master AI for Work module “Module 2: Core LLM Use Cases with Hands-on Examples” includes “Introduction to Module 2”; “Impact of Large Language Models on Different Job Categories”; “AI as a Personal Tutor: Getting up to Speed on Any New Topic”; “AI Apps and AI Audio: Using NotebookLM to Learn on the Go”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-ai-for-work-modules-1",
+          "heading": "Master AI for Work syllabus: modules and lessons",
+          "text": "Master AI for Work module “Module 2: Core LLM Use Cases with Hands-on Examples” includes “Using LLMs for Research (or Gathering “Context”) via Perplexity”; “Using LLMs for Writing”; “AI for Summarization, Parsing, and Data Extraction”; “5 Quick Case Studies: Iterative AI Collaboration in Professional Writing”. Master AI for Work module “Module 2: Core LLM Use Cases with Hands-on Examples” includes “Professional Writing AI Application Quiz”; “Multimodal AI: Understanding and Extracting Insights from Images”; “Generative AI Image and Graphic Creation”. Master AI for Work module “Module 2: Core LLM Use Cases with Hands-on Examples” includes “Choosing your LLM; Introducing Key Comparison Metrics, Benchmarks and Leaderboards”; “Introducing AI “Reasoning Models”; OpenAI’s o1, o3, Deepseek r1, Flash 2.0 Thinking”; “Using Reasoning Models as a Brainstorming Partner”. Master AI for Work module “Module 2: Core LLM Use Cases with Hands-on Examples” includes “AI as a Brainstorming Partner - 3 Quick Case Studies”; “Brainstorming with Reasoning LLMs: 20 Quiz Scenarios”; “LLMs for Data Analysis; Using OpenAI Code Interpreter”. Master AI for Work module “Module 2: Core LLM Use Cases with Hands-on Examples” includes “LLMs for Data Visualization; Using Claude Artifacts for Infographics”; “Introducing AI Agents; OpenAI’s 3rd Level of intelligence”; “AI as a Research Agent; OpenAI, Gemini and Perplexity Deep Research”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-ai-for-work-modules-1:span-0",
+              "text": "Master AI for Work module “Module 2: Core LLM Use Cases with Hands-on Examples” includes “Using LLMs for Research (or Gathering “Context”) via Perplexity”; “Using LLMs for Writing”; “AI for Summarization, Parsing, and Data Extraction”; “5 Quick Case Studies: Iterative AI Collaboration in Professional Writing”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-1:span-1",
+              "text": "Master AI for Work module “Module 2: Core LLM Use Cases with Hands-on Examples” includes “Professional Writing AI Application Quiz”; “Multimodal AI: Understanding and Extracting Insights from Images”; “Generative AI Image and Graphic Creation”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-1:span-2",
+              "text": "Master AI for Work module “Module 2: Core LLM Use Cases with Hands-on Examples” includes “Choosing your LLM; Introducing Key Comparison Metrics, Benchmarks and Leaderboards”; “Introducing AI “Reasoning Models”; OpenAI’s o1, o3, Deepseek r1, Flash 2.0 Thinking”; “Using Reasoning Models as a Brainstorming Partner”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-1:span-3",
+              "text": "Master AI for Work module “Module 2: Core LLM Use Cases with Hands-on Examples” includes “AI as a Brainstorming Partner - 3 Quick Case Studies”; “Brainstorming with Reasoning LLMs: 20 Quiz Scenarios”; “LLMs for Data Analysis; Using OpenAI Code Interpreter”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-1:span-4",
+              "text": "Master AI for Work module “Module 2: Core LLM Use Cases with Hands-on Examples” includes “LLMs for Data Visualization; Using Claude Artifacts for Infographics”; “Introducing AI Agents; OpenAI’s 3rd Level of intelligence”; “AI as a Research Agent; OpenAI, Gemini and Perplexity Deep Research”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-ai-for-work-modules-2",
+          "heading": "Master AI for Work syllabus: modules and lessons",
+          "text": "Master AI for Work module “Module 2: Core LLM Use Cases with Hands-on Examples” includes “Case Study: Pulling together our LLM Uses; Organising a Major Conference End to End”; “Making Prompts Robust and Scaling Re-Use; Evaluation and Iteration; Custom GPTs”; “Effective Checking, Fact Verification, and Source Scrutiny”. Master AI for Work module “Module 3: More Models, Agents and Tools” includes “Introduction to Module 3”; “An Overview of leading LLMs; Model Families, Classes and Comp sheet”; “No-Code Platforms for Building Custom AI Agents for Professional Workflows”. Master AI for Work module “Module 3: More Models, Agents and Tools” includes “Hands-on Custom Agent Examples: Integrail, CrewAI, and Copilot Studio”; “Staying ahead of AI Developments”; “Closing of Core Course; Introduction to Role Specific Modules”. Master AI for Work module “Module 4: [Optional, Role Specific] AI for Sales Roles” includes “AI in Sales Workflows”; “Project: Developing a Three-Stage Sales Email Sequence for a Software Demo”; “Project: Navigating a B2B Sales Cycle with AI Assistance”; “AI in Sales - 5 Case Study Concepts”. Master AI for Work module “Module 4: [Optional, Role Specific] AI for Sales Roles” includes “Sales Workflow AI Application Quiz”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-ai-for-work-modules-2:span-0",
+              "text": "Master AI for Work module “Module 2: Core LLM Use Cases with Hands-on Examples” includes “Case Study: Pulling together our LLM Uses; Organising a Major Conference End to End”; “Making Prompts Robust and Scaling Re-Use; Evaluation and Iteration; Custom GPTs”; “Effective Checking, Fact Verification, and Source Scrutiny”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-2:span-1",
+              "text": "Master AI for Work module “Module 3: More Models, Agents and Tools” includes “Introduction to Module 3”; “An Overview of leading LLMs; Model Families, Classes and Comp sheet”; “No-Code Platforms for Building Custom AI Agents for Professional Workflows”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-2:span-2",
+              "text": "Master AI for Work module “Module 3: More Models, Agents and Tools” includes “Hands-on Custom Agent Examples: Integrail, CrewAI, and Copilot Studio”; “Staying ahead of AI Developments”; “Closing of Core Course; Introduction to Role Specific Modules”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-2:span-3",
+              "text": "Master AI for Work module “Module 4: [Optional, Role Specific] AI for Sales Roles” includes “AI in Sales Workflows”; “Project: Developing a Three-Stage Sales Email Sequence for a Software Demo”; “Project: Navigating a B2B Sales Cycle with AI Assistance”; “AI in Sales - 5 Case Study Concepts”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-2:span-4",
+              "text": "Master AI for Work module “Module 4: [Optional, Role Specific] AI for Sales Roles” includes “Sales Workflow AI Application Quiz”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-ai-for-work-modules-3",
+          "heading": "Master AI for Work syllabus: modules and lessons",
+          "text": "Master AI for Work module “Module 5: [Optional, Role Specific] AI for Marketing” includes “AI in Marketing Workflows”; “AI in Customer Engagement Workflows”; “Project: Crafting a Product Launch Narrative with an LLM”; “Marketing Workflow Case Study: Launching the \"TerraBrew\" Eco-Friendly Coffee Subscription”. Master AI for Work module “Module 5: [Optional, Role Specific] AI for Marketing” includes “AI in Marketing - 6 Case Study Concepts”; “Marketing Quiz Case Studies”. Master AI for Work module “Module 6: [Optional, Role Specific] AI for Finance Research and Analysis” includes “AI in Finance Research and Analysis”; “Real World Example: Rapid Response to Germany's Fiscal Stimulus News”; “Case Study: Developing an Investment Thesis with AI Augmentation”. Master AI for Work module “Module 6: [Optional, Role Specific] AI for Finance Research and Analysis” includes “AI in Finance - Case Study Concepts”; “Finance Research & Trading AI Use Case Quizzes”. Master AI for Work module “Module 7: [Optional, Role Specific] AI for Human Resources and Recruitment” includes “Using LLMs in Human Resources and Recruitment Workflows”; “Case Study: Implementing a Data-Driven Employee Wellness Program using AI”; “AI in HR - Case Study Concepts”; “AI in HR - Quiz Case Studies”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-ai-for-work-modules-3:span-0",
+              "text": "Master AI for Work module “Module 5: [Optional, Role Specific] AI for Marketing” includes “AI in Marketing Workflows”; “AI in Customer Engagement Workflows”; “Project: Crafting a Product Launch Narrative with an LLM”; “Marketing Workflow Case Study: Launching the \"TerraBrew\" Eco-Friendly Coffee Subscription”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-3:span-1",
+              "text": "Master AI for Work module “Module 5: [Optional, Role Specific] AI for Marketing” includes “AI in Marketing - 6 Case Study Concepts”; “Marketing Quiz Case Studies”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-3:span-2",
+              "text": "Master AI for Work module “Module 6: [Optional, Role Specific] AI for Finance Research and Analysis” includes “AI in Finance Research and Analysis”; “Real World Example: Rapid Response to Germany's Fiscal Stimulus News”; “Case Study: Developing an Investment Thesis with AI Augmentation”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-3:span-3",
+              "text": "Master AI for Work module “Module 6: [Optional, Role Specific] AI for Finance Research and Analysis” includes “AI in Finance - Case Study Concepts”; “Finance Research & Trading AI Use Case Quizzes”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-3:span-4",
+              "text": "Master AI for Work module “Module 7: [Optional, Role Specific] AI for Human Resources and Recruitment” includes “Using LLMs in Human Resources and Recruitment Workflows”; “Case Study: Implementing a Data-Driven Employee Wellness Program using AI”; “AI in HR - Case Study Concepts”; “AI in HR - Quiz Case Studies”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-ai-for-work-modules-4",
+          "heading": "Master AI for Work syllabus: modules and lessons",
+          "text": "Master AI for Work module “Module 8: [Optional, Role Specific] AI for Product Management and Innovation” includes “Using LLMs in Product Management and Innovation Workflows”; “Using LLMs Across the Product Management Lifecycle: Developing an AI Feature”. Master AI for Work module “Module 8: [Optional, Role Specific] AI for Product Management and Innovation” includes “AI in Product Management and Innovation - 4 Case Study Concepts”; “AI in Product Management and Innovation - Quiz Case Studies”. Master AI for Work module “Module 9: [Optional, Role Specific] AI for Software Development” includes “AI in Software Development”; “A Guide to AI Coding Methods and Tools: “Vibe Coding”, Copilot, and Cursor”; “Example Vibe Coding Scenario: Website Uptime Checker”. Master AI for Work module “Module 10: [Optional, Role Specific] AI for Finance and Accounting” includes “Using LLMs in Finance and Accounting Workflows”; “Project: Streamlining Quarterly Business Review (QBR) Preparation with AI”; “AI in Accounting and Finance - 5 Case Study Concepts”. Master AI for Work module “Module 10: [Optional, Role Specific] AI for Finance and Accounting” includes “AI in Accounting and Finance - Quiz Case Studies”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-ai-for-work-modules-4:span-0",
+              "text": "Master AI for Work module “Module 8: [Optional, Role Specific] AI for Product Management and Innovation” includes “Using LLMs in Product Management and Innovation Workflows”; “Using LLMs Across the Product Management Lifecycle: Developing an AI Feature”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-4:span-1",
+              "text": "Master AI for Work module “Module 8: [Optional, Role Specific] AI for Product Management and Innovation” includes “AI in Product Management and Innovation - 4 Case Study Concepts”; “AI in Product Management and Innovation - Quiz Case Studies”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-4:span-2",
+              "text": "Master AI for Work module “Module 9: [Optional, Role Specific] AI for Software Development” includes “AI in Software Development”; “A Guide to AI Coding Methods and Tools: “Vibe Coding”, Copilot, and Cursor”; “Example Vibe Coding Scenario: Website Uptime Checker”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-4:span-3",
+              "text": "Master AI for Work module “Module 10: [Optional, Role Specific] AI for Finance and Accounting” includes “Using LLMs in Finance and Accounting Workflows”; “Project: Streamlining Quarterly Business Review (QBR) Preparation with AI”; “AI in Accounting and Finance - 5 Case Study Concepts”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-4:span-4",
+              "text": "Master AI for Work module “Module 10: [Optional, Role Specific] AI for Finance and Accounting” includes “AI in Accounting and Finance - Quiz Case Studies”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-ai-for-work-modules-5",
+          "heading": "Master AI for Work syllabus: modules and lessons",
+          "text": "Master AI for Work module “Module 11: [Optional, Role Specific] AI for Customer Service and Support” includes “Using LLMs in Customer Service and Support Workflows”; “AI in Customer Service and Support - Case Study Concepts”; “Multi-Step Workflow Case Study: Resolving Complex SaaS Technical Issues with AI Assistance”. Master AI for Work module “Module 11: [Optional, Role Specific] AI for Customer Service and Support” includes “Customer Service and Support - Quiz Case Studies”. Master AI for Work module “Module 12: [Optional, Role Specific] AI for Professional Consulting” includes “How LLMs Can Be Used to Aid Workflows in Professional Consulting Roles”; “Multi-Step Workflow Case Study: Professional Consulting”; “AI in Professional Consulting - Case Study Concepts”. Master AI for Work module “Module 12: [Optional, Role Specific] AI for Professional Consulting” includes “AI in Professional Consulting - Quiz Case Studies”. Master AI for Work module “Module 13: [Optional, Role Specific] AI for Management and Leadership” includes “How LLMs Can Support Management and Leadership Workflows”; “Enhancing Team Efficiency with AI Tools”; “Management Multi-Step Workflow Case Study”; “AI in Management and Leadership - Case Study Concepts”. Master AI for Work module “Module 13: [Optional, Role Specific] AI for Management and Leadership” includes “AI in Management and Leadership - Quiz Case Studies”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-ai-for-work-modules-5:span-0",
+              "text": "Master AI for Work module “Module 11: [Optional, Role Specific] AI for Customer Service and Support” includes “Using LLMs in Customer Service and Support Workflows”; “AI in Customer Service and Support - Case Study Concepts”; “Multi-Step Workflow Case Study: Resolving Complex SaaS Technical Issues with AI Assistance”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-5:span-1",
+              "text": "Master AI for Work module “Module 11: [Optional, Role Specific] AI for Customer Service and Support” includes “Customer Service and Support - Quiz Case Studies”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-5:span-2",
+              "text": "Master AI for Work module “Module 12: [Optional, Role Specific] AI for Professional Consulting” includes “How LLMs Can Be Used to Aid Workflows in Professional Consulting Roles”; “Multi-Step Workflow Case Study: Professional Consulting”; “AI in Professional Consulting - Case Study Concepts”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-5:span-3",
+              "text": "Master AI for Work module “Module 12: [Optional, Role Specific] AI for Professional Consulting” includes “AI in Professional Consulting - Quiz Case Studies”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-5:span-4",
+              "text": "Master AI for Work module “Module 13: [Optional, Role Specific] AI for Management and Leadership” includes “How LLMs Can Support Management and Leadership Workflows”; “Enhancing Team Efficiency with AI Tools”; “Management Multi-Step Workflow Case Study”; “AI in Management and Leadership - Case Study Concepts”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-5:span-5",
+              "text": "Master AI for Work module “Module 13: [Optional, Role Specific] AI for Management and Leadership” includes “AI in Management and Leadership - Quiz Case Studies”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-ai-for-work-modules-6",
+          "heading": "Master AI for Work syllabus: modules and lessons",
+          "text": "Master AI for Work module “Module 14: [Optional, for Leaders] Strategic AI Adoption Guide” includes “A Manager’s Guide to Strategic AI Adoption”; “Exploring the Current Generative AI Landscape”; “Enterprise Adoption of Generative AI”. Master AI for Work module “Module 14: [Optional, for Leaders] Strategic AI Adoption Guide” includes “Should You Build Your Own Internal AI? – A Guide to Custom vs Off-the-Shelf Solutions”; “Should you Build AI Products for Customers?”; “Defining your Own AI Tool by Industry, niche, primary function and target users”. Master AI for Work module “Module 14: [Optional, for Leaders] Strategic AI Adoption Guide” includes “Customizing LLMs for Business Needs: Prompting, RAG, Tools, and Fine-Tuning”; “Key ways to Interact with LLMs”; “Ethical and Responsible AI Use”; “Top Tips for Managing Custom LLM Development”. Master AI for Work module “Module 14: [Optional, for Leaders] Strategic AI Adoption Guide” includes “AI Adoption; Business Surveys”; “AI Enterprise Customer Case Studies”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-ai-for-work-modules-6:span-0",
+              "text": "Master AI for Work module “Module 14: [Optional, for Leaders] Strategic AI Adoption Guide” includes “A Manager’s Guide to Strategic AI Adoption”; “Exploring the Current Generative AI Landscape”; “Enterprise Adoption of Generative AI”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-6:span-1",
+              "text": "Master AI for Work module “Module 14: [Optional, for Leaders] Strategic AI Adoption Guide” includes “Should You Build Your Own Internal AI? – A Guide to Custom vs Off-the-Shelf Solutions”; “Should you Build AI Products for Customers?”; “Defining your Own AI Tool by Industry, niche, primary function and target users”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-6:span-2",
+              "text": "Master AI for Work module “Module 14: [Optional, for Leaders] Strategic AI Adoption Guide” includes “Customizing LLMs for Business Needs: Prompting, RAG, Tools, and Fine-Tuning”; “Key ways to Interact with LLMs”; “Ethical and Responsible AI Use”; “Top Tips for Managing Custom LLM Development”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-modules-6:span-3",
+              "text": "Master AI for Work module “Module 14: [Optional, for Leaders] Strategic AI Adoption Guide” includes “AI Adoption; Business Surveys”; “AI Enterprise Customer Case Studies”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-ai-for-work-tools-0",
+          "heading": "Master AI for Work syllabus: tools, frameworks and libraries",
+          "text": "Master AI for Work covers CrewAI in the lesson “Hands-on Custom Agent Examples: Integrail, CrewAI, and Copilot Studio”. Master AI for Work covers the OpenAI API in the lesson “LLMs for Data Analysis; Using OpenAI Code Interpreter”. Master AI for Work covers Perplexity in the lesson “Using LLMs for Research (or Gathering “Context”) via Perplexity” and the lesson “AI as a Research Agent; OpenAI, Gemini and Perplexity Deep Research”. Master AI for Work covers DeepSeek in the lesson “Introducing AI “Reasoning Models”; OpenAI’s o1, o3, Deepseek r1, Flash 2.0 Thinking”. Master AI for Work covers ChatGPT in the lesson “Introduction to ChatGPT, Claude and Gemini”. Master AI for Work covers Claude in the lesson “Introduction to ChatGPT, Claude and Gemini”, the lesson “Claude Cowork Part 1: Your AI Teammate That Actually Does the Work” and the lesson “Claude Cowork Part 2; Claude in Chrome, Excel and PPT + 10 Hands on Use cases”. Master AI for Work covers Gemini in the lesson “Introduction to ChatGPT, Claude and Gemini” and the lesson “AI as a Research Agent; OpenAI, Gemini and Perplexity Deep Research”. Master AI for Work covers Cursor in the lesson “A Guide to AI Coding Methods and Tools: “Vibe Coding”, Copilot, and Cursor”. Master AI for Work covers GitHub Copilot in the lesson “A Guide to AI Coding Methods and Tools: “Vibe Coding”, Copilot, and Cursor”. Master AI for Work covers Copilot Studio in the lesson “Hands-on Custom Agent Examples: Integrail, CrewAI, and Copilot Studio”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-ai-for-work-tools-0:span-0",
+              "text": "Master AI for Work covers CrewAI in the lesson “Hands-on Custom Agent Examples: Integrail, CrewAI, and Copilot Studio”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-tools-0:span-1",
+              "text": "Master AI for Work covers the OpenAI API in the lesson “LLMs for Data Analysis; Using OpenAI Code Interpreter”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-tools-0:span-2",
+              "text": "Master AI for Work covers Perplexity in the lesson “Using LLMs for Research (or Gathering “Context”) via Perplexity” and the lesson “AI as a Research Agent; OpenAI, Gemini and Perplexity Deep Research”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-tools-0:span-3",
+              "text": "Master AI for Work covers DeepSeek in the lesson “Introducing AI “Reasoning Models”; OpenAI’s o1, o3, Deepseek r1, Flash 2.0 Thinking”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-tools-0:span-4",
+              "text": "Master AI for Work covers ChatGPT in the lesson “Introduction to ChatGPT, Claude and Gemini”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-tools-0:span-5",
+              "text": "Master AI for Work covers Claude in the lesson “Introduction to ChatGPT, Claude and Gemini”, the lesson “Claude Cowork Part 1: Your AI Teammate That Actually Does the Work” and the lesson “Claude Cowork Part 2; Claude in Chrome, Excel and PPT + 10 Hands on Use cases”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-tools-0:span-6",
+              "text": "Master AI for Work covers Gemini in the lesson “Introduction to ChatGPT, Claude and Gemini” and the lesson “AI as a Research Agent; OpenAI, Gemini and Perplexity Deep Research”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-tools-0:span-7",
+              "text": "Master AI for Work covers Cursor in the lesson “A Guide to AI Coding Methods and Tools: “Vibe Coding”, Copilot, and Cursor”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-tools-0:span-8",
+              "text": "Master AI for Work covers GitHub Copilot in the lesson “A Guide to AI Coding Methods and Tools: “Vibe Coding”, Copilot, and Cursor”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-tools-0:span-9",
+              "text": "Master AI for Work covers Copilot Studio in the lesson “Hands-on Custom Agent Examples: Integrail, CrewAI, and Copilot Studio”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-ai-for-work-tools-1",
+          "heading": "Master AI for Work syllabus: tools, frameworks and libraries",
+          "text": "Master AI for Work covers NotebookLM in the lesson “AI Apps and AI Audio: Using NotebookLM to Learn on the Go”. Master AI for Work covers Custom GPTs in the lesson “Making Prompts Robust and Scaling Re-Use; Evaluation and Iteration; Custom GPTs”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-ai-for-work-tools-1:span-0",
+              "text": "Master AI for Work covers NotebookLM in the lesson “AI Apps and AI Audio: Using NotebookLM to Learn on the Go”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-tools-1:span-1",
+              "text": "Master AI for Work covers Custom GPTs in the lesson “Making Prompts Robust and Scaling Re-Use; Evaluation and Iteration; Custom GPTs”."
+            }
+          ]
+        },
+        {
+          "chunk_id": "syllabus-ai-for-work-topics-0",
+          "heading": "Master AI for Work syllabus: topics",
+          "text": "Master AI for Work covers RAG in the lesson “Providing \"Context\" to LLMs for Better Results [Plus RAG Chatbots]” and the lesson “Customizing LLMs for Business Needs: Prompting, RAG, Tools, and Fine-Tuning”. Master AI for Work covers fine-tuning in the lesson “Customizing LLMs for Business Needs: Prompting, RAG, Tools, and Fine-Tuning”. Master AI for Work covers prompt engineering in the lesson “Prompting 101” and the lesson “Customizing LLMs for Business Needs: Prompting, RAG, Tools, and Fine-Tuning”. Master AI for Work covers AI agents in the lesson “Introducing AI Agents; OpenAI’s 3rd Level of intelligence”, the lesson “AI as a Research Agent; OpenAI, Gemini and Perplexity Deep Research” and the lesson “No-Code Platforms for Building Custom AI Agents for Professional Workflows”. Master AI for Work covers evaluation in the lesson “Making Prompts Robust and Scaling Re-Use; Evaluation and Iteration; Custom GPTs”. Master AI for Work covers multimodal AI in the lesson “Multimodal AI: Understanding and Extracting Insights from Images”. Master AI for Work covers reasoning models in the lesson “Introducing AI “Reasoning Models”; OpenAI’s o1, o3, Deepseek r1, Flash 2.0 Thinking” and the lesson “Using Reasoning Models as a Brainstorming Partner”.",
+          "evidence_spans": [
+            {
+              "span_id": "syllabus-ai-for-work-topics-0:span-0",
+              "text": "Master AI for Work covers RAG in the lesson “Providing \"Context\" to LLMs for Better Results [Plus RAG Chatbots]” and the lesson “Customizing LLMs for Business Needs: Prompting, RAG, Tools, and Fine-Tuning”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-topics-0:span-1",
+              "text": "Master AI for Work covers fine-tuning in the lesson “Customizing LLMs for Business Needs: Prompting, RAG, Tools, and Fine-Tuning”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-topics-0:span-2",
+              "text": "Master AI for Work covers prompt engineering in the lesson “Prompting 101” and the lesson “Customizing LLMs for Business Needs: Prompting, RAG, Tools, and Fine-Tuning”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-topics-0:span-3",
+              "text": "Master AI for Work covers AI agents in the lesson “Introducing AI Agents; OpenAI’s 3rd Level of intelligence”, the lesson “AI as a Research Agent; OpenAI, Gemini and Perplexity Deep Research” and the lesson “No-Code Platforms for Building Custom AI Agents for Professional Workflows”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-topics-0:span-4",
+              "text": "Master AI for Work covers evaluation in the lesson “Making Prompts Robust and Scaling Re-Use; Evaluation and Iteration; Custom GPTs”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-topics-0:span-5",
+              "text": "Master AI for Work covers multimodal AI in the lesson “Multimodal AI: Understanding and Extracting Insights from Images”."
+            },
+            {
+              "span_id": "syllabus-ai-for-work-topics-0:span-6",
+              "text": "Master AI for Work covers reasoning models in the lesson “Introducing AI “Reasoning Models”; OpenAI’s o1, o3, Deepseek r1, Flash 2.0 Thinking” and the lesson “Using Reasoning Models as a Brainstorming Partner”."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

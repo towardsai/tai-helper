@@ -17,6 +17,7 @@ from .academy_guidance import guidance_answer
 from .catalog import (
     allowed_paths_by_host,
     coupon_intent,
+    coverage_intent,
     evidence_offer_ids_for_query,
     forced_prompts,
     freshness,
@@ -24,6 +25,7 @@ from .catalog import (
     page_is_allowed,
     retrieve,
     sources_from_pages,
+    syllabus_freshness,
 )
 from .monitoring import HelperMonitor
 from .program_faq import FAQ_URL, program_answer, public_page
@@ -286,6 +288,7 @@ def healthcheck() -> dict[str, Any]:
     return {
         "status": "ok" if catalog_state["fresh"] else "degraded",
         "catalog": catalog_state,
+        "syllabus": syllabus_freshness(),
     }
 
 
@@ -334,7 +337,13 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
     response_status = "insufficient_evidence"
 
     try:
-        guide = await asyncio.to_thread(guidance_answer, query, _user_history_text(payload))
+        guide = (
+            None
+            if coverage_intent(query)
+            else await asyncio.to_thread(
+                guidance_answer, query, _user_history_text(payload)
+            )
+        )
         if guide:
             answer, links = guide
             sources = [dict(link, kind="academy_guidance") for link in links]

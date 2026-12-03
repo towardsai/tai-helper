@@ -13,6 +13,7 @@ import requests
 from google import genai
 
 from .catalog import (
+    SYLLABUS_KIND,
     evidence_offer_ids_for_field,
     evidence_span_supports_field,
     forced_prompts,
@@ -88,6 +89,11 @@ Grounding rules (higher priority than helpfulness):
 - Never repeat, restate, or deny an unsupported premise in a claim. In
   particular, do not say "not included" unless those literal words occur in the
   claim's exact evidence quote.
+- Chunks of Kind course_syllabus list what a course covers. When the visitor
+  asks whether a course covers, teaches or uses a tool, framework or topic,
+  quote the syllabus span that names it, whether it says the course covers it,
+  mentions it only in passing, or does not mention it, and optionally one span
+  on what the course uses instead. If no span names it, return not_found.
 - Each claim must copy its supporting quote verbatim. You may add one final
   period only when the source quote has no final period. Do not paraphrase,
   reorder, omit, or add words. Split separate source sentences or table rows
@@ -386,6 +392,48 @@ _FACT_QUERY_TERMS = frozenset(
         "structured",
         "year",
         "yearly",
+    }
+)
+
+
+# Verbs and nouns that frame a coverage question ("does X cover/teach/use Y?")
+# rather than qualify it. Syllabus spans say "covers", so requiring the
+# visitor's own verb would reject correct answers; the tool or topic named in
+# the question must still appear in the quoted evidence.
+_COVERAGE_QUERY_TERMS = frozenset(
+    {
+        "about",
+        "anything",
+        "cover",
+        "covered",
+        "covering",
+        "covers",
+        "curriculum",
+        "framework",
+        "frameworks",
+        "learn",
+        "learning",
+        "libraries",
+        "library",
+        "mention",
+        "mentioned",
+        "mentions",
+        "module",
+        "modules",
+        "syllabus",
+        "taught",
+        "teach",
+        "teaches",
+        "teaching",
+        "tool",
+        "tools",
+        "topic",
+        "topics",
+        "use",
+        "used",
+        "uses",
+        "using",
+        "work",
     }
 )
 
@@ -998,6 +1046,10 @@ def _validate_query_grounding(
         if normalized_query in starter_queries
         else _specific_query_terms(query, resolved_targets)
     )
+    if specific_terms and any(
+        chunk_by_id[claim.chunk_id].kind == SYLLABUS_KIND for claim in claims
+    ):
+        specific_terms = specific_terms - _COVERAGE_QUERY_TERMS
     if specific_terms:
         evidence_terms = {
             item.casefold() for item in _TOKEN_RE.findall(combined_quotes)

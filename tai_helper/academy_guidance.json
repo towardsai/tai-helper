@@ -45,6 +45,19 @@
     "expired_fr": "La promotion du Vendredi fou 2026 a pris fin le 6 décembre 2026. Consultez la page des forfaits pour les offres actuelles."
   },
   {
+    "id": "full-stack-tuition",
+    "pattern": "(?=.*\\bfull[ -]stack\\b)(?=.*\\b(?:how much|pric(?:e|ing)|costs?|tuition|pay once|one[ -]time|instalments?|installments?|monthly payments?|combien|prix|co[uû]t|mensualit[eé]s?)\\b)",
+    "exclude": "\\b(?:bundle|bundles|forfait|add[ -]on|upgrade|discount|coupon|student|refund|gift|tax|cad|eur|currency|agent engineering|team|enterprise|rabais|remboursement)\\b",
+    "en": "Full Stack AI Engineering is US$499 as a one-time payment, or three monthly payments of US$183 (US$549 total). Paying once saves US$50.",
+    "fr": "Le cours Full Stack AI Engineering coûte 499 $ US en un seul paiement, ou trois mensualités de 183 $ US (549 $ US au total). Le paiement unique permet d’économiser 50 $ US.",
+    "sources": [
+      {
+        "title": "Full Stack AI Engineering course pricing",
+        "url": "https://towardsai.com/academy/full-stack-ai-engineering/"
+      }
+    ]
+  },
+  {
     "id": "career-beginner",
     "pattern": "(?:\\b(?:become|transition|switch|moving|pivot|devenir|reconversion|career|carrière|what course|which course|recommend|quel cours|best course|best bundle|comfortable (?:with|in) python)\\b.{0,100}\\b(?:ai|ia|engineer\\w*|python|course|cours|bundle|developer|agents?|mcp|rag)\\b|\\b(?:software|senior|senir|backend|full.stack|python|développeur)\\b.{0,90}\\b(?:ai engineer|career|course|cours|transition|bundle)\\b|\\b(?:become|devenir) (?:an? )?(?:ai|ia)\\b)",
     "en": "Start with Beginner Python for AI Engineering to build coding fluency. The From Coding Novice to Advanced LLM Developer bundle adds the full LLM product path: https://towardsai.com/academy/bundles/from-coding-novice-to-advanced-llm-developer/. For broader coverage, compare the Get It All bundle. If you’d like a more precise recommendation, Louis-François, our founder, is happy to help through the contact form.",

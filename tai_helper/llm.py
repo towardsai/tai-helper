@@ -94,6 +94,10 @@ Grounding rules (higher priority than helpfulness):
   quote the syllabus span that names it, whether it says the course covers it,
   mentions it only in passing, or does not mention it, and optionally one span
   on what the course uses instead. If no span names it, return not_found.
+- When the visitor asks which course covers, teaches or uses a topic or tool,
+  return one claim per course whose course_syllabus span says it covers that
+  topic (at most 4 courses), each quoting that course's span. Do not return
+  not_found when such spans are present.
 - Each claim must copy its supporting quote verbatim. You may add one final
   period only when the source quote has no final period. Do not paraphrase,
   reorder, omit, or add words. Split separate source sentences or table rows

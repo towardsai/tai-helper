@@ -113,6 +113,14 @@ class Settings:
             "HELPER_OPENROUTER_PROVIDER_ORDER", "novita"
         )
     )
+    # Which provider answers first (Louis, 2026-12-03: "just use the best but
+    # cheap google model"). "gemini": Gemini Flash on Google's own API first,
+    # OpenRouter only if Gemini fails. "openrouter": the previous order.
+    primary_provider: str = field(
+        default_factory=lambda: (
+            os.getenv("HELPER_PRIMARY_PROVIDER", "gemini").strip().lower() or "gemini"
+        )
+    )
     gemini_api_key: str = field(
         default_factory=lambda: os.getenv("GEMINI_API_KEY", "").strip()
     )

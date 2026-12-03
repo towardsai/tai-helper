@@ -123,7 +123,7 @@ def test_generate_answer_uses_openrouter_primary(monkeypatch) -> None:
     monkeypatch.setattr(
         llm,
         "settings",
-        Settings(primary_api_key="openrouter-key", gemini_api_key="gemini-key"),
+        Settings(primary_provider="openrouter", primary_api_key="openrouter-key", gemini_api_key="gemini-key"),
     )
 
     def fake_post(*args, **kwargs):
@@ -174,7 +174,7 @@ def test_generate_answer_falls_back_to_gemini_when_primary_fails(
     monkeypatch.setattr(
         llm,
         "settings",
-        Settings(primary_api_key="openrouter-key", gemini_api_key="gemini-key"),
+        Settings(primary_provider="openrouter", primary_api_key="openrouter-key", gemini_api_key="gemini-key"),
     )
     monkeypatch.setattr(
         llm.requests,
@@ -209,7 +209,7 @@ def test_gemini_fallback_disables_thinking_so_it_can_actually_answer(
     monkeypatch.setattr(
         llm,
         "settings",
-        Settings(primary_api_key="openrouter-key", gemini_api_key="gemini-key"),
+        Settings(primary_provider="openrouter", primary_api_key="openrouter-key", gemini_api_key="gemini-key"),
     )
     monkeypatch.setattr(
         llm.requests,
@@ -323,3 +323,51 @@ def test_openrouter_routing_omits_order_when_unset(monkeypatch) -> None:
         "allow_fallbacks": True,
     }
     assert "order" not in captured["provider"]
+
+
+def test_gemini_is_the_primary_by_default(monkeypatch) -> None:
+    """Louis (2026-12-03): use the best cheap Google model first. OpenRouter
+    is not called at all while Gemini answers."""
+
+    FakeGeminiClient.models = FakeGeminiModels()
+    monkeypatch.setattr(
+        llm, "settings", Settings(primary_api_key="openrouter-key", gemini_api_key="gemini-key")
+    )
+    calls = []
+    monkeypatch.setattr(llm.requests, "post", lambda *a, **k: calls.append(1))
+    monkeypatch.setattr(llm.genai, "Client", FakeGeminiClient)
+
+    result = llm.generate_answer("Visitor prompt")
+
+    assert result.usage["provider"] == "google_genai"
+    assert "fallback_from" not in result.usage
+    assert calls == []
+    assert FakeGeminiClient.models.calls[0]["config"]["thinking_config"] == {"thinking_budget": 0}
+
+
+def test_openrouter_backs_up_gemini(monkeypatch) -> None:
+    class FailingModels:
+        def generate_content(self, **_kwargs):
+            raise RuntimeError("gemini down")
+
+    class FailingClient:
+        def __init__(self, **_kwargs):
+            self.models = FailingModels()
+
+    monkeypatch.setattr(
+        llm, "settings", Settings(primary_api_key="openrouter-key", gemini_api_key="gemini-key")
+    )
+    monkeypatch.setattr(llm.genai, "Client", FailingClient)
+    monkeypatch.setattr(
+        llm.requests,
+        "post",
+        lambda *_a, **_k: FakeOpenRouterResponse(
+            200, {"choices": [{"message": {"content": "Backup answer"}}]}
+        ),
+    )
+
+    result = llm.generate_answer("Visitor prompt")
+
+    assert result.answer == "Backup answer"
+    assert result.usage["provider"] == "openrouter"
+    assert result.usage["fallback_from"] == "google_genai"

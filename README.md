@@ -43,6 +43,13 @@ GEMINI_API_KEY=...
 
 ## Model Providers
 
+**Since 2026-12-03 Gemini Flash answers first** (Louis: "just use the best but
+cheap google model"), because every OpenRouter call was failing and each request
+paid for a failed call before falling back. `HELPER_PRIMARY_PROVIDER=gemini` (the
+default) calls Gemini on Google's API first and OpenRouter only if Gemini fails
+(`usage.fallback_from = google_genai`); `HELPER_PRIMARY_PROVIDER=openrouter`
+restores the order described below. Thinking stays off either way.
+
 The primary model is DeepSeek V4 Flash reached **through OpenRouter only**. The
 direct DeepSeek API path was removed deliberately: that standalone account ran
 out of balance and took the helper down, while OpenRouter draws on a shared

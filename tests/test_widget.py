@@ -296,3 +296,14 @@ def test_typed_text_can_answer_several_finder_questions() -> None:
     assert "function answerFromText(typed)" in source
     ask = function_body(source, "function askNextQuestion()")
     assert "!flow.answers[questions[index].id]" in ask
+
+
+def test_finder_reasks_an_open_question_after_a_typed_later_answer() -> None:
+    # "i am an expert i just want mentorships" while the background question was
+    # open: the background must be understood or asked again, never skipped.
+    source = WIDGET.read_text(encoding="utf-8")
+    flow = decide_flow()
+    dev = next(o for q in flow["questions"] for o in q["options"] if o["id"] == "dev")
+    assert re.search(dev["match"], "i am an expert i just want mentorships", re.I)
+    assert "for (var index = 0; index < questions.length; index += 1)" in source
+    assert "not (an? )?(expert|experienced|senior|professional)" in source

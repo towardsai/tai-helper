@@ -148,7 +148,7 @@ def test_every_evidence_page_has_fresh_provenance_and_real_chunks() -> None:
     [
         (
             "https://towardsai.com/academy/full-stack-ai-engineering/",
-            ("$349 one-time", "92 lessons", "60+ hrs"),
+            ("$499 one-time", "92 lessons", "60+ hrs"),
         ),
         (
             "https://towardsai.com/academy/agent-engineering/",
@@ -180,21 +180,21 @@ def test_every_evidence_page_has_fresh_provenance_and_real_chunks() -> None:
         ),
         (
             "https://towardsai.com/academy/bundles/get-it-all/",
-            ("6 products in the bundle", "$1,625 combined price"),
+            ("6 products in the bundle", "$1,774.99 combined price"),
         ),
         (
             (
                 "https://towardsai.com/academy/bundles/"
                 "from-coding-novice-to-advanced-llm-developer/"
             ),
-            ("$599 bundle price, was $727", "4 products"),
+            ("$749 bundle price, was $876.99", "4 products"),
         ),
         (
             (
                 "https://towardsai.com/academy/bundles/"
                 "10-hour-crash-course-into-llm-developer-expert/"
             ),
-            ("$948 bundle price, was $1,078", "4 products"),
+            ("$1,098 bundle price, was $1,226.99", "4 products"),
         ),
         (
             "https://towardsai.com/academy/agent-engineering-free-preview/",
@@ -538,20 +538,12 @@ def test_named_llm_fundamentals_feature_query_cannot_retrieve_another_offer() ->
     )
 
 
-def test_get_it_all_exact_price_abstains_when_only_checkout_policy_is_published() -> None:
-    assert retrieve("What is the Get It All bundle price?") == []
-
-    location = retrieve("Where is the Get It All bundle price shown at checkout?")
-    spans = [
-        span["text"]
-        for chunk in location
-        for span in chunk.get("evidence_spans", [])
-    ]
-    assert location
-    assert {chunk["offer_id"] for chunk in location} == {"get-it-all"}
-    assert spans
-    assert all("Bundle price shown at checkout" in span for span in spans)
-    assert all("$1,625" not in span and "$948" not in span for span in spans)
+def test_get_it_all_quotes_the_published_bundle_price() -> None:
+    chunks = retrieve("What is the Get It All bundle price?")
+    assert {chunk["offer_id"] for chunk in chunks} == {"get-it-all"}
+    spans = [span["text"] for chunk in chunks for span in chunk["evidence_spans"]]
+    assert any("$1,499 one-time" in span for span in spans)
+    assert all("bought separately" not in span for span in spans)
 
 
 def test_full_stack_preview_count_uses_only_explicit_preview_count_evidence() -> None:

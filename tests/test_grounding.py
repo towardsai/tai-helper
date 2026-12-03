@@ -111,7 +111,7 @@ def test_mentorship_table_supports_two_separate_correcting_claims() -> None:
         "What Full price As a member 10-Hour LLM Fundamentals video course "
         "Five in-depth 2-hour video sessions $199 Included from day one "
         "Full Stack AI Engineering · Agent Engineering · Master AI for Work "
-        "$349–499 each 25% off, always"
+        "$399–499 each 25% off, always"
     )
     included_quote = (
         "10-Hour LLM Fundamentals video course Five in-depth 2-hour video "
@@ -119,7 +119,7 @@ def test_mentorship_table_supports_two_separate_correcting_claims() -> None:
     )
     discount_quote = (
         "Full Stack AI Engineering · Agent Engineering · Master AI for Work "
-        "$349–499 each 25% off, always"
+        "$399–499 each 25% off, always"
     )
     table_page = _with_spans(
         {
@@ -166,7 +166,7 @@ def test_invalid_claim_text_fails_closed_even_with_valid_table_row_quotes() -> N
     included_quote = "10-Hour LLM Fundamentals video course $199 Included from day one"
     discount_quote = (
         "Full Stack AI Engineering · Agent Engineering · Master AI for Work "
-        "$349–499 each 25% off, always"
+        "$399–499 each 25% off, always"
     )
     table_page = _with_spans(
         {
@@ -459,12 +459,12 @@ def test_claim_cannot_recombine_words_from_a_table_chunk(claim: str) -> None:
         "Two live Q&A calls every week Course Full price As a member "
         "10-Hour LLM Fundamentals video course $199 Included from day one "
         "Full Stack AI Engineering · Agent Engineering · Master AI for Work "
-        "$349–499 each 25% off, always"
+        "$399–499 each 25% off, always"
     )
     included_row = "10-Hour LLM Fundamentals video course $199 Included from day one"
     discount_row = (
         "Full Stack AI Engineering · Agent Engineering · Master AI for Work "
-        "$349–499 each 25% off, always"
+        "$399–499 each 25% off, always"
     )
     page = _with_spans(
         {**MENTORSHIP_PAGE, "chunk_id": "mentorship-table", "text": full_table},
@@ -518,7 +518,7 @@ def test_claim_must_be_a_single_complete_sentence() -> None:
             "If you cancel the monthly plan, you can upgrade before renewal.",
             "you can upgrade before renewal",
         ),
-        ("Pay once $399 $349 one-time Save 12%", "$399"),
+        ("Pay once $549 $499 one-time Save 9%", "$549"),
     ],
 )
 def test_arbitrary_substrings_cannot_omit_negation_or_conditions(
@@ -776,7 +776,7 @@ def test_requires_coding_is_a_typed_prerequisite_question() -> None:
 
 def test_current_price_word_does_not_mask_typed_price_and_lesson_evidence() -> None:
     lesson_span = "92 lessons across the full AI stack"
-    price_span = "$399 $349 one-time Save 12%"
+    price_span = "$549 $499 one-time Save 9%"
     page = _with_spans(
         {
             "chunk_id": "full-stack-current-offer",
@@ -863,7 +863,7 @@ def test_query_binding_rejects_an_exact_span_from_the_wrong_offer() -> None:
         (
             "get-it-all",
             "What is the Get It All bundle price?",
-            "$1,625 combined price bought separately",
+            "$1,774.99 combined price bought separately",
         ),
         (
             "agent-engineering",
@@ -900,7 +900,7 @@ def test_query_binding_rejects_an_exact_span_from_the_wrong_offer() -> None:
             "Is the yearly mentorship plan 24% off?",
             (
                 "Full Stack AI Engineering · Agent Engineering · Master AI for "
-                "Work $349–499 each 25% off, always"
+                "Work $399–499 each 25% off, always"
             ),
         ),
         (
@@ -908,7 +908,7 @@ def test_query_binding_rejects_an_exact_span_from_the_wrong_offer() -> None:
             "Does monthly mentorship have a discount?",
             (
                 "Full Stack AI Engineering · Agent Engineering · Master AI for "
-                "Work $349–499 each 25% off, always"
+                "Work $399–499 each 25% off, always"
             ),
         ),
     ],

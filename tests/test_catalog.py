@@ -254,7 +254,7 @@ def test_current_mentorship_offer_replaces_stale_membership_claim() -> None:
     ) in offer_table
     assert (
         "Full Stack AI Engineering · Agent Engineering · Master AI for Work "
-        "$349–499 each 25% off, always"
+        "$399–499 each 25% off, always"
     ) in offer_table
     assert not any(
         page.get("url") == "https://towardsai.com/academy/membership/"

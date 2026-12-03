@@ -887,20 +887,9 @@ def _span_supports_fact(
     is_preview = offer_id.endswith("-free-preview")
 
     if field == "price":
-        if offer_id == "get-it-all":
-            asks_where_price_is_displayed = bool(
-                "checkout" in lowered_query
-                and re.search(
-                    r"\b(?:where|shown|displayed|find|see)\b", lowered_query
-                )
-            )
-            return (
-                asks_where_price_is_displayed
-                and "bundle price shown at checkout" in text
-            )
         if offer_id in BUNDLE_OFFER_IDS:
-            return "bundle price" in text or (
-                "one-time" in text and bool(_CURRENCY_TOKEN_RE.search(text))
+            return bool(_CURRENCY_TOKEN_RE.search(text)) and any(
+                term in text for term in ("bundle price", "one-time", "monthly payments of")
             )
         if offer_id == "mentorship":
             if yearly_plan_intent(lowered_query):

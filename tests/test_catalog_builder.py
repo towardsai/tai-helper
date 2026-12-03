@@ -284,7 +284,7 @@ def test_table_rows_become_atomic_evidence_spans() -> None:
           <table><tbody>
             <tr><th>10-Hour LLM Fundamentals course</th><td>$199</td>
                 <td>Included from day one</td></tr>
-            <tr><th>Full Stack AI Engineering</th><td>$349</td>
+            <tr><th>Full Stack AI Engineering</th><td>$499</td>
                 <td>25% off, always</td></tr>
           </tbody></table>
         </main>
@@ -296,7 +296,7 @@ def test_table_rows_become_atomic_evidence_spans() -> None:
     spans = {span["text"] for chunk in built for span in chunk["evidence_spans"]}
 
     assert "10-Hour LLM Fundamentals course $199 Included from day one" in spans
-    assert "Full Stack AI Engineering $349 25% off, always" in spans
+    assert "Full Stack AI Engineering $499 25% off, always" in spans
     assert "Included from day one" not in spans
     assert "25% off, always" not in spans
 

@@ -93,7 +93,7 @@ def test_prompt_corrects_unsupported_alternatives_with_supported_table_facts() -
                 "text": (
                     "10-Hour LLM Fundamentals video course $199 Included from "
                     "day one Full Stack AI Engineering · Agent Engineering · "
-                    "Master AI for Work $349–499 each 25% off, always"
+                    "Master AI for Work $399–499 each 25% off, always"
                 ),
             }
         ],

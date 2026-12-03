@@ -293,6 +293,6 @@ def test_finder_reasks_an_open_question_after_a_typed_later_answer() -> None:
     source = WIDGET.read_text(encoding="utf-8")
     flow = decide_flow()
     dev = next(o for q in flow["questions"] for o in q["options"] if o["id"] == "dev")
-    assert re.search(dev["match"], "i am an expert i just want mentorships", re.I)
+    assert re.search(dev["match"], "i am an expert i just want mentorships", re.IGNORECASE)
     assert "for (var index = 0; index < questions.length; index += 1)" in source
     assert "not (an? )?(expert|experienced|senior|professional)" in source

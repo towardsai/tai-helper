@@ -19,6 +19,187 @@
   var contactFormUrl = "https://towardsai.com/academy/contact/#contact";
   var contactLinkMarkdown = "[contact the Towards AI team](" + contactFormUrl + ")";
 
+  // ---------------------------------------------------------------------------
+  // "Help me decide" course finder. Runs entirely in the browser: no model call
+  // until the visitor has answered and asks a follow-up.
+  //
+  // EDITING RULES
+  // - Facts only from the public course pages (prerequisites, audience, what is
+  //   covered). No prices, discounts, counts or dates: those change.
+  // - Never recommend Beginner Python (PY) or a bundle that contains it (BNOV,
+  //   BALL) unless background is "new" or "nopy". tests/test_widget.py checks it.
+  // - Write {{KEY}} in any text to link a course from "courses".
+  // - Recommendations are looked up as "<background>:<goal>", then "*:<goal>".
+  //   Every background x goal pair must resolve (tested).
+  // - Keep this block strict JSON apart from whole-line // comments: the tests
+  //   parse it with json.loads.
+  // DECIDE_FLOW_START
+  var DECIDE_FLOW = {
+    // Must equal the forced prompt in data/assistant_notes.json.
+    "starter": "I want help deciding which course to take.",
+    "intro": "Happy to help you choose. A few quick questions so I can point you to the course that fits you, not just a popular one.",
+    "otherLabel": "Something else",
+    "questions": [
+      {
+        "id": "background",
+        "summary": "coding background",
+        "ask": "**What's your coding background?**",
+        "otherPlaceholder": "Describe your coding background in a few words",
+        "options": [
+          {"id": "new", "label": "New to coding"},
+          {"id": "nopy", "label": "Some coding, but not Python"},
+          {"id": "python", "label": "Comfortable in Python"},
+          {"id": "dev", "label": "Experienced developer or ML engineer"}
+        ]
+      },
+      {
+        "id": "goal",
+        "summary": "main goal",
+        "ask": "**What's your main goal?**",
+        "otherPlaceholder": "Describe your goal in a few words",
+        "options": [
+          {"id": "work", "label": "Use AI tools in my job, without coding"},
+          {"id": "apps", "label": "Build LLM apps like RAG and chatbots"},
+          {"id": "agents", "label": "Build AI agents"},
+          {"id": "career", "label": "Become an AI engineer and switch careers"},
+          {"id": "company", "label": "Bring AI into my company or team"}
+        ]
+      },
+      {
+        "id": "learning",
+        "summary": "how I like to learn",
+        "ask": "**Last one: how do you like to learn?**",
+        "otherPlaceholder": "Tell me how you like to learn",
+        // Company programmes are scoped with the team, so skip this question.
+        "skipWhenGoal": ["company"],
+        "options": [
+          {"id": "self", "label": "Self-paced course"},
+          {"id": "mentor", "label": "I want a mentor and feedback"}
+        ]
+      }
+    ],
+    "courses": {
+      "AFW": {"name": "Master AI for Work", "url": "https://towardsai.com/academy/ai-for-work/"},
+      "PR": {"name": "10-Hour LLM Fundamentals", "url": "https://towardsai.com/academy/llm-primer/"},
+      "PY": {"name": "Beginner Python for AI Engineering", "url": "https://towardsai.com/academy/python-for-ai-engineering/"},
+      "FS": {"name": "Full Stack AI Engineering", "url": "https://towardsai.com/academy/full-stack-ai-engineering/"},
+      "FSPREV": {"name": "free preview", "url": "https://towardsai.com/academy/full-stack-ai-engineering-free-preview/"},
+      "AG": {"name": "Agent Engineering", "url": "https://towardsai.com/academy/agent-engineering/"},
+      "AGPREV": {"name": "free preview", "url": "https://towardsai.com/academy/agent-engineering-free-preview/"},
+      "BNOV": {"name": "From Non-Coder to AI Engineer bundle", "url": "https://towardsai.com/academy/bundles/from-coding-novice-to-advanced-llm-developer/"},
+      "BDEV": {"name": "From Developer to Advanced AI Engineer bundle", "url": "https://towardsai.com/academy/bundles/10-hour-crash-course-into-llm-developer-expert/"},
+      "BALL": {"name": "Get It All bundle", "url": "https://towardsai.com/academy/bundles/get-it-all/"},
+      "ALL": {"name": "all courses and bundles", "url": "https://towardsai.com/academy/bundles/"},
+      "MENT": {"name": "Towards AI Mentorship", "url": "https://towardsai.com/academy/mentorship/"},
+      "ENT": {"name": "Enterprise AI Enablement", "url": "https://towardsai.com/enterpriseenablement/"},
+      "ENTAGT": {"name": "Agentic Developer Conversion", "url": "https://towardsai.com/enterprise/agentic-developer-conversion/"},
+      "ENTDEV": {"name": "Software Developer to AI Engineer", "url": "https://towardsai.com/enterprise/software-developer-to-ai-engineer/"}
+    },
+    "singleHeading": "**Best fit for you:**",
+    "routeHeading": "**Your recommended route:**",
+    "recommendations": {
+      // Use AI at work without coding: the no-code course, whatever the background.
+      "*:work": {
+        "picks": [{"course": "AFW", "why": "Built for exactly this: practical, no-code AI for professionals (NotebookLM, Deep Research, custom GPTs, agents), with optional role-specific modules so the examples match your job. No technical background needed."}],
+        "extra": "Want to understand the technology under the tools? {{PR}} is a video crash course that pairs well with it."
+      },
+      // Build LLM apps (RAG, chatbots).
+      "new:apps": {
+        "picks": [
+          {"course": "PY", "why": "Start here. You learn Python the modern way, with AI assistants, by building real projects up to a RAG application. No prior coding experience required."},
+          {"course": "FS", "why": "Then build real LLM products: prompting, advanced RAG, fine-tuning, agents and deployment. It expects intermediate Python, which step 1 gives you."}
+        ],
+        "extra": "Prefer one checkout? The {{BNOV}} covers both, plus 10-Hour LLM Fundamentals and the e-book."
+      },
+      "nopy:apps": {
+        "picks": [
+          {"course": "PY", "why": "Start here. You already code, so this is a quick way to get fluent in Python for AI work, building real projects up to a RAG application."},
+          {"course": "FS", "why": "Then build real LLM products: prompting, advanced RAG, fine-tuning, agents and deployment. It expects intermediate Python, which step 1 gives you."}
+        ],
+        "extra": "Prefer one checkout? The {{BNOV}} covers both, plus 10-Hour LLM Fundamentals and the e-book."
+      },
+      "python:apps": {
+        "picks": [{"course": "FS", "why": "The flagship course for exactly this: you build a working LLM product with prompting, advanced RAG, fine-tuning, agents and deployment. You have the Python it expects, and no prior AI or LLM experience is needed."}],
+        "extra": "There's a {{FSPREV}} if you want to try it first. When you're done, {{AG}} is the advanced follow-on."
+      },
+      "dev:apps": {
+        "picks": [{"course": "FS", "why": "Made for software developers, ML engineers and data scientists moving into an LLM developer role: code-heavy and project-based, covering advanced RAG, fine-tuning, agents and deployment."}],
+        "extra": "There's a {{FSPREV}} if you want to try it first. When you're done, {{AG}} is the advanced follow-on."
+      },
+      // Build AI agents.
+      "new:agents": {
+        "picks": [{"course": "BALL", "why": "Agents are built in code, so this is the whole route in one checkout: every course, from your first line of Python through Full Stack AI Engineering to Agent Engineering and deployed multi-agent systems."}],
+        "extra": "Want to start smaller? The {{BNOV}} takes you from Python to Full Stack AI Engineering, where you build your first agents. Add {{AG}} when you're ready."
+      },
+      "nopy:agents": {
+        "picks": [
+          {"course": "BNOV", "why": "Start here: Python for the AI era, then 10-Hour LLM Fundamentals and Full Stack AI Engineering, where you build your first agents."},
+          {"course": "AG", "why": "Then specialize: production agents with tools, MCP, multi-agent systems, evaluation and deployment."}
+        ],
+        "extra": "Prefer one checkout for the whole route? The {{BALL}} includes every course, Agent Engineering included."
+      },
+      "python:agents": {
+        "picks": [
+          {"course": "FS", "why": "Start here. Agent Engineering expects you to have built with LLM APIs; this gets you there with prompting, advanced RAG, fine-tuning and your first agents."},
+          {"course": "AG", "why": "Then specialize: production agents end to end, with reasoning loops, tools, MCP, multi-agent systems, evaluation and deployment."}
+        ],
+        "extra": "The {{BDEV}} includes both courses plus 10-Hour LLM Fundamentals and the e-book in one checkout."
+      },
+      "dev:agents": {
+        "picks": [{"course": "AG", "why": "Made for software engineers, data engineers and data scientists moving into AI engineering: design, build, evaluate and deploy production-grade agents, built entirely in Python."}],
+        "extra": "It expects you to be comfortable with Python and familiar with LLM APIs (OpenAI or Claude) and basic prompting. If you haven't built with LLMs yet, start with {{FS}}, or take both in the {{BDEV}}. There's also a {{AGPREV}}."
+      },
+      // Become an AI engineer and switch careers.
+      "new:career": {
+        "picks": [
+          {"course": "BNOV", "why": "Start here. AI engineering means code, and this is the guided road from zero: Beginner Python, 10-Hour LLM Fundamentals with the e-book, then the flagship Full Stack AI Engineering."},
+          {"course": "AG", "why": "Then specialize: production agents and multi-agent systems, the advanced skill set on top."}
+        ],
+        "extra": "Want the whole route in one checkout? The {{BALL}} includes every course, Agent Engineering included."
+      },
+      "nopy:career": {
+        "picks": [
+          {"course": "BNOV", "why": "Start here. You already code, so Python goes fast; the bundle then takes you through 10-Hour LLM Fundamentals with the e-book and the flagship Full Stack AI Engineering."},
+          {"course": "AG", "why": "Then specialize: production agents and multi-agent systems, the advanced skill set on top."}
+        ],
+        "extra": "Want the whole route in one checkout? The {{BALL}} includes every course, Agent Engineering included."
+      },
+      "python:career": {
+        "picks": [
+          {"course": "FS", "why": "Start here. The flagship AI engineer conversion course: code-heavy and project-based, with prompting, advanced RAG, fine-tuning, agents and deployment, and a reviewed capstone for your portfolio."},
+          {"course": "AG", "why": "Then specialize: autonomous agents and multi-agent systems, evaluation, MCP and deployment."}
+        ],
+        "extra": "The {{BDEV}} includes both courses plus 10-Hour LLM Fundamentals and the e-book in one checkout."
+      },
+      "dev:career": {
+        "picks": [
+          {"course": "FS", "why": "Start here. Made for developers and ML engineers moving into an LLM developer role: code-heavy and project-based, with a reviewed capstone for your portfolio."},
+          {"course": "AG", "why": "Then specialize: autonomous agents and multi-agent systems, evaluation, MCP and deployment."}
+        ],
+        "extra": "The {{BDEV}} includes both courses plus 10-Hour LLM Fundamentals and the e-book in one checkout."
+      },
+      // Bring AI into a company or team: company programmes, not a single course.
+      "*:company": {
+        "heading": "**For your company, start with one of our team programmes:**",
+        "picks": [
+          {"course": "ENT", "why": "for teams moving from AI pilots to custom, production-ready deployments."},
+          {"course": "ENTAGT", "why": "a one-day bootcamp that makes your developers effective with Claude Code or Codex."},
+          {"course": "ENTDEV", "why": "converts your strongest developers into AI engineers who ship production LLM systems."}
+        ],
+        "extra": "For non-technical colleagues, {{AFW}} is our no-code course for professionals.",
+        "closing": "Tell me your team's size, background and what you want AI to do, and I'll point you to the right one. You can also email louis@towardsai.net with those details."
+      }
+    },
+    // Added when the visitor picked "I want a mentor and feedback".
+    "mentorNote": "**You want a mentor:** add the {{MENT}}, with senior AI engineers on call for live Q&A, written answers, and project and resume reviews while you take the course.",
+    // Shown when the background or goal was typed in ("Something else").
+    "fallback": "Thanks, that helps. Here's how our main paths line up, so you can see where you fit:\n- {{AFW}}: no-code AI for professionals, no technical background needed.\n- {{PR}}: a video crash course on how LLMs work and when to use prompting, RAG, fine-tuning or agents.\n- {{FS}}: the flagship, code-heavy course for building LLM products (expects intermediate Python).\n- {{AG}}: production AI agents, for engineers comfortable with Python and LLM APIs.\n- {{PY}}: only if you're new to coding or to Python, as the first step before Full Stack.\n- {{MENT}}: senior AI engineers on call for questions and reviews.",
+    "fallbackClosing": "Tell me a bit more below (what you want to build and how much you code) and I'll help you narrow it down.",
+    "closing": "Ask me anything below, like what's covered, the prerequisites, or how it compares with another course."
+  };
+  // DECIDE_FLOW_END
+  // ---------------------------------------------------------------------------
+
   var state = {
     config: null,
     visible: false,
@@ -27,6 +208,13 @@
     threadId: "",
     messages: [],
     firstMessageSent: false,
+    // Starter the visitor picked; sent as selectedPrompt on every follow-up.
+    selectedPrompt: "",
+    // Course-finder progress while the visitor answers the quick questions.
+    flow: null,
+    // Compact course-finder turns (starter, profile, draft) kept at the head of
+    // every request's history so the model always sees the visitor's answers.
+    pinned: [],
     visitorId: visitorId(),
     // Bumped on every reset so a reply from the previous conversation cannot
     // land in the new one if the visitor resets while a request is in flight.
@@ -38,68 +226,113 @@
   var shadow = root.attachShadow({ mode: "open" });
   document.documentElement.appendChild(root);
 
+  // Same sparkle mark as the course tutor, so both assistants read as one family.
+  var SPARKLE = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3.5c.5 3.9 2.6 6 6.5 6.5-3.9.5-6 2.6-6.5 6.5-.5-3.9-2.6-6-6.5-6.5 3.9-.5 6-2.6 6.5-6.5z' fill='currentColor'/><path d='M18.5 15.5c.2 1.6 1 2.4 2.5 2.5-1.5.2-2.3 1-2.5 2.5-.2-1.5-1-2.3-2.5-2.5 1.5-.1 2.3-.9 2.5-2.5z' fill='currentColor' opacity='.7'/></svg>";
+  var ARROW = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12h13M13 6l6 6-6 6' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>";
+
+  // Skin matches the course tutor (thinkific-tutor-api static/thinkific-widget.js):
+  // indigo palette, Source Sans Pro, gradient launcher and header, soft message area.
   shadow.innerHTML = [
     "<style>",
-    ":host{all:initial;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#182235}",
-    ".wrap{position:fixed;right:20px;bottom:20px;z-index:2147483000}",
-    ".bubble{height:46px;min-width:146px;border:0;border-radius:999px;background:#182235;color:#fff;box-shadow:0 14px 34px rgba(24,34,53,.28);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 16px 0 13px;font:750 14px/1 system-ui;letter-spacing:0}",
-    ".bubble:hover{background:#24324b;transform:translateY(-1px)}",
-    ".bubble-mark{width:24px;height:24px;border-radius:999px;background:#11b7ba;color:#082c33;display:flex;align-items:center;justify-content:center;font:800 15px/1 system-ui}",
-    ".panel{width:min(414px,calc(100vw - 32px));height:min(650px,calc(100vh - 96px));background:#fff;border:1px solid #d7e0ea;border-radius:14px;box-shadow:0 20px 70px rgba(24,34,53,.24);display:flex;flex-direction:column;overflow:hidden}",
-    ".head{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px 0 16px;border-bottom:1px solid #e7edf4;background:#fbfcfe}",
-    ".brand{min-width:0;display:flex;align-items:center;gap:10px}",
-    ".brand-mark{width:32px;height:32px;border-radius:8px;background:#182235;color:#fff;display:flex;align-items:center;justify-content:center;font:800 12px/1 system-ui}",
-    ".title{font:750 15px/1.2 system-ui;color:#182235;letter-spacing:0}",
-    ".subtitle{font:600 12px/1.25 system-ui;color:#64748b;max-width:285px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}",
-    ".actions{display:flex;align-items:center;gap:6px}",
-    ".iconbtn{width:34px;height:34px;flex:0 0 auto;border:0;border-radius:9px;background:#eef3f8;color:#475569;cursor:pointer;font:800 20px/1 system-ui;display:flex;align-items:center;justify-content:center;padding:0}",
-    ".iconbtn:hover{background:#e2eaf3;color:#182235}",
+    ":host{all:initial;--font:'Source Sans Pro','Source Sans 3',Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-family:var(--font);color:#1f2340;--brand:#3d47a3;--brand-2:#5662d6;--brand-deep:#2a3180;--ink:#1f2340;--muted:#646a86;--line:rgba(61,71,163,.14);--soft:#f4f5fd}",
+    "*{box-sizing:border-box}",
+    "button{font:inherit}",
+    "button:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}",
+    ".wrap{position:fixed;right:16px;bottom:16px;z-index:2147483000}",
+    ".bubble{position:relative;height:48px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--brand-2) 0%,var(--brand) 55%,var(--brand-deep) 100%);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.28) inset,0 10px 28px rgba(61,71,163,.38),0 2px 6px rgba(31,35,64,.18);cursor:pointer;user-select:none;display:flex;align-items:center;gap:10px;padding:0 18px 0 7px;font:600 15px/1 var(--font);letter-spacing:.1px;transition:transform .2s ease,box-shadow .2s ease;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}",
+    ".bubble:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 16px 36px rgba(61,71,163,.45),0 2px 6px rgba(31,35,64,.18)}",
+    // One-time attention ring: two pulses shortly after the launcher appears.
+    ".bubble::after{content:'';position:absolute;inset:-4px;border-radius:999px;border:2px solid rgba(86,98,214,.45);opacity:0;animation:ring 2.4s ease-out .6s 2}",
+    ".bubble-mark{width:34px;height:34px;border-radius:999px;background:rgba(255,255,255,.18);box-shadow:0 0 0 1px rgba(255,255,255,.22) inset;display:flex;align-items:center;justify-content:center}",
+    ".bubble-mark svg,.avatar svg,.hello-mark svg{width:18px;height:18px;display:block}",
+    ".panel{width:min(416px,calc(100vw - 32px));height:min(650px,calc(100vh - 96px));background:#fbfbff;border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px rgba(31,35,64,.22),0 8px 24px rgba(61,71,163,.14);display:flex;flex-direction:column;overflow:hidden;animation:pop .28s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom right}",
+    ".head{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px 0 14px;background:linear-gradient(135deg,var(--brand-2) 0%,var(--brand) 60%,var(--brand-deep) 100%);color:#fff}",
+    ".brand{min-width:0;flex:1 1 auto;display:flex;align-items:center;gap:11px;overflow:hidden}",
+    ".avatar{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:rgba(255,255,255,.16);box-shadow:0 0 0 1px rgba(255,255,255,.24) inset;display:flex;align-items:center;justify-content:center;color:#fff}",
+    ".brand-copy{min-width:0;flex:1 1 auto;overflow:hidden}",
+    ".title{font:700 16px/1.2 var(--font);letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}",
+    ".dot{width:7px;height:7px;flex:0 0 7px;border-radius:999px;background:#7ef0c3;box-shadow:0 0 0 3px rgba(126,240,195,.22)}",
+    ".subtitle{font:400 13px/1.25 var(--font);color:rgba(255,255,255,.78);max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}",
+    ".actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}",
+    ".iconbtn{width:34px;height:34px;flex:0 0 auto;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .15s}",
+    ".iconbtn:hover{background:rgba(255,255,255,.26)}",
     ".iconbtn svg{width:17px;height:17px;display:block}",
-    ".msgs{flex:1;overflow:auto;padding:16px;background:#fff;display:flex;flex-direction:column;gap:12px}",
-    ".msg{max-width:88%;padding:11px 13px;border-radius:11px;font:400 14px/1.48 system-ui;overflow-wrap:anywhere}",
-    ".user{align-self:flex-end;background:#182235;color:#fff;border-bottom-right-radius:4px}",
-    ".assistant{align-self:flex-start;background:#f3f7fb;color:#182235;border:1px solid #e7edf4;border-bottom-left-radius:4px}",
-    ".assistant.empty{color:#64748b;font-style:italic}",
-    ".meta{align-self:flex-start;color:#64748b;font:600 12px/1.35 system-ui;background:#f8fafc;border:1px solid #edf2f7;border-radius:999px;padding:6px 10px}",
-    ".prompts{display:flex;flex-direction:column;gap:8px;align-self:stretch}",
-    ".prompt{border:1px solid #d7e0ea;border-radius:10px;background:#fff;color:#182235;text-align:left;padding:10px 11px;font:700 13px/1.35 system-ui;cursor:pointer}",
-    ".prompt:hover{border-color:#11a7b0;background:#f2fbfc}",
-    ".prompt:disabled{opacity:.55;cursor:not-allowed}",
-    ".sources{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}",
-    ".source{font:700 11px/1.2 system-ui;color:#087e8b;background:#e8f8f9;border-radius:999px;padding:5px 8px;text-decoration:none}",
+    ".msgs{flex:1;overflow:auto;padding:18px 16px;background:linear-gradient(180deg,#f6f7fe 0%,#fbfbff 140px);display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}",
+    ".msg{max-width:86%;padding:11px 14px;border-radius:16px;font:400 15px/1.5 var(--font);overflow-wrap:anywhere;animation:fade .25s ease both}",
+    ".user{align-self:flex-end;background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;border-bottom-right-radius:5px;box-shadow:0 6px 16px rgba(61,71,163,.22)}",
+    ".assistant{align-self:flex-start;background:#fff;color:var(--ink);border:1px solid var(--line);border-bottom-left-radius:5px;box-shadow:0 4px 14px rgba(31,35,64,.05)}",
+    ".assistant.empty{color:var(--muted);display:flex;align-items:center;gap:4px;min-height:44px}",
+    ".assistant.empty i{width:6px;height:6px;border-radius:999px;background:var(--brand-2);opacity:.35;animation:blink 1.2s infinite}",
+    ".assistant.empty i:nth-child(2){animation-delay:.15s}",
+    ".assistant.empty i:nth-child(3){animation-delay:.3s}",
+    ".sources{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}",
+    ".source{font:600 12px/1.2 var(--font);color:var(--brand);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 9px;text-decoration:none}",
+    ".source:hover{border-color:rgba(61,71,163,.32)}",
     ".md{white-space:normal}",
     ".md p{margin:0 0 10px}",
     ".md p:last-child{margin-bottom:0}",
     ".md ol,.md ul{margin:8px 0 10px 20px;padding:0}",
     ".md li{margin:5px 0;padding-left:2px}",
-    ".md a{color:#087e8b;text-decoration:underline;text-underline-offset:2px;font-weight:650}",
-    ".md code{background:#e8eef5;border:1px solid #d9e3ee;border-radius:5px;padding:1px 4px;font:500 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}",
-    ".md strong{font-weight:760}",
-    ".form{display:flex;gap:9px;padding:12px;border-top:1px solid #e7edf4;background:#fbfcfe}",
-    ".input{flex:1;resize:none;min-height:44px;max-height:116px;border:1px solid #c8d3df;border-radius:11px;padding:11px 12px;font:400 14px/1.35 system-ui;outline:none;background:#fff;color:#182235}",
-    ".input:focus{border-color:#11a7b0;box-shadow:0 0 0 3px rgba(17,167,176,.16)}",
-    ".send{width:46px;flex:0 0 46px;border:0;border-radius:11px;background:#182235;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}",
-    ".send:hover{background:#24324b}",
-    ".send:disabled{opacity:.45;cursor:not-allowed}",
+    ".md a{color:var(--brand);text-decoration:underline;text-underline-offset:2px;font-weight:600}",
+    ".md code{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font:500 12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}",
+    ".md strong{font-weight:700}",
+    ".hello{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:4px 2px;animation:fade .3s ease both}",
+    ".hello-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(61,71,163,.28)}",
+    ".hello-title{font:700 17px/1.3 var(--font);color:var(--ink)}",
+    ".hello-sub{font:400 14px/1.45 var(--font);color:var(--muted);margin-top:-4px}",
+    // The starters are full sentences, so they stack as full-width chips.
+    ".prompts{display:flex;flex-direction:column;gap:8px;align-self:stretch;margin-top:4px}",
+    ".prompt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1px solid var(--line);background:#fff;color:var(--brand);border-radius:14px;padding:11px 12px 11px 14px;text-align:left;font:600 14px/1.35 var(--font);cursor:pointer;box-shadow:0 2px 8px rgba(31,35,64,.04);transition:background .15s,border-color .15s,transform .15s}",
+    ".prompt svg{width:16px;height:16px;flex:0 0 16px;display:block;opacity:.55}",
+    ".prompt:hover{background:var(--soft);border-color:rgba(61,71,163,.32);transform:translateY(-1px)}",
+    ".prompt:disabled{opacity:.55;cursor:not-allowed;transform:none}",
+    // Quick-answer chips for the instant course-finder questions.
+    ".choices{display:flex;flex-wrap:wrap;gap:8px;align-self:stretch;animation:fade .25s ease both}",
+    ".chip{border:1px solid var(--line);background:#fff;color:var(--brand);border-radius:999px;padding:9px 13px;font:600 13.5px/1.2 var(--font);text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}",
+    ".chip:hover{background:var(--soft);border-color:rgba(61,71,163,.32);transform:translateY(-1px)}",
+    ".chip.other{border-style:dashed;color:var(--muted)}",
+    ".chip.on{background:var(--soft);border-color:rgba(61,71,163,.45);color:var(--brand)}",
+    ".form{display:flex;align-items:flex-end;gap:8px;margin:0 12px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(31,35,64,.06);transition:border-color .15s,box-shadow .15s}",
+    ".form:focus-within{border-color:rgba(61,71,163,.45);box-shadow:0 0 0 4px rgba(86,98,214,.12),0 6px 18px rgba(31,35,64,.06)}",
+    ".input{flex:1;resize:none;min-height:40px;max-height:116px;border:0;padding:10px 0;font:400 15px/1.35 var(--font);outline:none;background:transparent;color:var(--ink)}",
+    ".input::placeholder{color:#9aa0bb}",
+    ".send{width:40px;height:40px;flex:0 0 40px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(61,71,163,.3);transition:transform .15s,opacity .15s}",
+    ".send:hover{transform:translateY(-1px)}",
+    ".send:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}",
     ".send svg{width:18px;height:18px;display:block}",
+    ".foot{font:400 11.5px/1 var(--font);color:#9aa0bb;text-align:center;margin:10px 0}",
+    ".form:not(.hidden)+.foot{margin-top:-4px}",
     ".hidden{display:none!important}",
-    "@media(max-width:520px){.wrap{right:12px;bottom:12px}.panel{width:calc(100vw - 24px);height:calc(100vh - 86px)}.subtitle{max-width:220px}.bubble{min-width:136px}}",
+    "@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}",
+    "@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}",
+    "@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}",
+    "@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}",
+    "@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:.9}}",
+    "@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.msgs{scroll-behavior:auto}}",
+    "@media(max-width:520px){.wrap{right:12px;bottom:12px}.panel{width:calc(100vw - 24px);height:calc(100vh - 86px)}.subtitle{max-width:210px}.bubble{width:52px;height:52px;padding:0;justify-content:center}.bubble-label{display:none}.bubble-mark{width:52px;height:52px;background:none;box-shadow:none}.bubble-mark svg{width:22px;height:22px}}",
     "</style>",
     "<div class='wrap hidden' data-wrap>",
-    "  <button class='bubble' data-bubble aria-label='Ask the helper'><span class='bubble-mark'>?</span><span>Ask the helper</span></button>",
+    "  <button class='bubble' data-bubble aria-label='Ask the helper'><span class='bubble-mark'>" + SPARKLE + "</span><span class='bubble-label'>Ask the helper</span></button>",
     "  <section class='panel hidden' data-panel aria-label='Towards AI helper chat'>",
     "    <header class='head'>",
-    "      <div class='brand'><div class='brand-mark'>TA</div><div><div class='title'>Towards AI Helper</div><div class='subtitle' data-subtitle></div></div></div>",
+    "      <div class='brand'><div class='avatar'>" + SPARKLE + "</div><div class='brand-copy'><div class='title'>Towards AI Helper<span class='dot' aria-hidden='true'></span></div><div class='subtitle' data-subtitle></div></div></div>",
     "      <div class='actions'>",
-    "        <button class='iconbtn' data-reset type='button' aria-label='Reset conversation' title='Reset conversation'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M20.5 12a8.5 8.5 0 1 1-2.49-6.01' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'/><path d='M20.5 3.5V9H15' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg></button>",
-    "        <button class='iconbtn' data-close aria-label='Minimize helper' title='Minimize'>&minus;</button>",
+    "        <button class='iconbtn' data-reset type='button' aria-label='Reset conversation' title='Reset conversation'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M3 3v6h6' fill='none' stroke='currentColor' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/><path d='M3.8 13.1a8 8 0 1 0 2.3-7.2L3 9' fill='none' stroke='currentColor' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'/></svg></button>",
+    "        <button class='iconbtn' data-close aria-label='Minimize helper' title='Minimize'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M6 12h12' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round'/></svg></button>",
     "      </div>",
     "    </header>",
-    "    <div class='msgs' data-msgs><div class='meta'>Choose a starter prompt.</div><div class='prompts' data-prompts></div></div>",
+    "    <div class='msgs' data-msgs aria-live='polite'>",
+    "      <div class='hello' data-hello><div class='hello-mark'>" + SPARKLE + "</div>",
+    "        <div class='hello-title'>Hi! Let's find the right path for you.</div>",
+    "        <div class='hello-sub'>Pick what you need. I answer from the current Towards AI pages.</div>",
+    "        <div class='prompts' data-prompts></div>",
+    "      </div>",
+    "    </div>",
     "    <form class='form hidden' data-form>",
     "      <textarea class='input' data-input rows='1' placeholder='Ask a follow-up' data-gramm='false' data-gramm_editor='false' data-enable-grammarly='false'></textarea>",
     "      <button class='send' data-send type='submit' aria-label='Send message'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12h14M13 6l6 6-6 6' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg></button>",
     "    </form>",
+    "    <div class='foot'>Guidance from current Towards AI pages.</div>",
     "  </section>",
     "</div>",
   ].join("");
@@ -180,6 +413,7 @@
   var sendBtn = shadow.querySelector("[data-send]");
   var msgs = shadow.querySelector("[data-msgs]");
   var prompts = shadow.querySelector("[data-prompts]");
+  var hello = shadow.querySelector("[data-hello]");
   var subtitle = shadow.querySelector("[data-subtitle]");
 
   function safeString(value) {
@@ -435,18 +669,36 @@
   }
 
   function showInput() {
-    form.classList.toggle("hidden", !state.firstMessageSent);
+    var awaitingOther = Boolean(state.flow && state.flow.awaitingOther);
+    form.classList.toggle("hidden", !state.firstMessageSent && !awaitingOther);
+    if (!awaitingOther) input.placeholder = "Ask a follow-up";
+  }
+
+  function showTyping() {
+    var node = appendMessage("assistant", "");
+    node.classList.add("empty");
+    node.setAttribute("aria-label", "Thinking");
+    node.innerHTML = "<i></i><i></i><i></i>";
+    return node;
+  }
+
+  // Course-finder turns first, then the most recent turns, within the 8-turn
+  // window the API keeps (HELPER_MAX_HISTORY_TURNS).
+  function historyForRequest() {
+    var prior = state.messages.slice(0, -1);
+    var room = Math.max(0, 8 - state.pinned.length);
+    return state.pinned.concat(room ? prior.slice(-room) : []);
   }
 
   function send(text, selectedPrompt) {
     text = safeString(text).trim();
     if (!text || state.streaming) return;
     recordEngagement(3);
+    hello.classList.add("hidden");
     appendMessage("user", text);
     state.messages.push({ role: "user", content: text });
     setBusy(true);
-    var loading = appendMessage("assistant", "Thinking...");
-    loading.classList.add("empty");
+    var loading = showTyping();
     var generation = state.generation;
 
     fetch(apiBase + "/api/helper/chat", {
@@ -457,7 +709,7 @@
         selectedPrompt: selectedPrompt || "",
         visitorId: state.visitorId,
         threadId: state.threadId,
-        history: state.messages.slice(0, -1).slice(-8),
+        history: historyForRequest(),
         context: contextPayload(),
       }),
     })
@@ -482,6 +734,7 @@
         if (generation !== state.generation) return;
         state.threadId = payload.threadId || state.threadId;
         loading.classList.remove("empty");
+        loading.removeAttribute("aria-label");
         loading.innerHTML = renderMarkdown(payload.answer || "I could not answer that.");
         if (payload.sources && payload.sources.length) {
           var sourceWrap = document.createElement("div");
@@ -505,10 +758,13 @@
       .catch(function (error) {
         if (generation !== state.generation) return;
         loading.classList.remove("empty");
+        loading.removeAttribute("aria-label");
         loading.innerHTML = renderMarkdown(
           error.message ||
             "Something went wrong. Please " + contactLinkMarkdown + "."
         );
+        // Before any answer, keep the starters reachable so the visitor can retry.
+        if (!state.firstMessageSent) hello.classList.remove("hidden");
       })
       .finally(function () {
         if (generation !== state.generation) return;
@@ -519,15 +775,186 @@
       });
   }
 
+  // ---- "Help me decide" course finder (data: DECIDE_FLOW at the top) --------
+
+  function courseLink(key, bold) {
+    var course = DECIDE_FLOW.courses[key];
+    if (!course) return "";
+    return "[" + (bold ? "**" + course.name + "**" : course.name) + "](" + course.url + ")";
+  }
+
+  function fillCourseLinks(text) {
+    return safeString(text).replace(/\{\{([A-Z]+)\}\}/g, function (_match, key) {
+      return courseLink(key, false);
+    });
+  }
+
+  function flowQuestion(id) {
+    return DECIDE_FLOW.questions.filter(function (q) { return q.id === id; })[0];
+  }
+
+  function questionSkipped(question, answers) {
+    return Boolean(question.skipWhenGoal && question.skipWhenGoal.indexOf(answers.goal) !== -1);
+  }
+
+  // Returns {text, considering}: the pre-written draft and the course names it
+  // recommends (so a short follow-up like "how long is it?" has a referent).
+  function buildDecideDraft(answers) {
+    var rec = null;
+    // A typed goal has no mapping. A typed background still works for goals
+    // whose advice does not depend on it ("*:" entries such as work, company).
+    if (answers.goal !== "other") {
+      rec =
+        (answers.background !== "other" &&
+          DECIDE_FLOW.recommendations[answers.background + ":" + answers.goal]) ||
+        DECIDE_FLOW.recommendations["*:" + answers.goal] ||
+        null;
+    }
+    if (!rec) {
+      return {
+        text: fillCourseLinks(DECIDE_FLOW.fallback) + "\n\n" + DECIDE_FLOW.fallbackClosing,
+        considering: [],
+      };
+    }
+    var parts = [];
+    if (rec.picks.length === 1 && !rec.heading) {
+      parts.push(DECIDE_FLOW.singleHeading + " " + courseLink(rec.picks[0].course, true) + "\n\n" + rec.picks[0].why);
+    } else {
+      parts.push(
+        (rec.heading || DECIDE_FLOW.routeHeading) + "\n" +
+          rec.picks.map(function (pick, index) {
+            return (index + 1) + ". " + courseLink(pick.course, true) + ": " + pick.why;
+          }).join("\n")
+      );
+    }
+    if (rec.extra) parts.push(fillCourseLinks(rec.extra));
+    if (answers.learning === "mentor") parts.push(fillCourseLinks(DECIDE_FLOW.mentorNote));
+    parts.push(rec.closing || DECIDE_FLOW.closing);
+    return {
+      text: parts.join("\n\n"),
+      considering: rec.picks.map(function (pick) { return DECIDE_FLOW.courses[pick.course].name; }),
+    };
+  }
+
+  function startDecideFlow() {
+    recordEngagement(3);
+    hello.classList.add("hidden");
+    appendMessage("user", DECIDE_FLOW.starter);
+    state.flow = { step: -1, answers: {}, labels: {}, awaitingOther: "" };
+    appendMessage("assistant", DECIDE_FLOW.intro);
+    askNextQuestion();
+  }
+
+  function askNextQuestion() {
+    var flow = state.flow;
+    var questions = DECIDE_FLOW.questions;
+    for (var index = flow.step + 1; index < questions.length; index += 1) {
+      if (!questionSkipped(questions[index], flow.answers)) {
+        flow.step = index;
+        renderQuestion(questions[index]);
+        return;
+      }
+    }
+    finishDecideFlow();
+  }
+
+  function renderQuestion(question) {
+    appendMessage("assistant", question.ask);
+    var group = document.createElement("div");
+    group.className = "choices";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", question.summary);
+    question.options.forEach(function (option) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "chip";
+      button.textContent = option.label;
+      button.addEventListener("click", function () {
+        answerQuestion(question, option.id, option.label);
+      });
+      group.appendChild(button);
+    });
+    var other = document.createElement("button");
+    other.type = "button";
+    other.className = "chip other";
+    other.textContent = DECIDE_FLOW.otherLabel;
+    other.addEventListener("click", function () {
+      if (!state.flow) return;
+      other.classList.add("on");
+      state.flow.awaitingOther = question.id;
+      showInput();
+      input.placeholder = question.otherPlaceholder;
+      input.focus();
+      msgs.scrollTop = msgs.scrollHeight;
+    });
+    group.appendChild(other);
+    msgs.appendChild(group);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function answerQuestion(question, value, label) {
+    var flow = state.flow;
+    if (!flow || DECIDE_FLOW.questions[flow.step] !== question) return;
+    Array.prototype.forEach.call(msgs.querySelectorAll(".choices"), function (node) {
+      node.parentNode.removeChild(node);
+    });
+    flow.answers[question.id] = value;
+    flow.labels[question.id] = label;
+    flow.awaitingOther = "";
+    input.value = "";
+    input.style.height = "auto";
+    showInput();
+    appendMessage("user", label);
+    askNextQuestion();
+  }
+
+  function finishDecideFlow() {
+    var flow = state.flow;
+    var draft = buildDecideDraft(flow.answers);
+    appendMessage("assistant", draft.text);
+    var profile = DECIDE_FLOW.questions
+      .filter(function (q) { return flow.labels[q.id]; })
+      .map(function (q) { return q.summary + ": " + flow.labels[q.id]; })
+      .join("; ");
+    var visitorTurn = "About me: " + profile + ".";
+    if (draft.considering.length) {
+      visitorTurn += " I'm considering " + draft.considering.join(" and ") + ".";
+    }
+    // These turns ride along with every follow-up so the model knows who it is
+    // talking to and what was already recommended. ChatTurn caps content at 2000.
+    state.pinned = [
+      { role: "user", content: DECIDE_FLOW.starter },
+      { role: "assistant", content: "To recommend a course, I asked about your coding background, your main goal and how you like to learn." },
+      { role: "user", content: visitorTurn.slice(0, 1900) },
+      { role: "assistant", content: draft.text.slice(0, 1900) },
+    ];
+    state.flow = null;
+    state.firstMessageSent = true;
+    prompts.classList.add("hidden");
+    setBusy(false);
+    showInput();
+    input.focus();
+  }
+
+  function startStarter(text) {
+    if (state.streaming || state.flow || state.firstMessageSent) return;
+    state.selectedPrompt = text;
+    if (text === DECIDE_FLOW.starter) {
+      startDecideFlow();
+      return;
+    }
+    send(text, text);
+  }
+
   function renderPrompts() {
     prompts.innerHTML = "";
     (state.config.forcedPrompts || []).forEach(function (text) {
       var button = document.createElement("button");
       button.type = "button";
       button.className = "prompt";
-      button.textContent = text;
+      button.innerHTML = "<span>" + escapeHtml(text) + "</span>" + ARROW;
       button.addEventListener("click", function () {
-        send(text, text);
+        startStarter(text);
       });
       prompts.appendChild(button);
     });
@@ -540,9 +967,13 @@
     state.threadId = "";
     state.messages = [];
     state.firstMessageSent = false;
-    Array.prototype.forEach.call(msgs.querySelectorAll(".msg"), function (node) {
+    state.selectedPrompt = "";
+    state.flow = null;
+    state.pinned = [];
+    Array.prototype.forEach.call(msgs.querySelectorAll(".msg, .choices"), function (node) {
       node.parentNode.removeChild(node);
     });
+    hello.classList.remove("hidden");
     prompts.classList.remove("hidden");
     renderPrompts();
     setBusy(false);
@@ -561,7 +992,20 @@
   resetBtn.addEventListener("click", resetConversation);
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    send(input.value, "");
+    if (state.flow && state.flow.awaitingOther) {
+      // A typed "Something else" answer stays in the browser like the chips.
+      var typed = safeString(input.value).trim().slice(0, 200);
+      if (typed) answerQuestion(flowQuestion(state.flow.awaitingOther), "other", typed);
+      return;
+    }
+    send(input.value, state.selectedPrompt);
+  });
+  input.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      if (typeof form.requestSubmit === "function") form.requestSubmit();
+      else form.dispatchEvent(new Event("submit", { cancelable: true }));
+    }
   });
   input.addEventListener("input", function () {
     input.style.height = "auto";

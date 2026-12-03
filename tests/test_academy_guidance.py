@@ -28,6 +28,9 @@ def test_expiry_and_unrelated_questions(monkeypatch):
         assert guide.guidance_answer(query) is None
 
 
-def test_full_stack_price_question_reaches_offer_catalog(monkeypatch):
+def test_full_stack_price_question_uses_published_tuition(monkeypatch):
     monkeypatch.setattr(guide, "_refresh", lambda: None)
-    assert guide.guidance_answer("How much is the Full Stack AI Engineering course?") is None
+    answer, sources = guide.guidance_answer("How much is the Full Stack AI Engineering course if I pay once?")
+    assert all(price in answer for price in ("US$499", "US$183", "US$549"))
+    assert sources[0]["url"] == "https://towardsai.com/academy/full-stack-ai-engineering/"
+    assert guide.guidance_answer("What is the Full Stack add-on price?") is None

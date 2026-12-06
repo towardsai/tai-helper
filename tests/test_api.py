@@ -696,7 +696,7 @@ def test_short_followup_after_course_finder_retrieves_the_considered_course(
         return []
 
     monkeypatch.setattr(api, "retrieve", fake_retrieve)
-    request_payload = payload(query="What are the prerequisites for it?")
+    request_payload = payload(query="What projects will I build in it?")
     request_payload["history"] = course_finder_history()
 
     response = client.post("/api/helper/chat", json=request_payload, headers=HEADERS)

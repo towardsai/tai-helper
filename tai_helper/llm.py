@@ -1137,7 +1137,7 @@ def _conversational_text(value: Any, key: str, *, question: bool) -> tuple[str, 
         return "", ""
     if len(text) > _CONVERSATIONAL_LIMITS[key]:
         return "", f"{key} is too long"
-    facts = _critical_facts(text)
+    facts = _critical_facts(re.sub(r"\b10[- ]Hour LLM Fundamentals\b", "LLM Fundamentals", text, flags=re.IGNORECASE))
     # "one" is everyday speech here ("the one that fits"), not a count claim.
     facts["number words"] -= {"one"}
     if any(facts.values()):
@@ -1633,7 +1633,8 @@ def generate_grounded_answer(
         f"{prompt}\n\n"
         "<NON_EVIDENCE_RETRY_INSTRUCTION>\n"
         "Your previous response could not pass the deterministic grounding "
-        "validator. Return not_found, clarify with a follow_up question and "
+        f"validator ({first.validation_error}). If the issue was the conversational "
+        "lead-in, omit it and keep the supported claims. Return not_found, clarify with a follow_up question and "
         "no claims, or select fewer claims that each copy "
         "one complete directly relevant ALLOWED_EVIDENCE_SPAN exactly. A "
         "single valid claim is better than adding an uncertain claim.\n"

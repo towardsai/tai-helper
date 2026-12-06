@@ -43,9 +43,11 @@ def test_course_comparison_follows_the_named_options(monkeypatch):
         ["I know Python and ML", "Full Stack AI Engineering or Agent Engineering could fit."],
     )
     assert "end-to-end" in answer and "research agent" in answer
+    assert "both courses" in answer and "go straight to Agent Engineering" in answer
     assert len(sources) == 2
     overlap, _ = guide.course_answer("Does Full Stack include the contents of 10-Hour LLM Fundamentals?", [])
     assert "separate product" in overlap and "five two-hour" in overlap
+    assert "entirely video" in overlap and "mostly written" in overlap and "decide when" in overlap
     prereqs, _ = guide.course_answer("What are the prerequisites for Agent Engineering?", [])
     assert "Docker" in prereqs and "API calls" in prereqs
     assert guide.course_answer("How do I compare two embeddings?", []) is None

@@ -426,7 +426,7 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
                     advisor=advisor or choosing,
                 )
                 if choosing:
-                    prompt += "\nAnswer the actual question first. For course comparisons, distinguish format, overlapping topics, inclusion of videos, and the learner’s prior shipped projects when relevant. Give a clear starting point. For a career question, explain the sequence and when experienced builders can skip ahead. A reader asking about both content and access needs both answers. Select only relevant evidence."
+                    prompt += "\nResolve references such as “the two courses” from the latest named options in the conversation. Compare those specific options only. Lead with a direct answer about the teaching approach or the learner’s goal. Use at most 150 words. Answer the actual question first. For course comparisons, distinguish format, overlapping topics, inclusion of videos, and the learner’s prior shipped projects when relevant. Give a clear starting point. For a career question, explain the sequence and when experienced builders can skip ahead. A reader asking about both content and access needs both answers. Select only relevant evidence."
                 retrieval_query = _retrieval_query(payload)
                 target_offer_ids = evidence_offer_ids_for_query(retrieval_query)
                 grounded = llm.extract_mentorship_course_access(

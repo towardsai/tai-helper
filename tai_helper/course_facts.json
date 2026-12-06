@@ -15,7 +15,8 @@
     "facts": [
       "Full Stack AI Engineering covers many of the same techniques as Fundamentals through code, mostly written lessons and some video.",
       "The Full Stack project is an end-to-end RAG tutor that you build, evaluate and deploy.",
-      "Full Stack expects intermediate Python, basic GitHub familiarity and a local coding setup."
+      "Full Stack expects intermediate Python, basic GitHub familiarity and a local coding setup.",
+      "We recommend both Fundamentals and Full Stack for learners who want to understand the engineering decisions in video and then practice those decisions in code."
     ]
   },
   {

@@ -52,12 +52,15 @@ def _refresh():
         _lock.release()
 
 
-def guidance_answer(question, history=(), *, instant=None):
+def guidance_answer(question, history=(), *, instant=None, courses_only=False):
     context = " ".join([*list(history)[-2:], question])
-    if not any(_matches(row, question, context) for row in _entries):
+    def eligible(row):
+        return (not courses_only or row["id"].startswith("course-")) and _matches(row, question, context)
+
+    if not any(eligible(row) for row in _entries):
         return None
     _refresh()
-    matches = [r for r in _entries if _matches(r, question, context)]
+    matches = [r for r in _entries if eligible(r)]
     if not matches:
         return None
     rows = [matches[0]]
@@ -83,3 +86,7 @@ def guidance_answer(question, history=(), *, instant=None):
             if source not in sources:
                 sources.append(source)
     return "\n\n".join(paragraphs), sources
+
+
+def course_answer(question, history):
+    return guidance_answer(question, history, courses_only=True)

@@ -1,5 +1,52 @@
 [
   {
+    "id": "course-fundamentals-overlap",
+    "pattern": "\\b(?:includ\\w*|overlap\\w*|same|contents?|cover\\w*|access|both|difference|compare|inclu\\w*|différence|accès)\\b",
+    "focus": "(?=.*full[ -]?stack)(?=.*(?:10[ -]?(?:hour|heure)|llm fundamentals|fondamentaux des llm))",
+    "en": "They overlap in prompting, retrieval (RAG), fine-tuning and deployment. The 10-Hour LLM Fundamentals course is five two-hour video sessions from a first prompt to rollout. Full Stack AI Engineering goes deeper through a hands-on project: you build, evaluate and deploy a RAG tutor. The five videos are a separate product. Standalone Full Stack enrollment does not list access to those videos. The published bundle explicitly includes both. With little coding experience, start with the overview and build your Python skills before the Full Stack project.",
+    "fr": "Les sujets se recoupent : prompting, RAG, fine-tuning et déploiement. LLM Fundamentals propose cinq vidéos de deux heures. Dans Full Stack AI Engineering, vous construisez, évaluez et déployez un tuteur RAG. Les vidéos constituent un produit distinct : leur accès est explicitement inclus dans le bundle, tandis que l’inscription Full Stack seule ne les liste pas. Avec peu d’expérience en programmation, commencez par la vue d’ensemble et travaillez votre Python avant le projet Full Stack.",
+    "sources": [
+      {
+        "title": "Fundamentals and bundle contents",
+        "url": "https://towardsai.com/academy/bundles/10-hour-crash-course-into-llm-developer-expert/"
+      },
+      {
+        "title": "Full Stack syllabus",
+        "url": "https://towardsai.com/academy/full-stack-ai-engineering/"
+      }
+    ]
+  },
+  {
+    "id": "course-agent-prerequisites",
+    "pattern": "prerequis|prérequ|pré-requ|what (?:do i|should i) (?:need to )?know|entry requirements",
+    "focus": "agent(?:ic)?(?: ai)? engineering",
+    "en": "Agent Engineering is intermediate to advanced. You should be comfortable writing Python functions and classes, making API calls, using an LLM API such as OpenAI or Claude with basic prompts, and working with the basics of containers and deployment. If you know Python and ML already, the remaining things to check are LLM API calls and Docker/cloud deployment basics.",
+    "fr": "Agent Engineering est de niveau intermédiaire à avancé. Il faut être à l’aise avec les fonctions et classes Python, les appels API, les API de LLM et le prompting de base, ainsi que les bases de Docker et du déploiement cloud.",
+    "sources": [
+      {
+        "title": "Agent Engineering syllabus and prerequisites",
+        "url": "https://towardsai.com/academy/agent-engineering/"
+      }
+    ]
+  },
+  {
+    "id": "course-engineering-comparison",
+    "pattern": "compar|difference|différence|which (?:one|course)|better fit|well[ -]paid|mieux",
+    "focus": "(?=.*full[ -]?stack)(?=.*agent(?:ic)?(?: ai)? engineering)",
+    "en": "For broad AI engineering roles, Full Stack AI Engineering is the better fit if you want to build and deploy an end-to-end LLM product. You build a RAG tutor and practice data preparation, fine-tuning and evaluation. Choose Agent Engineering if your target role involves tools, agent orchestration, MCP and multi-agent workflows: you build a research agent and a writing workflow. Python and ML experience are a useful starting point for either. For Full Stack, check intermediate Python and basic GitHub skills. For Agent Engineering, also check familiarity with LLM APIs, prompting, containers and deployment. Neither course guarantees a job or salary.",
+    "fr": "Full Stack AI Engineering convient aux rôles généralistes : vous construisez, évaluez et déployez un produit RAG. Agent Engineering cible les rôles spécialisés en agents : vous construisez un agent de recherche et un workflow de rédaction avec des outils et MCP. Full Stack demande Python intermédiaire et des bases de GitHub. Pour Agent Engineering, vérifiez aussi votre aisance avec les API de LLM, les conteneurs et le déploiement. Aucun salaire ni emploi n’est garanti.",
+    "sources": [
+      {
+        "title": "Full Stack syllabus",
+        "url": "https://towardsai.com/academy/full-stack-ai-engineering/"
+      },
+      {
+        "title": "Agent Engineering syllabus",
+        "url": "https://towardsai.com/academy/agent-engineering/"
+      }
+    ]
+  },
+  {
     "id": "gift",
     "pattern": "\\b(gift(?:ing|ed|s)?|cadeaux?|offrir (?:un|le|ce) (?:cours|forfait)|extra seat|second seat|buy one get one)\\b",
     "en": "There is no automatic free +1 seat. Buy the course or bundle as a gift first. Then email Louis-François at louis@towardsai.net with the package you bought. He’ll email you a 50% discount code for your own purchase of that same package. At eligible one-time checkouts, select “This is a gift” and enter the recipient’s email. You receive the receipt and they receive an invitation to redeem their access. For an already-owned product, use My Account → Order History → Buy again. If the gift option is missing, check the individual one-time checkout or email Louis before paying.",

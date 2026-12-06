@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import llm
-from .academy_guidance import guidance_answer
+from .academy_guidance import course_answer, guidance_answer
 from .catalog import (
     OFFER_QUERY_ALIASES,
     allowed_paths_by_host,
@@ -381,13 +381,9 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
     # terms (Louis, 2026-12-03), not canned guidance or the off-topic refusal.
     advisor = payload.advisor and bool(payload.history)
     try:
-        guide = (
-            None
-            if coverage_intent(query) or advisor
-            else await asyncio.to_thread(
-                guidance_answer, query, _user_history_text(payload)
-            )
-        )
+        guide = await asyncio.to_thread(course_answer, query, _history_text(payload))
+        if not guide and not (coverage_intent(query) or advisor):
+            guide = await asyncio.to_thread(guidance_answer, query, _user_history_text(payload))
         if guide:
             answer, links = guide
             sources = [dict(link, kind="academy_guidance") for link in links]

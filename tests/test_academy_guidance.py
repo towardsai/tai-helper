@@ -34,3 +34,18 @@ def test_full_stack_price_question_uses_published_tuition(monkeypatch):
     assert all(price in answer for price in ("US$499", "US$183", "US$549"))
     assert sources[0]["url"] == "https://towardsai.com/academy/full-stack-ai-engineering/"
     assert guide.guidance_answer("What is the Full Stack add-on price?") is None
+
+
+def test_course_comparison_follows_the_named_options(monkeypatch):
+    monkeypatch.setattr(guide, "_refresh", lambda: None)
+    answer, sources = guide.course_answer(
+        "What is the difference between the 2 courses? Which one will help me find a well paid job?",
+        ["I know Python and ML", "Full Stack AI Engineering or Agent Engineering could fit."],
+    )
+    assert "end-to-end" in answer and "research agent" in answer
+    assert len(sources) == 2
+    overlap, _ = guide.course_answer("Does Full Stack include the contents of 10-Hour LLM Fundamentals?", [])
+    assert "separate product" in overlap and "five two-hour" in overlap
+    prereqs, _ = guide.course_answer("What are the prerequisites for Agent Engineering?", [])
+    assert "Docker" in prereqs and "API calls" in prereqs
+    assert guide.course_answer("How do I compare two embeddings?", []) is None

@@ -1,7 +1,7 @@
 [
   {
     "id": "course-fundamentals-overlap",
-    "pattern": "\\b(?:includ\\w*|overlap\\w*|same|contents?|cover\\w*|access|both|difference|compare|inclu\\w*|différence|accès)\\b",
+    "pattern": "(?=.*(?:fundamentals|10[ -]?(?:hours?|heures?)|fondamentaux|videos?|vidéos?|both courses|les deux cours|same (?:material|content)|overlap))(?=.*(?:includ|overlap|same|contents?|cover|access|both|differen|compar|inclu|différence|accès))",
     "focus": "(?=.*full[ -]?stack)(?=.*(?:10[ -]?(?:hour|heure)|llm fundamentals|fondamentaux des llm))",
     "en": "They overlap in prompting, retrieval (RAG), fine-tuning and deployment. The 10-Hour LLM Fundamentals course is five two-hour video sessions from a first prompt to rollout. Full Stack AI Engineering goes deeper through a hands-on project: you build, evaluate and deploy a RAG tutor. The five videos are a separate product. Standalone Full Stack enrollment does not list access to those videos. The published bundle explicitly includes both. With little coding experience, start with the overview and build your Python skills before the Full Stack project.",
     "fr": "Les sujets se recoupent : prompting, RAG, fine-tuning et déploiement. LLM Fundamentals propose cinq vidéos de deux heures. Dans Full Stack AI Engineering, vous construisez, évaluez et déployez un tuteur RAG. Les vidéos constituent un produit distinct : leur accès est explicitement inclus dans le bundle, tandis que l’inscription Full Stack seule ne les liste pas. Avec peu d’expérience en programmation, commencez par la vue d’ensemble et travaillez votre Python avant le projet Full Stack.",

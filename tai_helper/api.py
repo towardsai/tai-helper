@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import llm
-from .academy_guidance import course_answer, guidance_answer
+from .academy_guidance import guidance_answer
 from .catalog import (
     OFFER_QUERY_ALIASES,
     allowed_paths_by_host,
@@ -29,6 +29,7 @@ from .catalog import (
     sources_from_pages,
     syllabus_freshness,
 )
+from .course_advice import course_evidence, is_course_advice
 from .monitoring import HelperMonitor
 from .program_faq import FAQ_URL, program_answer, public_page
 from .rate_limiter import FixedWindowRateLimiter, RateLimit
@@ -381,9 +382,10 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
     # terms (Louis, 2026-12-03), not canned guidance or the off-topic refusal.
     advisor = payload.advisor and bool(payload.history)
     try:
-        guide = await asyncio.to_thread(course_answer, query, _history_text(payload))
-        if not guide and not (coverage_intent(query) or advisor):
-            guide = await asyncio.to_thread(guidance_answer, query, _user_history_text(payload))
+        choosing = is_course_advice(query, _history_text(payload))
+        guide = None
+        if not (coverage_intent(query) or advisor or choosing):
+            guide = await asyncio.to_thread(guidance_answer, query, _user_history_text(payload), policy_only=True)
         if guide:
             answer, links = guide
             sources = [dict(link, kind="academy_guidance") for link in links]
@@ -394,11 +396,11 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
         elif _contact_intent(query):
             answer = _contact_answer()
             response_status = "policy"
-        elif program := program_answer(query, _user_history_text(payload), payload.context.url):
+        elif not choosing and (program := program_answer(query, _user_history_text(payload), payload.context.url)):
             answer, topic = program
             sources = [{"title": "Towards AI program FAQ", "url": f"{FAQ_URL}#{topic}", "kind": "program_faq"}]
             response_status = "answered"
-        elif not advisor and not in_scope(query, _history_text(payload)):
+        elif not (advisor or choosing) and not in_scope(query, _history_text(payload)):
             answer = _out_of_scope_answer()
             response_status = "out_of_scope"
         else:
@@ -406,6 +408,8 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
             if advisor:
                 retrieval_text = " ".join([retrieval_text, *_user_history_text(payload)])
             selected_pages = retrieve(retrieval_text, current_url=payload.context.url)
+            if choosing:
+                selected_pages = course_evidence() + selected_pages
             if not selected_pages:
                 answer = _insufficient_evidence_answer()
             else:
@@ -419,8 +423,10 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
                         for turn in payload.history[-settings.max_history_turns :]
                     ],
                     selected_pages=selected_pages,
-                    advisor=advisor,
+                    advisor=advisor or choosing,
                 )
+                if choosing:
+                    prompt += "\nAnswer the actual question first. For course comparisons, distinguish format, overlapping topics, inclusion of videos, and the learner’s prior shipped projects when relevant. Give a clear starting point. For a career question, explain the sequence and when experienced builders can skip ahead. A reader asking about both content and access needs both answers. Select only relevant evidence."
                 retrieval_query = _retrieval_query(payload)
                 target_offer_ids = evidence_offer_ids_for_query(retrieval_query)
                 grounded = llm.extract_mentorship_course_access(
@@ -433,7 +439,7 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
                         query,
                         selected_pages,
                     )
-                if grounded is None:
+                if grounded is None and not choosing:
                     grounded = llm.extract_which_course_covers(query, selected_pages)
                 if grounded is None:
                     grounded = await asyncio.to_thread(
@@ -442,8 +448,8 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
                         selected_pages,
                         # The advisor reply recommends; claims only need
                         # to be verbatim, not to answer a narrow question.
-                        query="" if advisor else _grounding_query(payload, query),
-                        target_offer_ids=target_offer_ids,
+                        query="" if advisor or choosing else _grounding_query(payload, query),
+                        target_offer_ids=None if choosing else target_offer_ids,
                     )
                 usage = grounded.usage
                 latency_ms = grounded.latency_ms

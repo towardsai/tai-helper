@@ -1,0 +1,68 @@
+[
+  {
+    "id": "llm-primer",
+    "title": "10-Hour LLM Fundamentals",
+    "url": "https://towardsai.com/academy/llm-primer/",
+    "facts": [
+      "10-Hour LLM Fundamentals is entirely video: five two-hour sessions on foundations, how techniques work and when to use them.",
+      "The video course emphasizes high-level engineering decisions about prompting, retrieval, fine-tuning, evaluation and deployment."
+    ]
+  },
+  {
+    "id": "full-stack-ai-engineering",
+    "title": "Full Stack AI Engineering",
+    "url": "https://towardsai.com/academy/full-stack-ai-engineering/",
+    "facts": [
+      "Full Stack AI Engineering covers many of the same techniques as Fundamentals through code, mostly written lessons and some video.",
+      "The Full Stack project is an end-to-end RAG tutor that you build, evaluate and deploy.",
+      "Full Stack expects intermediate Python, basic GitHub familiarity and a local coding setup."
+    ]
+  },
+  {
+    "id": "agent-engineering",
+    "title": "Agent Engineering",
+    "url": "https://towardsai.com/academy/agent-engineering/",
+    "facts": [
+      "Agent Engineering specializes in tool use, MCP and multi-agent workflows through a research agent and a writing workflow.",
+      "Agent Engineering assumes Python functions, classes and API calls, basic LLM prompting and API experience, and familiarity with containers and deployment.",
+      "For a senior portfolio we recommend Full Stack first, then Agent Engineering, especially for learners with few shipped products.",
+      "Engineers already shipping retrieval-based RAG applications can go directly to Agent Engineering."
+    ]
+  },
+  {
+    "id": "senior-bundle",
+    "title": "Senior AI engineering course bundle",
+    "url": "https://towardsai.com/academy/bundles/10-hour-crash-course-into-llm-developer-expert/",
+    "facts": [
+      "The five Fundamentals videos are a separate product from standalone Full Stack enrollment.",
+      "The senior course bundle explicitly includes Fundamentals, Full Stack and Agent Engineering.",
+      "For the complete senior portfolio path, we recommend video foundations first, applied Full Stack engineering second and the Agent Engineering specialization third."
+    ]
+  },
+  {
+    "id": "python-for-ai-engineering",
+    "title": "Beginner Python for AI Engineering",
+    "url": "https://towardsai.com/academy/python-for-ai-engineering/",
+    "facts": [
+      "Beginner Python for AI Engineering teaches Python by building projects with AI assistance, progressing from a budget tracker to a RAG application.",
+      "For someone new to coding who wants to build AI products, start with Beginner Python before Full Stack."
+    ]
+  },
+  {
+    "id": "ai-for-work",
+    "title": "Master AI for Work",
+    "url": "https://towardsai.com/academy/ai-for-work/",
+    "facts": [
+      "Master AI for Work is a no-code program for professionals applying AI to tasks such as research, writing, analysis and automation in their role."
+    ]
+  },
+  {
+    "id": "mentorship",
+    "title": "Towards AI Mentorship",
+    "url": "https://towardsai.com/academy/mentorship/",
+    "facts": [
+      "Mentorship supports real personal or professional projects through live group Q&A and asynchronous text feedback.",
+      "Learners seeking individual guidance on a current project can bring code, design questions or a target job description to mentorship."
+    ]
+  }
+]

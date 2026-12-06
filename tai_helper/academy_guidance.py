@@ -52,9 +52,11 @@ def _refresh():
         _lock.release()
 
 
-def guidance_answer(question, history=(), *, instant=None, courses_only=False):
+def guidance_answer(question, history=(), *, instant=None, courses_only=False, policy_only=False):
     context = " ".join([*list(history)[-2:], question])
     def eligible(row):
+        if policy_only and row["id"].startswith(("course-", "career-")):
+            return False
         return (not courses_only or row["id"].startswith("course-")) and _matches(row, question, context)
 
     if not any(eligible(row) for row in _entries):

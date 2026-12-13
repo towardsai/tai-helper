@@ -63,7 +63,8 @@ def test_live_health_widget_and_config() -> None:
     assert health_seconds <= max_seconds("LIVE_SMOKE_MAX_HEALTH_SECONDS", 120)
     assert widget.status_code == 200
     assert "Towards AI Helper" in widget.text
-    assert "Choose a starter prompt" in widget.text
+    assert "data-prompts" in widget.text
+    assert "startDecideFlow" in widget.text
     assert "isSignedIn" in widget.text
     assert widget_seconds <= max_seconds("LIVE_SMOKE_MAX_WIDGET_SECONDS", 30)
     assert config.status_code == 200

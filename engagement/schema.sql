@@ -9,3 +9,15 @@ CREATE TABLE IF NOT EXISTS coverage (
     surface TEXT PRIMARY KEY,
     started_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS interaction_events (
+    day TEXT NOT NULL,
+    surface TEXT NOT NULL,
+    visitor TEXT NOT NULL,
+    action_id TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    PRIMARY KEY (day, surface, visitor, action_id)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS interaction_coverage (
+    surface TEXT PRIMARY KEY,
+    started_at TEXT NOT NULL
+);

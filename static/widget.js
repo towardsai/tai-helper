@@ -379,15 +379,17 @@
         var ackKey = key + ":ack";
         var marker = token + ":" + highest;
         var ack = localStorage.getItem(ackKey) || "";
-        if ((ack.slice(0,-2) === token && +ack.slice(-1) >= highest) || inFlight.has(marker)) return;
+        var event = {surface:surface, visitor:token.slice(11),day:day,stage:highest};
+        if ((ack.slice(0,-2) === token && +ack.slice(-1) >= highest) || inFlight.has(marker)) return event;
         inFlight.add(marker);
         fetch(endpoint, {method:"POST", credentials:"omit", referrerPolicy:"no-referrer", keepalive:true,
-          headers:{"Content-Type":"text/plain"}, body:JSON.stringify({surface:surface, visitor:token.slice(11),day:day,stage:highest})})
+          headers:{"Content-Type":"text/plain"}, body:JSON.stringify(event)})
           .then(function(response) {
             if (!response.ok || localStorage.getItem(key) !== token) return;
             var latest = localStorage.getItem(ackKey) || "";
             if (latest.slice(0,-2) !== token || +latest.slice(-1) < +marker.slice(-1)) localStorage.setItem(ackKey,marker);
           }).catch(noop).finally(function(){inFlight.delete(marker);});
+        return event;
       } catch (_) { /* Storage and analytics failures must never interrupt chat. */ }
     }
     function visibleStage() {
@@ -408,10 +410,35 @@
     window.addEventListener("lba:analytics-consent",function(){setTimeout(check,0);});
     // Covers viewport occlusion changes, retry after network loss, and overnight tabs.
     window.setInterval(check,15000);
+    record.action = function (event, kind) {
+      if (!event) return noop;
+      var action = window.crypto.randomUUID();
+      function post(result, retry) {
+        try {
+          if (!allowed()) return;
+          fetch(endpoint, {
+            method: "POST", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true,
+            headers: {"Content-Type": "text/plain"},
+            body: JSON.stringify(Object.assign({}, event, {action: action, kind: result})),
+          }).then(function (response) {
+            if (!response.ok && response.status >= 500) throw new Error("Collector unavailable");
+          }).catch(function () {
+            if (!retry) setTimeout(function () { post(result, true); }, 1500);
+          });
+        } catch (_) { /* Analytics must not interrupt the conversation. */ }
+      }
+      post(kind, false);
+      return function (result) { post(result, false); };
+    };
     return record;
   }
 
   var recordEngagement = engagementTracker(function () { return location.hostname === "academy.towardsai.net" || /^\/academy(?:\/|$)/i.test(location.pathname) ? "sales" : "main"; }, false);
+  function trackAction(kind, event) {
+    if (!recordEngagement.action) return function () {};
+    return recordEngagement.action(event || recordEngagement(3), kind);
+  }
+
   var closeBtn = shadow.querySelector("[data-close]");
   var resetBtn = shadow.querySelector("[data-reset]");
   var form = shadow.querySelector("[data-form]");
@@ -704,7 +731,8 @@
     text = safeString(text).trim();
     if (!text || state.streaming) return;
     var result = null;
-    recordEngagement(3);
+    var outcome = trackAction("request");
+    var failure = "failed";
     hello.classList.add("hidden");
     appendMessage("user", text);
     state.messages.push({ role: "user", content: text });
@@ -730,6 +758,7 @@
       .then(function (response) {
         if (!response.ok) {
           if (response.status === 429) {
+            failure = "limited";
             throw new Error(
               "The helper is rate limited right now. Please try again later or " +
                 contactLinkMarkdown +
@@ -745,6 +774,7 @@
         return response.json();
       })
       .then(function (payload) {
+        outcome(payload && payload.answer ? "reply" : "failed");
         if (generation !== state.generation) return;
         result = payload;
         state.threadId = payload.threadId || state.threadId;
@@ -777,6 +807,7 @@
         showInput();
       })
       .catch(function (error) {
+        outcome(failure);
         if (generation !== state.generation) return;
         loading.classList.remove("empty");
         loading.removeAttribute("aria-label");
@@ -855,7 +886,7 @@
   }
 
   function startDecideFlow() {
-    recordEngagement(3);
+    trackAction("finder_start");
     hello.classList.add("hidden");
     appendMessage("user", DECIDE_FLOW.starter);
     state.flow = { step: -1, answers: {}, labels: {}, awaitingOther: "" };
@@ -920,6 +951,7 @@
     Array.prototype.forEach.call(msgs.querySelectorAll(".choices"), function (node) {
       node.parentNode.removeChild(node);
     });
+    trackAction("finder_answer");
     flow.answers[question.id] = value;
     flow.labels[question.id] = label;
     flow.awaitingOther = "";
@@ -934,6 +966,7 @@
     var flow = state.flow;
     var draft = buildDecideDraft(flow.answers);
     appendMessage("assistant", draft.text);
+    trackAction("recommendation");
     var profile = DECIDE_FLOW.questions
       .filter(function (q) { return flow.labels[q.id]; })
       .map(function (q) { return q.summary + ": " + flow.labels[q.id]; })
@@ -1030,6 +1063,7 @@
       if (flow.answers.goal) {
         var draft = buildDecideDraft(flow.answers);
         appendMessage("assistant", DECIDE_FLOW.typedFallback + " " + draft.text);
+        trackAction("recommendation");
         state.messages.push({ role: "assistant", content: draft.text });
       } else if (missing.length) {
         appendMessage("assistant", DECIDE_FLOW.typedFallback + " " + missing[0].ask);

@@ -13,6 +13,7 @@ const origins = {
   "https://www.towardsai.com": ["main", "sales"],
   "https://towardsai.net": ["main", "sales"],
   "https://www.towardsai.net": ["main", "sales"],
+  "https://academy.towardsai.com": ["sales", "lessons"],
   "https://academy.towardsai.net": ["sales", "lessons"],
   "https://www.louisbouchard.ai": ["blog"],
   "https://louisbouchard.ai": ["blog"],

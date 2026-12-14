@@ -22,6 +22,7 @@ DEFAULT_ACADEMY_OUTPUT = ROOT / "data" / "pages.json"
 DEFAULT_OUTPUT = DEFAULT_COM_OUTPUT
 
 COM_SITEMAP_URL = "https://towardsai.com/pages-sitemap.xml"
+# The retained .net alias works before and after switching the primary domain.
 ACADEMY_SITEMAP_URL = "https://academy.towardsai.net/sitemap.xml"
 
 # Thinkific's edge protection rejects bot-shaped user agents from GitHub-hosted
@@ -36,7 +37,7 @@ JINA_READER_BASE_URL = "https://r.jina.ai/"
 JINA_RETRY_DELAYS_SECONDS = (15, 30, 60)
 
 COM_HOSTS = frozenset({"towardsai.com", "www.towardsai.com"})
-ACADEMY_HOSTS = frozenset({"academy.towardsai.net"})
+ACADEMY_HOSTS = frozenset({"academy.towardsai.com", "academy.towardsai.net"})
 
 MIN_CHUNK_CHARS = 1_200
 TARGET_CHUNK_CHARS = 1_550
@@ -1144,7 +1145,7 @@ def fetch_page(
     fetched_at = fetched_at or _utc_now()
     authority = authority or (
         "official_academy"
-        if urlparse(discovered_url).hostname == "academy.towardsai.net"
+        if urlparse(discovered_url).hostname in ACADEMY_HOSTS
         else "official_site"
     )
     response, parser, canonical_url, redirect_chain = _fetch_and_resolve(

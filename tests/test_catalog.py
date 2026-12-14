@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 
 from tai_helper import catalog
@@ -118,16 +120,16 @@ def test_forced_prompts_match_expected_options() -> None:
 
 
 def test_allowed_public_pages_include_sitemap_urls_and_exclude_private_paths() -> None:
-    assert page_is_allowed("https://academy.towardsai.net/courses/agent-engineering")
+    for host in catalog.ACADEMY_HOSTS:
+        assert page_is_allowed(f"https://{host}/courses/agent-engineering")
+        assert not page_is_allowed(f"https://{host}/courses/take/example")
+        assert not page_is_allowed(f"https://{host}/enroll/123")
+        assert not page_is_allowed(f"https://{host}/unknown-public-page")
     assert page_is_allowed("https://towardsai.net/b2b")
     assert page_is_allowed("https://www.towardsai.net/b2b")
     assert page_is_allowed("https://towardsai.com/academy/full-stack-ai-engineering/")
     assert page_is_allowed("https://towardsai.com/academy/mentorship/")
     assert page_is_allowed("https://www.towardsai.com/a-future-public-page/")
-    assert not page_is_allowed(
-        "https://academy.towardsai.net/courses/take/agent-engineering/lessons/x"
-    )
-    assert not page_is_allowed("https://academy.towardsai.net/enroll/123")
     assert not page_is_allowed("https://towardsai.com/wp-admin/edit.php")
     assert not page_is_allowed("https://towardsai.com/academy/?preview=true")
     assert "/b2b" in allowed_paths_by_host()["www.towardsai.net"]
@@ -159,6 +161,7 @@ def test_routing_keeps_fetched_sitemap_url_when_canonical_crosses_host(
     )
 
     assert allowed_paths_by_host() == {
+        "academy.towardsai.com": ["/courses/agent-engineering"],
         "academy.towardsai.net": ["/courses/agent-engineering"],
         "towardsai.net": sorted(catalog.LEGACY_PUBLIC_PATHS_BY_HOST["towardsai.net"]),
         "www.towardsai.net": sorted(
@@ -166,6 +169,31 @@ def test_routing_keeps_fetched_sitemap_url_when_canonical_crosses_host(
         ),
     }
     assert page_is_allowed(discovered_url)
+
+    for enabled in catalog.ACADEMY_HOSTS:
+        only_one = replace(
+            catalog.settings, allowed_hosts=(enabled,), site_wide_hosts=tuple(catalog.ACADEMY_HOSTS)
+        )
+        monkeypatch.setattr(catalog, "settings", only_one)
+        assert page_is_allowed(f"https://{enabled}/courses/agent-engineering")
+        disabled = next(iter(catalog.ACADEMY_HOSTS - {enabled}))
+        assert not page_is_allowed(f"https://{disabled}/courses/agent-engineering")
+
+
+@pytest.mark.parametrize("stored_host", sorted(catalog.ACADEMY_HOSTS))
+def test_current_page_matches_same_course_on_either_academy_host(
+    monkeypatch: pytest.MonkeyPatch,
+    stored_host: str,
+) -> None:
+    other_host = next(iter(catalog.ACADEMY_HOSTS - {stored_host}))
+    path = "/courses/agent-engineering"
+    stored = {"url": f"https://{stored_host}{path}"}
+    monkeypatch.setattr(catalog, "pages", lambda: [stored])
+    assert (
+        catalog.source_for_url(f"https://{other_host}{path}/?utm_source=qa") is stored
+    )
+    assert catalog.source_for_url(f"https://towardsai.com{path}") is None
+    assert catalog.source_for_url(f"https://{other_host}/courses/other") is None
 
 
 def test_retrieval_routes_mentorship_b2b_and_bundle_queries() -> None:
@@ -215,7 +243,12 @@ def test_every_current_offer_routes_to_its_canonical_page(
     selected = retrieve(query, limit=1)
 
     assert selected
-    assert selected[0]["url"] == expected_url
+    assert selected[0]["url"] in {
+        expected_url,
+        expected_url.replace(
+            "https://academy.towardsai.net/", "https://academy.towardsai.com/", 1
+        ),
+    }
 
 
 def test_current_mentorship_offer_replaces_stale_membership_claim() -> None:

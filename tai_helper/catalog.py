@@ -12,6 +12,9 @@ from urllib.parse import parse_qs, urlparse
 
 from .settings import repo_root, settings
 
+ACADEMY_HOSTS = frozenset({"academy.towardsai.com", "academy.towardsai.net"})
+EVIDENCE_HOSTS = ACADEMY_HOSTS | {"towardsai.com"}
+
 WORD_RE = re.compile(r"[a-z0-9]+(?:\+\+|#)?")
 SPACE_RE = re.compile(r"\s+")
 CONTENT_HASH_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -295,8 +298,10 @@ def forced_prompts() -> list[str]:
 
 def _canonical_key(url: str) -> tuple[str, str]:
     host, path = normalized_path(url)
-    host = host.removeprefix("www.")
-    return host, path
+    # Use the historical key so cached Academy records still match current pages.
+    if host == "academy.towardsai.com":
+        host = "academy.towardsai.net"
+    return host.removeprefix("www."), path
 
 
 def _authority(page: dict[str, Any]) -> float:
@@ -322,7 +327,7 @@ def _authority(page: dict[str, Any]) -> float:
     host = str(page.get("host") or urlparse(str(page.get("url", ""))).hostname or "")
     if host.removeprefix("www.") == "towardsai.com":
         return 5.0
-    if host == "academy.towardsai.net":
+    if host in ACADEMY_HOSTS:
         return 3.5
     return 2.0
 
@@ -410,10 +415,10 @@ def _is_evidence_page(page: dict[str, Any]) -> bool:
         and str(page.get("authority", "")).lower() in EVIDENCE_AUTHORITIES
         and page.get("http_status") == 200
         and page_url.scheme == "https"
-        and page_url.hostname in {"towardsai.com", "academy.towardsai.net"}
+        and page_url.hostname in EVIDENCE_HOSTS
         and canonical.scheme == "https"
-        and canonical.hostname in {"towardsai.com", "academy.towardsai.net"}
-        and _canonical_key(page_url_text) == _canonical_key(canonical_url)
+        and canonical.hostname in EVIDENCE_HOSTS
+        and normalized_path(page_url_text) == normalized_path(canonical_url)
         and str(page.get("host", "")).lower() == (page_url.hostname or "").lower()
         and (str(page.get("path", "")).rstrip("/") or "/")
         == (page_url.path.rstrip("/") or "/")
@@ -1148,9 +1153,10 @@ def allowed_paths_by_host() -> dict[str, list[str]]:
         parsed = urlparse(discovered_url)
         host = (parsed.hostname or "").lower()
         path = parsed.path.rstrip("/") or "/"
-        if host not in allowed_hosts:
-            continue
-        if host:
+        if host in ACADEMY_HOSTS:
+            for alias in ACADEMY_HOSTS & allowed_hosts:
+                result.setdefault(alias, set()).add(path)
+        elif host in allowed_hosts:
             result.setdefault(host, set()).add(path)
             if host in {"towardsai.com", "towardsai.net"}:
                 result.setdefault(f"www.{host}", set()).add(path)
@@ -1163,7 +1169,7 @@ def allowed_paths_by_host() -> dict[str, list[str]]:
 def page_is_allowed(url: str) -> bool:
     host, path = normalized_path(url)
     parsed = urlparse(url)
-    if not host:
+    if not host or (host in ACADEMY_HOSTS and host not in settings.allowed_hosts):
         return False
     if path.startswith(("/courses/take", "/enroll", "/order", "/checkout", "/cart")):
         return False

@@ -91,7 +91,7 @@ query. A value near zero means reasoning is still on.
 ## Public Widget Snippet
 
 Add this to the global footer code on `towardsai.com`. Add it separately to
-`academy.towardsai.net` if the helper should also appear on its signed-out
+the Academy school (`academy.towardsai.com` or `academy.towardsai.net`) if the helper should also appear on its signed-out
 public pages:
 
 ```html
@@ -150,8 +150,8 @@ these environment variables set, update them because deployed values override
 the defaults:
 
 ```bash
-HELPER_ALLOWED_ORIGINS=https://towardsai.com,https://www.towardsai.com,https://academy.towardsai.net,https://towardsai.net,https://www.towardsai.net
-HELPER_ALLOWED_HOSTS=towardsai.com,www.towardsai.com,academy.towardsai.net,towardsai.net,www.towardsai.net
+HELPER_ALLOWED_ORIGINS=https://towardsai.com,https://www.towardsai.com,https://academy.towardsai.com,https://academy.towardsai.net,https://towardsai.net,https://www.towardsai.net
+HELPER_ALLOWED_HOSTS=towardsai.com,www.towardsai.com,academy.towardsai.com,academy.towardsai.net,towardsai.net,www.towardsai.net
 HELPER_SITE_WIDE_HOSTS=towardsai.com,www.towardsai.com
 ```
 

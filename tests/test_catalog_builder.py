@@ -16,6 +16,7 @@ from scripts.build_towardsai_com_catalog import (
     discover_sitemap_entries,
     fetch_page,
 )
+from tai_helper import catalog
 
 
 class FakeResponse:
@@ -244,6 +245,23 @@ def test_fetch_resolves_http_canonical_and_meta_refresh_without_summary() -> Non
     assert refreshed["redirect_chain"] == [refresh_start, refresh_target]
 
 
+def test_retained_academy_link_accepts_new_primary_as_evidence() -> None:
+    old = "https://academy.towardsai.net/courses/agent-engineering"
+    primary = "https://academy.towardsai.com/courses/agent-engineering"
+    session = FakeSession(
+        {
+            old: FakeResponse(
+                primary, page_html("Agent Engineering", "Students build an AI agent.")
+            )
+        }
+    )
+    page = fetch_page(session, {"url": old}, allowed_hosts=ACADEMY_HOSTS)
+    assert page["discovered_url"] == old
+    assert page["canonical_url"] == primary
+    assert page["authority"] == "official_academy"
+    assert catalog._is_evidence_page(page)
+
+
 def test_chunks_are_heading_aware_bounded_and_stable() -> None:
     sections = [
         {
@@ -337,7 +355,7 @@ def test_build_both_catalogs_records_exclusions_manual_entries_and_identity() ->
     com_sitemap = "https://towardsai.com/pages-sitemap.xml"
     academy_sitemap = "https://academy.towardsai.net/sitemap.xml"
     mentorship = "https://towardsai.com/academy/mentorship/"
-    academy_mentorship = "https://academy.towardsai.net/bundles/tai-mentorship"
+    academy_mentorship = "https://academy.towardsai.com/bundles/tai-mentorship"
     placeholder = "https://academy.towardsai.net/pages/webinar"
     session = FakeSession(
         {
@@ -381,6 +399,10 @@ def test_build_both_catalogs_records_exclusions_manual_entries_and_identity() ->
         page for page in academy["pages"] if page["authority"] == "curated_external"
     ]
 
+    assert (
+        academy_offer["retrieval_eligible"]
+        and academy_offer["authority"] == "official_academy"
+    )
     assert com_offer["offer_id"] == academy_offer["offer_id"] == "mentorship"
     assert com_offer["entity_id"] == academy_offer["entity_id"]
     assert excluded["status"] == "excluded"

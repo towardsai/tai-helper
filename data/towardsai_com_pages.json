@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "https://towardsai.com/pages-sitemap.xml",
-  "generated_at": "2026-12-07T19:44:52.741700+00:00",
+  "generated_at": "2026-12-15T01:56:54.396498+00:00",
   "authority": "official_site",
   "status_counts": {
     "excluded": 3,
@@ -686,7 +686,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "7f1b1ae71f271e62bfdfb63a9f165ce33c37e3a0490d4f7f947f28753c229558",
       "content_hash": "7f1b1ae71f271e62bfdfb63a9f165ce33c37e3a0490d4f7f947f28753c229558",
       "authority": "official_site",
@@ -699,7 +699,7 @@
         "https://towardsai.com/"
       ],
       "excluded_reason": "homepage offer summaries can conflict with canonical detail pages",
-      "evidence_hash": "5f85e5607d483faebd2243291b5b276fc3b4d285fb7f9ade24907abb1355303b"
+      "evidence_hash": "68b25ff3fcf322f3832a5f2acecfaaffb6deca8ce9c677ec015c0f670e92fdba"
     },
     {
       "discovered_url": "https://towardsai.com/community/",
@@ -803,23 +803,23 @@
         },
         {
           "text": "Beginner Python for AI Engineering",
-          "url": "https://academy.towardsai.net/courses/python-for-genai?ref=1f9b29"
+          "url": "https://academy.towardsai.com/courses/python-for-genai?ref=1f9b29"
         },
         {
           "text": "10-Hour LLM Fundamentals",
-          "url": "https://academy.towardsai.net/courses/llm-primer?ref=1f9b29"
+          "url": "https://academy.towardsai.com/courses/llm-primer?ref=1f9b29"
         },
         {
           "text": "Full Stack AI Engineering",
-          "url": "https://academy.towardsai.net/courses/beginner-to-advanced-llm-dev?ref=1f9b29"
+          "url": "https://academy.towardsai.com/courses/beginner-to-advanced-llm-dev?ref=1f9b29"
         },
         {
           "text": "Agentic AI Engineering",
-          "url": "https://academy.towardsai.net/courses/agent-engineering?ref=1f9b29"
+          "url": "https://academy.towardsai.com/courses/agent-engineering?ref=1f9b29"
         },
         {
           "text": "AI for Work",
-          "url": "https://academy.towardsai.net/courses/ai-business-professionals?ref=1f9b29"
+          "url": "https://academy.towardsai.com/courses/ai-business-professionals?ref=1f9b29"
         },
         {
           "text": "Building LLMs for Production",
@@ -827,7 +827,7 @@
         },
         {
           "text": "Explore mentorship",
-          "url": "https://academy.towardsai.net/bundles/tai-mentorship?ref=1f9b29"
+          "url": "https://academy.towardsai.com/bundles/tai-mentorship?ref=1f9b29"
         },
         {
           "text": "",
@@ -1232,7 +1232,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "c1e95586bd2272a5f267ba8fd826fd80ce8077fc329a233fbba6b464bea5adea",
       "content_hash": "c1e95586bd2272a5f267ba8fd826fd80ce8077fc329a233fbba6b464bea5adea",
       "authority": "official_site",
@@ -1244,7 +1244,7 @@
       "redirect_chain": [
         "https://towardsai.com/community/"
       ],
-      "evidence_hash": "28f17b44f8c0cc0c4b421d5c2fc82aa0c52aff013cbf476432da656e269233e9"
+      "evidence_hash": "efec16745b0dc3515e68f65383a2f2f6801ab9e1aa02f2fc6f293d75068cdcf9"
     },
     {
       "discovered_url": "https://towardsai.com/academy/",
@@ -1682,7 +1682,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "ea9e3c8b53bac75ced7e220b6d8f066f6651620426696f79fc745873ab46bff3",
       "content_hash": "ea9e3c8b53bac75ced7e220b6d8f066f6651620426696f79fc745873ab46bff3",
       "authority": "official_site",
@@ -1695,7 +1695,7 @@
         "https://towardsai.com/academy/"
       ],
       "excluded_reason": "catalog summary can conflict with canonical offer detail pages",
-      "evidence_hash": "eb4f74ca1001509ea4e36ae079afcaeb69720c354cbd0a84c0f7bc177d3a008d"
+      "evidence_hash": "4e74334e494ce6f9151214b1ca9f36064ab0e3654fe00ff6053623a9418419e7"
     },
     {
       "discovered_url": "https://towardsai.com/academy/full-stack-ai-engineering/",
@@ -1753,11 +1753,11 @@
         },
         {
           "text": "Unlock lifetime access",
-          "url": "https://academy.towardsai.net/cart/add_product/2858239?price_id=3697529"
+          "url": "https://academy.towardsai.com/cart/add_product/2858239?price_id=3697529"
         },
         {
           "text": "Start the 3-month plan",
-          "url": "https://academy.towardsai.net/enroll/2858239?price_id=4512010"
+          "url": "https://academy.towardsai.com/enroll/2858239?price_id=4512010"
         },
         {
           "text": "Unlock free preview",
@@ -1765,31 +1765,31 @@
         },
         {
           "text": "Enroll now",
-          "url": "https://academy.towardsai.net/cart/add_product/2858239?price_id=3697529"
+          "url": "https://academy.towardsai.com/cart/add_product/2858239?price_id=3697529"
         },
         {
           "text": "From Beginner to Advanced LLM Developer | The Towards AI Academy Free preview",
-          "url": "https://academy.towardsai.net/enroll/2858239?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/2858239?et=free_trial"
         },
         {
           "text": "Course Introduction and Logistics Free preview",
-          "url": "https://academy.towardsai.net/enroll/2858239?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/2858239?et=free_trial"
         },
         {
           "text": "Syllabus In-Depth Free preview",
-          "url": "https://academy.towardsai.net/enroll/2858239?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/2858239?et=free_trial"
         },
         {
           "text": "How to use LLMs via API Free preview",
-          "url": "https://academy.towardsai.net/enroll/2858239?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/2858239?et=free_trial"
         },
         {
           "text": "An LLM Developer's Role is to Address AI's Weaknesses and Increase its Capabilities Free preview",
-          "url": "https://academy.towardsai.net/enroll/2858239?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/2858239?et=free_trial"
         },
         {
           "text": "Why Prompt Engineering, RAG, Tools, and Fine-tuning? Free preview",
-          "url": "https://academy.towardsai.net/enroll/2858239?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/2858239?et=free_trial"
         },
         {
           "text": "Beginner Python for AI Engineering",
@@ -1797,7 +1797,7 @@
         },
         {
           "text": "Unlock access for $499",
-          "url": "https://academy.towardsai.net/cart/add_product/2858239?price_id=3697529"
+          "url": "https://academy.towardsai.com/cart/add_product/2858239?price_id=3697529"
         },
         {
           "text": "Compare the Agent Engineering course",
@@ -1809,7 +1809,7 @@
         },
         {
           "text": "Unlock lifetime access for $499",
-          "url": "https://academy.towardsai.net/cart/add_product/2858239?price_id=3697529"
+          "url": "https://academy.towardsai.com/cart/add_product/2858239?price_id=3697529"
         }
       ],
       "chunks": [
@@ -2898,7 +2898,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "bf6bb00a795a57ec94e697aa76f918c24c778862d468caf4819d8c6ae8ad0227",
       "content_hash": "bf6bb00a795a57ec94e697aa76f918c24c778862d468caf4819d8c6ae8ad0227",
       "authority": "official_site",
@@ -2910,7 +2910,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/full-stack-ai-engineering/"
       ],
-      "evidence_hash": "ab18113d0babef3311c11b9cc9e149695dfe1869e16dab4872c9b8176ec47a03"
+      "evidence_hash": "410360921319b999e034a9cbdf29822d9e074a92503a13e88efac67d855987e9"
     },
     {
       "discovered_url": "https://towardsai.com/academy/agent-engineering/",
@@ -2971,15 +2971,15 @@
         },
         {
           "text": "Unlock Lifetime Access",
-          "url": "https://academy.towardsai.net/cart/add_product/3406924?price_id=4319175"
+          "url": "https://academy.towardsai.com/cart/add_product/3406924?price_id=4319175"
         },
         {
           "text": "Start the 3-month plan",
-          "url": "https://academy.towardsai.net/enroll/3406924?price_id=4813876"
+          "url": "https://academy.towardsai.com/enroll/3406924?price_id=4813876"
         },
         {
           "text": "Start Building",
-          "url": "https://academy.towardsai.net/cart/add_product/3406924?price_id=4319175"
+          "url": "https://academy.towardsai.com/cart/add_product/3406924?price_id=4319175"
         },
         {
           "text": "",
@@ -3011,51 +3011,51 @@
         },
         {
           "text": "Enroll Now",
-          "url": "https://academy.towardsai.net/cart/add_product/3406924?price_id=4319175"
+          "url": "https://academy.towardsai.com/cart/add_product/3406924?price_id=4319175"
         },
         {
           "text": "Lesson 0: Build a Research and Writing Agent with MCP Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 1, Part 1: The AI Engineer & The Agent Landscape Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 1, Part 2: Inside the Systems You Build Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 1, Part 3: How to Run the Code Exercises Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 2: LLM Workflows vs. AI Agents -The AI Engineer's Dilemma Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 3: Context Engineering Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 4: Structured Outputs Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Quick Quiz 1 Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 5: LLM Workflow Patterns Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Lesson 6: Tools Free preview",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         },
         {
           "text": "Start Risk-Free",
-          "url": "https://academy.towardsai.net/cart/add_product/3406924?price_id=4319175"
+          "url": "https://academy.towardsai.com/cart/add_product/3406924?price_id=4319175"
         },
         {
           "text": "",
@@ -3952,7 +3952,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "02bd6af6754e2c60d7bfed701ba3fe15137b6370d7fe441c594bedf3f827bcc1",
       "content_hash": "02bd6af6754e2c60d7bfed701ba3fe15137b6370d7fe441c594bedf3f827bcc1",
       "authority": "official_site",
@@ -3964,7 +3964,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/agent-engineering/"
       ],
-      "evidence_hash": "d090c66f59097b69d38dbb2823c410197008a33bcba7e5cb3e64fc20222c6900"
+      "evidence_hash": "dbac1f672b3debd3eec5e7f58767f0ce0d736c8ccaf345b78eb941162b75a3c5"
     },
     {
       "discovered_url": "https://towardsai.com/academy/llm-primer/",
@@ -4002,19 +4002,19 @@
         },
         {
           "text": "Unlock lifetime access",
-          "url": "https://academy.towardsai.net/cart/add_product/3399532?price_id=4310653"
+          "url": "https://academy.towardsai.com/cart/add_product/3399532?price_id=4310653"
         },
         {
           "text": "Start the 3-month plan",
-          "url": "https://academy.towardsai.net/enroll/3399532?price_id=4813877"
+          "url": "https://academy.towardsai.com/enroll/3399532?price_id=4813877"
         },
         {
           "text": "Foundational Knowledge and Using LLMs Free preview",
-          "url": "https://academy.towardsai.net/enroll/3399532?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3399532?et=free_trial"
         },
         {
           "text": "Building on Top of LLMs Free preview",
-          "url": "https://academy.towardsai.net/enroll/3399532?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3399532?et=free_trial"
         },
         {
           "text": "Full Stack AI Engineering",
@@ -4038,7 +4038,7 @@
         },
         {
           "text": "Level up in 5 sessions",
-          "url": "https://academy.towardsai.net/cart/add_product/3399532?price_id=4310653"
+          "url": "https://academy.towardsai.com/cart/add_product/3399532?price_id=4310653"
         },
         {
           "text": "Compare the full program",
@@ -4423,7 +4423,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "aaec250a20d5d561c47129775810158653e3d5b3d206b913d20ac8f269b4784a",
       "content_hash": "aaec250a20d5d561c47129775810158653e3d5b3d206b913d20ac8f269b4784a",
       "authority": "official_site",
@@ -4435,7 +4435,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/llm-primer/"
       ],
-      "evidence_hash": "b42c697044e6d6d71cb4d2d104b685f411161afba88142630d9bf58fe489c29b"
+      "evidence_hash": "31406de16da1b3d56939b5d017e058cddad9f5e300ede2fb4b0c3a09502c9883"
     },
     {
       "discovered_url": "https://towardsai.com/academy/python-for-ai-engineering/",
@@ -4474,55 +4474,55 @@
         },
         {
           "text": "Unlock Lifetime Access for $149 with all future updates",
-          "url": "https://academy.towardsai.net/cart/add_product/3147320?price_id=4025386"
+          "url": "https://academy.towardsai.com/cart/add_product/3147320?price_id=4025386"
         },
         {
           "text": "Course Introduction and Rationale Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Course Structure Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "How LLMs can be used as Coding Assistants Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Computer Science Fundamentals Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Part 1 Overview: Using LLMs Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Part 2 Overview: Beginner Code Projects Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Personal Budget Tracker Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Understanding Python Environments and Tools Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Part 3 Overview: Intermediate Code Projects Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Part 4 Overview: Code Projects Using LLMs Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Part 5 Overview: Next Steps and Capstone Project Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147320?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147320?et=free_trial"
         },
         {
           "text": "Unlock lifetime access",
-          "url": "https://academy.towardsai.net/cart/add_product/3147320?price_id=4025386"
+          "url": "https://academy.towardsai.com/cart/add_product/3147320?price_id=4025386"
         },
         {
           "text": "Full Stack AI Engineering",
@@ -4534,7 +4534,7 @@
         },
         {
           "text": "Start learning smarter",
-          "url": "https://academy.towardsai.net/cart/add_product/3147320?price_id=4025386"
+          "url": "https://academy.towardsai.com/cart/add_product/3147320?price_id=4025386"
         },
         {
           "text": "See the full pathway",
@@ -4967,7 +4967,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "281c202b24beab45c40a20abde776479f437855367cf55da24744507217fb4cc",
       "content_hash": "281c202b24beab45c40a20abde776479f437855367cf55da24744507217fb4cc",
       "authority": "official_site",
@@ -4979,7 +4979,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/python-for-ai-engineering/"
       ],
-      "evidence_hash": "b33bbe9eeb947f0fd032ceff2ed56d550366aaf53bb65c019e026c4dc4aea22e"
+      "evidence_hash": "20a12f49933eae950971d640a5ba9e0dc550977c753c1fe20d0f5a3613f433c7"
     },
     {
       "discovered_url": "https://towardsai.com/academy/ai-for-work/",
@@ -5020,35 +5020,35 @@
         },
         {
           "text": "Unlock lifetime access",
-          "url": "https://academy.towardsai.net/cart/add_product/3147325?price_id=4025392"
+          "url": "https://academy.towardsai.com/cart/add_product/3147325?price_id=4025392"
         },
         {
           "text": "Start the 3-month plan",
-          "url": "https://academy.towardsai.net/enroll/3147325?price_id=4431469"
+          "url": "https://academy.towardsai.com/enroll/3147325?price_id=4431469"
         },
         {
           "text": "Introduction Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147325?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147325?et=free_trial"
         },
         {
           "text": "Course Admin and Syllabus Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147325?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147325?et=free_trial"
         },
         {
           "text": "Top Tips Cheat Sheet Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147325?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147325?et=free_trial"
         },
         {
           "text": "Introduction to Module 1 Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147325?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147325?et=free_trial"
         },
         {
           "text": "Prompting 101 Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147325?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147325?et=free_trial"
         },
         {
           "text": "A Brief Introduction to AI and LLMs Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147325?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147325?et=free_trial"
         },
         {
           "text": "Contact us",
@@ -5064,7 +5064,7 @@
         },
         {
           "text": "Enroll now",
-          "url": "https://academy.towardsai.net/cart/add_product/3147325?price_id=4025392"
+          "url": "https://academy.towardsai.com/cart/add_product/3147325?price_id=4025392"
         },
         {
           "text": "See the full pathway",
@@ -5573,7 +5573,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "ad91b2e9072812c773c1755beaa435cc1b89c6e8ef8c2bf55105b6c4257c163e",
       "content_hash": "ad91b2e9072812c773c1755beaa435cc1b89c6e8ef8c2bf55105b6c4257c163e",
       "authority": "official_site",
@@ -5585,7 +5585,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/ai-for-work/"
       ],
-      "evidence_hash": "c193f5e05de9e294412ba908b6055dfb04a9193b47229ee3f1944a87aa031914"
+      "evidence_hash": "eef0155f0319fe7f00530ad1fb4d6889dfa8a8ac09d818be259a637cf1a61ae6"
     },
     {
       "discovered_url": "https://towardsai.com/academy/building-llms-for-production/",
@@ -5625,31 +5625,31 @@
         },
         {
           "text": "Unlock Lifetime Access → $29.99",
-          "url": "https://academy.towardsai.net/cart/add_product/3147339?price_id=4025407"
+          "url": "https://academy.towardsai.com/cart/add_product/3147339?price_id=4025407"
         },
         {
           "text": "Table of Contents Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147339?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147339?et=free_trial"
         },
         {
           "text": "About The Book Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147339?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147339?et=free_trial"
         },
         {
           "text": "Introduction Free preview",
-          "url": "https://academy.towardsai.net/enroll/3147339?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3147339?et=free_trial"
         },
         {
           "text": "Unlock Lifetime Access",
-          "url": "https://academy.towardsai.net/cart/add_product/3147339?price_id=4025407"
+          "url": "https://academy.towardsai.com/cart/add_product/3147339?price_id=4025407"
         },
         {
           "text": "Get Your Copy Now!",
-          "url": "https://academy.towardsai.net/cart/add_product/3147339?price_id=4025407"
+          "url": "https://academy.towardsai.com/cart/add_product/3147339?price_id=4025407"
         },
         {
           "text": "Start Reading! → $29.99",
-          "url": "https://academy.towardsai.net/cart/add_product/3147339?price_id=4025407"
+          "url": "https://academy.towardsai.com/cart/add_product/3147339?price_id=4025407"
         },
         {
           "text": "on Amazon",
@@ -6342,7 +6342,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "8eda1f3254c45c62eeba8aeba38e5b65eef4a48bbc6757d88cda74aaf3e25acf",
       "content_hash": "8eda1f3254c45c62eeba8aeba38e5b65eef4a48bbc6757d88cda74aaf3e25acf",
       "authority": "official_site",
@@ -6354,7 +6354,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/building-llms-for-production/"
       ],
-      "evidence_hash": "c621c1409dcc70d1f1749464b2dc251c1494d5922999e32bedfb4a1b00670afe"
+      "evidence_hash": "594dab5136eb17a5088daab61ea04f5a7d8c11c9fcc78e541d21c7bc952f9936"
     },
     {
       "discovered_url": "https://towardsai.com/academy/bundles/",
@@ -6748,7 +6748,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "701ea51ac106c1ffc700b2567435c80bc1d88bcc6ed58857bca71f77147ff67b",
       "content_hash": "701ea51ac106c1ffc700b2567435c80bc1d88bcc6ed58857bca71f77147ff67b",
       "authority": "official_site",
@@ -6761,7 +6761,7 @@
         "https://towardsai.com/academy/bundles/"
       ],
       "excluded_reason": "catalog summary can conflict with canonical bundle detail pages",
-      "evidence_hash": "ac7d95ead7c447d85826db5ae2d1086ca61b9820694832ad4059d1dadf12f641"
+      "evidence_hash": "eae5a0270829dc6a722e751a8c205d31ae1e74b791b42b6ee75a636580b17378"
     },
     {
       "discovered_url": "https://towardsai.com/academy/mentorship/",
@@ -6795,7 +6795,7 @@
         "Async help, any day",
         "Proof, feedback, and people who hire",
         "Expert reviews",
-        "Industry workshops",
+        "Expert workshops",
         "A production blueprint",
         "The curriculum comes with the team",
         "Meet the engineers and mentors on call",
@@ -6812,7 +6812,7 @@
         "Frequently asked questions",
         "Your next hard question deserves better than a chatbot's guess"
       ],
-      "text": "Waitlist open Our new book, AI Engineering For Production , is coming in early 2027. Get the release date first. New book: AI Engineering For Production , coming in early 2027. Join the waitlist → Towards AI Mentorship: AI Consultancy Made Accessible to Individuals\n\nStuck on your AI build? Every decision, verified by a senior engineer\nSkill gets you to a demo; shipping and getting hired take senior judgment. This subscription puts a senior team behind you: engineers on call every week, new production assets handed over every month. Compare your options ↓ Louis-François Bouchard (Co-founder & CTO), Louie Peters (Co-founder & CEO), and the senior team on call. Meet them ↓ 15+ engineers and mentors · 10,000+ developers trained · 21+ production systems shipped The subscription Yearly · save 24% Monthly $1,188 $899 /year About $75 a month, billed once a year. Weekly Two live Q&A calls with senior engineers Any day Async answers in writing, whatever your timezone Monthly A production blueprint handed over, plus a guest workshop Included Expert reviews in 48–72h and the $199 foundational course Join the Mentorship 30-day money-back guarantee The engineers behind this mentorship have built AI systems for and have taught 500,000+ AI practitioners since 2019 01 The comparison\n\nWhere do your hard questions go today?\nChatbots hallucinate, communities answer on their own schedule, and senior consultants price by the hour. ~$75 /month · billed yearly ($899) Save 24% vs $99 month to month. Everything included 15+ senior engineers on call Answers you can trust, live Live Q&A twice a week Written answers, any day Resume & project reviews in 48–72h A production blueprint every month Courses & workshops Swipe to compare → ✓ Included ~ Limited or billed extra ✗ Not offered Get the senior team → $899/year See everything included ↓ 02 The value\n\nBuild like the top 1% of AI talent, for less than a gym membership\nThe top 1% have senior engineers catching their mistakes while they're still cheap to fix. From $75 a month, that team is behind you, and everything it delivers stacks.\n\nA senior team on tap\n$200–500/hour elsewhere Consultant-grade judgment: live twice a week, in writing any day.\n\nAssets that compound\nNew every month Every month: a production blueprint, a guest workshop, expert reviews. The $199 foundational course from day one. Nothing resets.\n\nA price that stays small\nFrom $75/month Bought separately: $2,000+ a month. Here: $75 a month billed yearly, or $99 monthly. Senior AI expertise was an enterprise line item. Now it's from $75 a month . Start compounding → $899/year Meet the engineers behind it ↓ Watch\n\nThe mentorship, explained\n03 For you\n\nDoes one of these sound like you?\nFour situations, one fix. If you recognise yours, the senior team slots straight in.\n\nThe only AI person at the company\nYou make architecture calls nobody checks. Now a senior team does: before the sprint, not after the incident.\n\nBuilding solo or freelance\nClients assume there's a team behind you. Now there is: review, patterns, a sanity-check before you sign.\n\nEngineer moving into AI\nYou have the software depth, not the AI judgment. The blueprints supply the judgment; the reviews build the proof.\n\nCourses done, career not started\nYou can't get experience without a job. The builds are the experience: shipped systems, expert feedback, a resume the hiring side reads. Why solo builders stall Resumes Screened for shipped production work. Certificates get filtered out. Demos ~95% of enterprise GenAI pilots never reach production ROI (MIT, 2025). Production Evals, monitoring, cost, reliability: everything between demo and deployed. Self-review Developers felt 20% faster with AI. Measured: 19% slower (METR, 2025). One fix for all four: senior review. 04 The offer\n\nEverything inside the mentorship\nTwo jobs: ship the project in front of you, land the role after it. Everything inside maps to one of them. 8+ Live calls twice a week Any day Written answers whatever your timezone 1× Guest workshop monthly, recorded 1× Production blueprint monthly, handed over For the project on your desk\n\nAny question, an engineer's answer: live or in writing\n\nLive Q&A, twice a week\n30 minutes per call An open call with a senior engineer: an architecture decision, a bug, a career move. Ask, or just listen.\n\nAsync help, any day\nAnswered in writing Post in the members' channel; an engineer answers in writing, whatever your timezone. See a real thread ↓ “Should I fine-tune, or is this a retrieval problem?” · “My agent passes tests and breaks with real users, where do I start?” · “Two offers, which stack matters more in three years?” For your job search and your growth\n\nProof, feedback, and people who hire\n\nExpert reviews\nWritten, in 48–72h Resume, LinkedIn, portfolio, or a project: written feedback from people who know what the hiring side discards. Resubmit as your work evolves.\n\nIndustry workshops\nMonthly · recorded Live sessions with engineers from companies like Google and OpenAI, and with senior AI engineers in our network like Paul Iusztin.\n\nA production blueprint\nMonthly · handed over Best practices we've learned, or a full system we've built for clients, handed over with the judgment calls behind it. First up: the exact setup our own engineers use to work with agents. Member bonuses\n\nThe curriculum comes with the team\nWhat Full price As a member 10-Hour LLM Fundamentals video course Five in-depth 2-hour video sessions, from a basic prompt to a full production rollout $199 Included from day one Full Stack AI Engineering · Agent Engineering · Master AI for Work $399–499 each 25% off, always New courses, while we build them Full price at launch Alpha access at 50–90% off, in exchange for the feedback that shapes the course. Agent Engineering was built this way. Earned pathways Standout members earn internships with our team and publication to Towards AI's 500,000+ readers: a public credential with your name on it. Earned, never promised. How pathways are earned + Standout means consistent shipped work: blueprint builds finished and shared, thoughtful answers in the community, write-ups that hold up to review. When we see it, we reach out. The pathways: an internship with our engineering team, articles published under your own name in the Towards AI publication, and paid course development with us. Never guaranteed, always earned. 05 Your team\n\nMeet the engineers and mentors on call\n\nLouis-François Bouchard\nCo-founder & CTO · RAG & agents Ex-PhD at Mila · co-author of Building LLMs for Production · keynote speaker, AI Engineer World's Fair\n\nLouie Peters\nCo-founder & CEO · Industry & career strategy Ex-J.P. Morgan VP · leads Towards AI's enterprise AI work and industry newsletter · hiring engineers and advising the companies that hire them\n\nSamridhi Vaid\nML Engineer · Multimodal LLMs & evaluation Built an AI scribe used by 200+ physicians across 105 facilities · agent-based eval pipelines, deployed on GCP & AWS\n\nOmar Solano\nAI Solutions Engineer · LLM applications Builds Towards AI's production LLM systems · workshop instructor, AI Engineer World's Fair\n\nFabio Chiusano\nAI Engineer · NLP & retrieval systems MSc, Politecnico di Milano · previously Machine Learning Reply · writes one of the most-read NLP newsletters in the field\n\nRucha Bhide\nMentorship Program Manager · Portfolio & communication Runs the program day to day · reviews documentation and project write-ups so strong work reads as strong Plus Jaiganesan N (AI Engineer, RAG & agents) and 8 more engineers, mentors, and reviewers. 06 Trust\n\nWhy AI leaders and students trust this team\nThe same team these leaders endorse for AI education is on call inside the mentorship. Student reviews\n\nWhat students say about learning with this team\n07 Inside the channel\n\nWhat #ask-an-engineer looks like\nOur engineers answer in writing, any day of the week. A member's RAG evals score high while real users complain; Fabio catches why. Every question gets an engineer's answer. The next one could be yours. Start asking → $899/year 08 Pricing\n\nOne price. Everything.\nEvery member gets the full mentorship. The only choice is how you pay. Yearly Save 24% · $289 off $1,188 $899 /year About $75 a month, billed once a year. Twelve months for the price of nine. 30-day money-back guarantee. Start yearly → $899/year Monthly $99 /month $1,188 over a year. The full mentorship, month to month. Cancel anytime. Start monthly → $99/month 09 Questions\n\nFrequently asked questions\nWhat if I don't have questions every month? + The core arrives whether you ask or not: eight live Q&A calls, a new production blueprint, and a workshop every month. The async channel is there for the day the wall appears. How is this different from a $150/month mentor? + A mentor is one person with one specialty. This is a team of 15+ engineers and mentors: live Q&A twice a week, a monthly production blueprint, workshops, and expert reviews. One subscription, a different specialist for each kind of question. What if I can't make the live calls? + Two run every week, the async channel answers any day in any timezone, and workshops are recorded. Can I cancel anytime? + Yes. The monthly mentorship can be cancelled at any time. The yearly plan carries a 30-day money-back guarantee. How does yearly billing work? + You pay $899 once a year, which works out to about $75 a month, 24% less than paying month to month. It comes with a 30-day money-back guarantee. When do live sessions run? + Twice a week at rotating times, so a call lands in your waking hours wherever you are. Miss one and the next is days away, with the async channel in between. What happens to my course access if I cancel? + While your mentorship is active, you have full access to the 10-hour LLM Fundamentals Video Course. If you cancel, you can keep access for life by paying only the remaining $100 fee. Where does the blueprint code live? + Handed over as working material: code, prompts, configs, and the practices around them. What you build on top is yours, in your own GitHub. How do the internship and publication pathways work? + Earned by strong work in the monthly builds and community: internships with our team, publishing in the Towards AI publication, course development. Never guaranteed. How is this different from buying a course? + Courses teach; the mentorship keeps you building with a team behind you. The $199 foundational course is included, but the core is live Q&A twice a week, the async channel, the monthly blueprint, and expert reviews, all compounding the longer you stay. Still deciding? Ask us whether the mentorship fits your situation, and we will answer honestly. Ask us directly → Yearly $899, about $75/month · Monthly $99\n\nYour next hard question deserves better than a chatbot's guess\nEvery question answered by a real engineer. A new production blueprint handed over each month. Get senior AI expertise → $899/year Or $99/month, cancel anytime Cancel anytime · 30-day money-back on yearly",
+      "text": "Waitlist open Our new book, AI Engineering For Production , is coming in early 2027. Get the release date first. New book: AI Engineering For Production , coming in early 2027. Join the waitlist → Towards AI Mentorship: AI Consultancy Made Accessible to Individuals\n\nStuck on your AI build? Every decision, verified by a senior engineer\nSkill gets you to a demo; shipping and getting hired take senior judgment. This subscription puts a senior team behind you: engineers on call every week, new production assets handed over every month. Compare your options ↓ Louis-François Bouchard (Co-founder & CTO), Louie Peters (Co-founder & CEO), and the senior team on call. Meet them ↓ 15+ engineers and mentors · 10,000+ developers trained · 21+ production systems shipped The subscription Yearly · save 24% Monthly $1,188 $899 /year About $75 a month, billed once a year. Weekly Two live Q&A calls with senior engineers Any day Async answers in writing, whatever your timezone Monthly A production blueprint handed over Included Expert workshops, reviews in 48–72h and the $199 foundational course Join the Mentorship 30-day money-back guarantee The engineers behind this mentorship have built AI systems for and have taught 500,000+ AI practitioners since 2019 01 The comparison\n\nWhere do your hard questions go today?\nChatbots hallucinate, communities answer on their own schedule, and senior consultants price by the hour. ~$75 /month · billed yearly ($899) Save 24% vs $99 month to month. Everything included 15+ senior engineers on call Answers you can trust, live Live Q&A twice a week Written answers, any day Resume & project reviews in 48–72h A production blueprint every month Courses & workshops Swipe to compare → ✓ Included ~ Limited or billed extra ✗ Not offered Get the senior team → $899/year See everything included ↓ 02 The value\n\nBuild like the top 1% of AI talent, for less than a gym membership\nThe top 1% have senior engineers catching their mistakes while they're still cheap to fix. From $75 a month, that team is behind you, and everything it delivers stacks.\n\nA senior team on tap\n$200–500/hour elsewhere Consultant-grade judgment: live twice a week, in writing any day.\n\nAssets that compound\nNew every month Every month: a production blueprint and expert reviews. Expert workshops along the way. The $199 foundational course from day one. Nothing resets.\n\nA price that stays small\nFrom $75/month Bought separately: $2,000+ a month. Here: $75 a month billed yearly, or $99 monthly. Senior AI expertise was an enterprise line item. Now it's from $75 a month . Start compounding → $899/year Meet the engineers behind it ↓ Watch\n\nThe mentorship, explained\n03 For you\n\nDoes one of these sound like you?\nFour situations, one fix. If you recognise yours, the senior team slots straight in.\n\nThe only AI person at the company\nYou make architecture calls nobody checks. Now a senior team does: before the sprint, not after the incident.\n\nBuilding solo or freelance\nClients assume there's a team behind you. Now there is: review, patterns, a sanity-check before you sign.\n\nEngineer moving into AI\nYou have the software depth, not the AI judgment. The blueprints supply the judgment; the reviews build the proof.\n\nCourses done, career not started\nYou can't get experience without a job. The builds are the experience: shipped systems, expert feedback, a resume the hiring side reads. Why solo builders stall Resumes Screened for shipped production work. Certificates get filtered out. Demos ~95% of enterprise GenAI pilots never reach production ROI (MIT, 2025). Production Evals, monitoring, cost, reliability: everything between demo and deployed. Self-review Developers felt 20% faster with AI. Measured: 19% slower (METR, 2025). One fix for all four: senior review. 04 The offer\n\nEverything inside the mentorship\nTwo jobs: ship the project in front of you, land the role after it. Everything inside maps to one of them. 8+ Live calls twice a week Any day Written answers whatever your timezone Live Expert workshops recorded, dates to come 1× Production blueprint monthly, handed over For the project on your desk\n\nAny question, an engineer's answer: live or in writing\n\nLive Q&A, twice a week\n30 minutes per call An open call with a senior engineer: an architecture decision, a bug, a career move. Ask, or just listen.\n\nAsync help, any day\nAnswered in writing Post in the members' channel; an engineer answers in writing, whatever your timezone. See a real thread ↓ “Should I fine-tune, or is this a retrieval problem?” · “My agent passes tests and breaks with real users, where do I start?” · “Two offers, which stack matters more in three years?” For your job search and your growth\n\nProof, feedback, and people who hire\n\nExpert reviews\nWritten, in 48–72h Resume, LinkedIn, portfolio, or a project: written feedback from people who know what the hiring side discards. Resubmit as your work evolves.\n\nExpert workshops\nDates to come · recorded Live sessions with engineers from companies like Google and OpenAI, and with senior AI engineers in our network like Paul Iusztin.\n\nA production blueprint\nMonthly · handed over Best practices we've learned, or a full system we've built for clients, handed over with the judgment calls behind it. First up: the exact setup our own engineers use to work with agents. Member bonuses\n\nThe curriculum comes with the team\nWhat Full price As a member 10-Hour LLM Fundamentals video course Five in-depth 2-hour video sessions, from a basic prompt to a full production rollout $199 Included from day one Full Stack AI Engineering · Agent Engineering · Master AI for Work $399–499 each 25% off, always New courses, while we build them Full price at launch Alpha access at 50–90% off, in exchange for the feedback that shapes the course. Agent Engineering was built this way. Earned pathways Standout members earn internships with our team and publication to Towards AI's 500,000+ readers: a public credential with your name on it. Earned, never promised. How pathways are earned + Standout means consistent shipped work: blueprint builds finished and shared, thoughtful answers in the community, write-ups that hold up to review. When we see it, we reach out. The pathways: an internship with our engineering team, articles published under your own name in the Towards AI publication, and paid course development with us. Never guaranteed, always earned. 05 Your team\n\nMeet the engineers and mentors on call\n\nLouis-François Bouchard\nCo-founder & CTO · RAG & agents Ex-PhD at Mila · co-author of Building LLMs for Production · keynote speaker, AI Engineer World's Fair\n\nLouie Peters\nCo-founder & CEO · Industry & career strategy Ex-J.P. Morgan VP · leads Towards AI's enterprise AI work and industry newsletter · hiring engineers and advising the companies that hire them\n\nSamridhi Vaid\nML Engineer · Multimodal LLMs & evaluation Built an AI scribe used by 200+ physicians across 105 facilities · agent-based eval pipelines, deployed on GCP & AWS\n\nOmar Solano\nAI Solutions Engineer · LLM applications Builds Towards AI's production LLM systems · workshop instructor, AI Engineer World's Fair\n\nFabio Chiusano\nAI Engineer · NLP & retrieval systems MSc, Politecnico di Milano · previously Machine Learning Reply · writes one of the most-read NLP newsletters in the field\n\nRucha Bhide\nMentorship Program Manager · Portfolio & communication Runs the program day to day · reviews documentation and project write-ups so strong work reads as strong Plus Jaiganesan N (AI Engineer, RAG & agents) and 8 more engineers, mentors, and reviewers. 06 Trust\n\nWhy AI leaders and students trust this team\nThe same team these leaders endorse for AI education is on call inside the mentorship. Student reviews\n\nWhat students say about learning with this team\n07 Inside the channel\n\nWhat #ask-an-engineer looks like\nOur engineers answer in writing, any day of the week. A member's RAG evals score high while real users complain; Fabio catches why. Every question gets an engineer's answer. The next one could be yours. Start asking → $899/year 08 Pricing\n\nOne price. Everything.\nEvery member gets the full mentorship. The only choice is how you pay. Yearly Save 24% · $289 off $1,188 $899 /year About $75 a month, billed once a year. Twelve months for the price of nine. 30-day money-back guarantee. Start yearly → $899/year Monthly $99 /month $1,188 over a year. The full mentorship, month to month. Cancel anytime. Start monthly → $99/month 09 Questions\n\nFrequently asked questions\nWhat if I don't have questions every month? + The core arrives whether you ask or not: eight live Q&A calls and a new production blueprint every month, plus expert workshops as they are scheduled. The async channel is there for the day the wall appears. How is this different from a $150/month mentor? + A mentor is one person with one specialty. This is a team of 15+ engineers and mentors: live Q&A twice a week, a monthly production blueprint, workshops, and expert reviews. One subscription, a different specialist for each kind of question. What if I can't make the live calls? + Two run every week, the async channel answers any day in any timezone, and workshops are recorded. Can I cancel anytime? + Yes. The monthly mentorship can be cancelled at any time. The yearly plan carries a 30-day money-back guarantee. How does yearly billing work? + You pay $899 once a year, which works out to about $75 a month, 24% less than paying month to month. It comes with a 30-day money-back guarantee. When do live sessions run? + Twice a week at rotating times, so a call lands in your waking hours wherever you are. Miss one and the next is days away, with the async channel in between. What happens to my course access if I cancel? + While your mentorship is active, you have full access to the 10-hour LLM Fundamentals Video Course. If you cancel, you can keep access for life by paying only the remaining $100 fee. Where does the blueprint code live? + Handed over as working material: code, prompts, configs, and the practices around them. What you build on top is yours, in your own GitHub. How do the internship and publication pathways work? + Earned by strong work in the monthly builds and community: internships with our team, publishing in the Towards AI publication, course development. Never guaranteed. How is this different from buying a course? + Courses teach; the mentorship keeps you building with a team behind you. The $199 foundational course is included, but the core is live Q&A twice a week, the async channel, the monthly blueprint, and expert reviews, all compounding the longer you stay. Still deciding? Ask us whether the mentorship fits your situation, and we will answer honestly. Ask us directly → Yearly $899, about $75/month · Monthly $99\n\nYour next hard question deserves better than a chatbot's guess\nEvery question answered by a real engineer. A new production blueprint handed over each month. Get senior AI expertise → $899/year Or $99/month, cancel anytime Cancel anytime · 30-day money-back on yearly",
       "links": [
         {
           "text": "Join the waitlist →",
@@ -6820,15 +6820,15 @@
         },
         {
           "text": "Join the Mentorship",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4748108"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4748108"
         },
         {
           "text": "Get the senior team → $899/year",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4748108"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4748108"
         },
         {
           "text": "Start compounding → $899/year",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4748108"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4748108"
         },
         {
           "text": "10-Hour LLM Fundamentals video course",
@@ -6836,15 +6836,15 @@
         },
         {
           "text": "Start asking → $899/year",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4748108"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4748108"
         },
         {
           "text": "Start yearly → $899/year",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4748108"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4748108"
         },
         {
           "text": "Start monthly → $99/month",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4565072"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4565072"
         },
         {
           "text": "Ask us directly →",
@@ -6852,17 +6852,17 @@
         },
         {
           "text": "Get senior AI expertise → $899/year",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4748108"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4748108"
         },
         {
           "text": "Or $99/month, cancel anytime",
-          "url": "https://academy.towardsai.net/cart/add_product/3625904?price_id=4565072"
+          "url": "https://academy.towardsai.com/cart/add_product/3625904?price_id=4565072"
         }
       ],
       "chunks": [
         {
           "chunk_id": "tai-0b9e3f6f8ba31ffed38a7d49",
-          "text": "Waitlist open Our new book, AI Engineering For Production , is coming in early 2027. Get the release date first. New book: AI Engineering For Production , coming in early 2027. Join the waitlist → Towards AI Mentorship: AI Consultancy Made Accessible to Individuals\n\nStuck on your AI build? Every decision, verified by a senior engineer\nSkill gets you to a demo; shipping and getting hired take senior judgment. This subscription puts a senior team behind you: engineers on call every week, new production assets handed over every month. Compare your options ↓ Louis-François Bouchard (Co-founder & CTO), Louie Peters (Co-founder & CEO), and the senior team on call. Meet them ↓ 15+ engineers and mentors · 10,000+ developers trained · 21+ production systems shipped The subscription Yearly · save 24% Monthly $1,188 $899 /year About $75 a month, billed once a year. Weekly Two live Q&A calls with senior engineers Any day Async answers in writing, whatever your timezone Monthly A production blueprint handed over, plus a guest workshop Included Expert reviews in 48–72h and the $199 foundational course Join the Mentorship 30-day money-back guarantee The engineers behind this mentorship have built AI systems for and have taught 500,000+ AI practitioners since 2019 01 The comparison",
+          "text": "Waitlist open Our new book, AI Engineering For Production , is coming in early 2027. Get the release date first. New book: AI Engineering For Production , coming in early 2027. Join the waitlist → Towards AI Mentorship: AI Consultancy Made Accessible to Individuals\n\nStuck on your AI build? Every decision, verified by a senior engineer\nSkill gets you to a demo; shipping and getting hired take senior judgment. This subscription puts a senior team behind you: engineers on call every week, new production assets handed over every month. Compare your options ↓ Louis-François Bouchard (Co-founder & CTO), Louie Peters (Co-founder & CEO), and the senior team on call. Meet them ↓ 15+ engineers and mentors · 10,000+ developers trained · 21+ production systems shipped The subscription Yearly · save 24% Monthly $1,188 $899 /year About $75 a month, billed once a year. Weekly Two live Q&A calls with senior engineers Any day Async answers in writing, whatever your timezone Monthly A production blueprint handed over Included Expert workshops, reviews in 48–72h and the $199 foundational course Join the Mentorship 30-day money-back guarantee The engineers behind this mentorship have built AI systems for and have taught 500,000+ AI practitioners since 2019 01 The comparison",
           "heading": "Stuck on your AI build? Every decision, verified by a senior engineer",
           "index": 0,
           "evidence_spans": [
@@ -6939,12 +6939,12 @@
               "text": "Async answers in writing, whatever your timezone"
             },
             {
-              "span_id": "span-30dc555345db4eda16fd49c2",
-              "text": "A production blueprint handed over, plus a guest workshop"
+              "span_id": "span-7e602e9d579d601f64ffe275",
+              "text": "A production blueprint handed over"
             },
             {
-              "span_id": "span-cb686626353ef98d04168a97",
-              "text": "Expert reviews in 48–72h and the $199 foundational course"
+              "span_id": "span-eb4bf7bf07ae77d2d2f85ce0",
+              "text": "Expert workshops, reviews in 48–72h and the $199 foundational course"
             },
             {
               "span_id": "span-62cf55f73fce84ce4c9c3827",
@@ -6966,7 +6966,7 @@
         },
         {
           "chunk_id": "tai-a23d3da82980d2100510f397",
-          "text": "Where do your hard questions go today?\nChatbots hallucinate, communities answer on their own schedule, and senior consultants price by the hour. ~$75 /month · billed yearly ($899) Save 24% vs $99 month to month. Everything included 15+ senior engineers on call Answers you can trust, live Live Q&A twice a week Written answers, any day Resume & project reviews in 48–72h A production blueprint every month Courses & workshops Swipe to compare → ✓ Included ~ Limited or billed extra ✗ Not offered Get the senior team → $899/year See everything included ↓ 02 The value\n\nBuild like the top 1% of AI talent, for less than a gym membership\nThe top 1% have senior engineers catching their mistakes while they're still cheap to fix. From $75 a month, that team is behind you, and everything it delivers stacks.\n\nA senior team on tap\n$200–500/hour elsewhere Consultant-grade judgment: live twice a week, in writing any day.\n\nAssets that compound\nNew every month Every month: a production blueprint, a guest workshop, expert reviews. The $199 foundational course from day one. Nothing resets.\n\nA price that stays small\nFrom $75/month Bought separately: $2,000+ a month. Here: $75 a month billed yearly, or $99 monthly. Senior AI expertise was an enterprise line item. Now it's from $75 a month . Start compounding → $899/year Meet the engineers behind it ↓ Watch\n\nThe mentorship, explained\n03 For you\n\nDoes one of these sound like you?\nFour situations, one fix. If you recognise yours, the senior team slots straight in.\n\nThe only AI person at the company\nYou make architecture calls nobody checks. Now a senior team does: before the sprint, not after the incident.",
+          "text": "Where do your hard questions go today?\nChatbots hallucinate, communities answer on their own schedule, and senior consultants price by the hour. ~$75 /month · billed yearly ($899) Save 24% vs $99 month to month. Everything included 15+ senior engineers on call Answers you can trust, live Live Q&A twice a week Written answers, any day Resume & project reviews in 48–72h A production blueprint every month Courses & workshops Swipe to compare → ✓ Included ~ Limited or billed extra ✗ Not offered Get the senior team → $899/year See everything included ↓ 02 The value\n\nBuild like the top 1% of AI talent, for less than a gym membership\nThe top 1% have senior engineers catching their mistakes while they're still cheap to fix. From $75 a month, that team is behind you, and everything it delivers stacks.\n\nA senior team on tap\n$200–500/hour elsewhere Consultant-grade judgment: live twice a week, in writing any day.\n\nAssets that compound\nNew every month Every month: a production blueprint and expert reviews. Expert workshops along the way. The $199 foundational course from day one. Nothing resets.\n\nA price that stays small\nFrom $75/month Bought separately: $2,000+ a month. Here: $75 a month billed yearly, or $99 monthly. Senior AI expertise was an enterprise line item. Now it's from $75 a month . Start compounding → $899/year Meet the engineers behind it ↓ Watch\n\nThe mentorship, explained\n03 For you\n\nDoes one of these sound like you?\nFour situations, one fix. If you recognise yours, the senior team slots straight in.\n\nThe only AI person at the company\nYou make architecture calls nobody checks. Now a senior team does: before the sprint, not after the incident.",
           "heading": "Where do your hard questions go today?",
           "index": 1,
           "evidence_spans": [
@@ -7047,8 +7047,12 @@
               "text": "New every month"
             },
             {
-              "span_id": "span-9a910433679fdc5f505f80cf",
-              "text": "Every month: a production blueprint, a guest workshop, expert reviews."
+              "span_id": "span-887afca65adf05188cf11bc3",
+              "text": "Every month: a production blueprint and expert reviews."
+            },
+            {
+              "span_id": "span-17b3c7e2ab75cb4b37656983",
+              "text": "Expert workshops along the way."
             },
             {
               "span_id": "span-067ca410cd8181c16166ebcd",
@@ -7106,7 +7110,7 @@
         },
         {
           "chunk_id": "tai-b103bd52b572b1f70d58483a",
-          "text": "Building solo or freelance\nClients assume there's a team behind you. Now there is: review, patterns, a sanity-check before you sign.\n\nEngineer moving into AI\nYou have the software depth, not the AI judgment. The blueprints supply the judgment; the reviews build the proof.\n\nCourses done, career not started\nYou can't get experience without a job. The builds are the experience: shipped systems, expert feedback, a resume the hiring side reads. Why solo builders stall Resumes Screened for shipped production work. Certificates get filtered out. Demos ~95% of enterprise GenAI pilots never reach production ROI (MIT, 2025). Production Evals, monitoring, cost, reliability: everything between demo and deployed. Self-review Developers felt 20% faster with AI. Measured: 19% slower (METR, 2025). One fix for all four: senior review. 04 The offer\n\nEverything inside the mentorship\nTwo jobs: ship the project in front of you, land the role after it. Everything inside maps to one of them. 8+ Live calls twice a week Any day Written answers whatever your timezone 1× Guest workshop monthly, recorded 1× Production blueprint monthly, handed over For the project on your desk\n\nAny question, an engineer's answer: live or in writing\n\nLive Q&A, twice a week\n30 minutes per call An open call with a senior engineer: an architecture decision, a bug, a career move. Ask, or just listen.\n\nAsync help, any day\nAnswered in writing Post in the members' channel; an engineer answers in writing, whatever your timezone. See a real thread ↓ “Should I fine-tune, or is this a retrieval problem?” · “My agent passes tests and breaks with real users, where do I start?” · “Two offers, which stack matters more in three years?” For your job search and your growth",
+          "text": "Building solo or freelance\nClients assume there's a team behind you. Now there is: review, patterns, a sanity-check before you sign.\n\nEngineer moving into AI\nYou have the software depth, not the AI judgment. The blueprints supply the judgment; the reviews build the proof.\n\nCourses done, career not started\nYou can't get experience without a job. The builds are the experience: shipped systems, expert feedback, a resume the hiring side reads. Why solo builders stall Resumes Screened for shipped production work. Certificates get filtered out. Demos ~95% of enterprise GenAI pilots never reach production ROI (MIT, 2025). Production Evals, monitoring, cost, reliability: everything between demo and deployed. Self-review Developers felt 20% faster with AI. Measured: 19% slower (METR, 2025). One fix for all four: senior review. 04 The offer\n\nEverything inside the mentorship\nTwo jobs: ship the project in front of you, land the role after it. Everything inside maps to one of them. 8+ Live calls twice a week Any day Written answers whatever your timezone Live Expert workshops recorded, dates to come 1× Production blueprint monthly, handed over For the project on your desk\n\nAny question, an engineer's answer: live or in writing\n\nLive Q&A, twice a week\n30 minutes per call An open call with a senior engineer: an architecture decision, a bug, a career move. Ask, or just listen.\n\nAsync help, any day\nAnswered in writing Post in the members' channel; an engineer answers in writing, whatever your timezone. See a real thread ↓ “Should I fine-tune, or is this a retrieval problem?” · “My agent passes tests and breaks with real users, where do I start?” · “Two offers, which stack matters more in three years?” For your job search and your growth",
           "heading": "Courses done, career not started",
           "index": 2,
           "evidence_spans": [
@@ -7191,8 +7195,8 @@
               "text": "Any day Written answers whatever your timezone"
             },
             {
-              "span_id": "span-3796cf23c49c4962fb1cc380",
-              "text": "1× Guest workshop monthly, recorded"
+              "span_id": "span-3ee07c7707b87f2d6b864c3d",
+              "text": "Live Expert workshops recorded, dates to come"
             },
             {
               "span_id": "span-3330d930a8f91eb22b3cf083",
@@ -7242,7 +7246,7 @@
         },
         {
           "chunk_id": "tai-77520b6682abadc7f0f2c279",
-          "text": "Proof, feedback, and people who hire\n\nExpert reviews\nWritten, in 48–72h Resume, LinkedIn, portfolio, or a project: written feedback from people who know what the hiring side discards. Resubmit as your work evolves.\n\nIndustry workshops\nMonthly · recorded Live sessions with engineers from companies like Google and OpenAI, and with senior AI engineers in our network like Paul Iusztin.\n\nA production blueprint\nMonthly · handed over Best practices we've learned, or a full system we've built for clients, handed over with the judgment calls behind it. First up: the exact setup our own engineers use to work with agents. Member bonuses\n\nThe curriculum comes with the team\nWhat Full price As a member 10-Hour LLM Fundamentals video course Five in-depth 2-hour video sessions, from a basic prompt to a full production rollout $199 Included from day one Full Stack AI Engineering · Agent Engineering · Master AI for Work $399–499 each 25% off, always New courses, while we build them Full price at launch Alpha access at 50–90% off, in exchange for the feedback that shapes the course. Agent Engineering was built this way. Earned pathways Standout members earn internships with our team and publication to Towards AI's 500,000+ readers: a public credential with your name on it. Earned, never promised. How pathways are earned + Standout means consistent shipped work: blueprint builds finished and shared, thoughtful answers in the community, write-ups that hold up to review. When we see it, we reach out. The pathways: an internship with our engineering team, articles published under your own name in the Towards AI publication, and paid course development with us. Never guaranteed, always earned. 05 Your team",
+          "text": "Proof, feedback, and people who hire\n\nExpert reviews\nWritten, in 48–72h Resume, LinkedIn, portfolio, or a project: written feedback from people who know what the hiring side discards. Resubmit as your work evolves.\n\nExpert workshops\nDates to come · recorded Live sessions with engineers from companies like Google and OpenAI, and with senior AI engineers in our network like Paul Iusztin.\n\nA production blueprint\nMonthly · handed over Best practices we've learned, or a full system we've built for clients, handed over with the judgment calls behind it. First up: the exact setup our own engineers use to work with agents. Member bonuses\n\nThe curriculum comes with the team\nWhat Full price As a member 10-Hour LLM Fundamentals video course Five in-depth 2-hour video sessions, from a basic prompt to a full production rollout $199 Included from day one Full Stack AI Engineering · Agent Engineering · Master AI for Work $399–499 each 25% off, always New courses, while we build them Full price at launch Alpha access at 50–90% off, in exchange for the feedback that shapes the course. Agent Engineering was built this way. Earned pathways Standout members earn internships with our team and publication to Towards AI's 500,000+ readers: a public credential with your name on it. Earned, never promised. How pathways are earned + Standout means consistent shipped work: blueprint builds finished and shared, thoughtful answers in the community, write-ups that hold up to review. When we see it, we reach out. The pathways: an internship with our engineering team, articles published under your own name in the Towards AI publication, and paid course development with us. Never guaranteed, always earned. 05 Your team",
           "heading": "The curriculum comes with the team",
           "index": 3,
           "evidence_spans": [
@@ -7263,8 +7267,8 @@
               "text": "Resubmit as your work evolves."
             },
             {
-              "span_id": "span-ec40d5cf1e0d0bebe081ffb6",
-              "text": "Monthly · recorded"
+              "span_id": "span-904f435fe8cf95f114c93640",
+              "text": "Dates to come · recorded"
             },
             {
               "span_id": "span-e65a2467d5e5a5a9ef02dee3",
@@ -7482,13 +7486,13 @@
         },
         {
           "chunk_id": "tai-39da32a2957350017b358bf1",
-          "text": "Frequently asked questions\nWhat if I don't have questions every month? + The core arrives whether you ask or not: eight live Q&A calls, a new production blueprint, and a workshop every month. The async channel is there for the day the wall appears. How is this different from a $150/month mentor? + A mentor is one person with one specialty. This is a team of 15+ engineers and mentors: live Q&A twice a week, a monthly production blueprint, workshops, and expert reviews. One subscription, a different specialist for each kind of question. What if I can't make the live calls? + Two run every week, the async channel answers any day in any timezone, and workshops are recorded. Can I cancel anytime? + Yes. The monthly mentorship can be cancelled at any time. The yearly plan carries a 30-day money-back guarantee. How does yearly billing work? + You pay $899 once a year, which works out to about $75 a month, 24% less than paying month to month. It comes with a 30-day money-back guarantee. When do live sessions run? + Twice a week at rotating times, so a call lands in your waking hours wherever you are. Miss one and the next is days away, with the async channel in between. What happens to my course access if I cancel? + While your mentorship is active, you have full access to the 10-hour LLM Fundamentals Video Course. If you cancel, you can keep access for life by paying only the remaining $100 fee. Where does the blueprint code live? + Handed over as working material: code, prompts, configs, and the practices around them. What you build on top is yours, in your own GitHub. How do the internship and publication pathways work? + Earned by strong work in the monthly builds and community: internships with our team, publishing in the Towards AI publication, course development. Never",
+          "text": "Frequently asked questions\nWhat if I don't have questions every month? + The core arrives whether you ask or not: eight live Q&A calls and a new production blueprint every month, plus expert workshops as they are scheduled. The async channel is there for the day the wall appears. How is this different from a $150/month mentor? + A mentor is one person with one specialty. This is a team of 15+ engineers and mentors: live Q&A twice a week, a monthly production blueprint, workshops, and expert reviews. One subscription, a different specialist for each kind of question. What if I can't make the live calls? + Two run every week, the async channel answers any day in any timezone, and workshops are recorded. Can I cancel anytime? + Yes. The monthly mentorship can be cancelled at any time. The yearly plan carries a 30-day money-back guarantee. How does yearly billing work? + You pay $899 once a year, which works out to about $75 a month, 24% less than paying month to month. It comes with a 30-day money-back guarantee. When do live sessions run? + Twice a week at rotating times, so a call lands in your waking hours wherever you are. Miss one and the next is days away, with the async channel in between. What happens to my course access if I cancel? + While your mentorship is active, you have full access to the 10-hour LLM Fundamentals Video Course. If you cancel, you can keep access for life by paying only the remaining $100 fee. Where does the blueprint code live? + Handed over as working material: code, prompts, configs, and the practices around them. What you build on top is yours, in your own GitHub. How do the internship and publication pathways work? + Earned by strong work in the monthly builds and community: internships with our team, publishing in the Towards AI",
           "heading": "Frequently asked questions",
           "index": 6,
           "evidence_spans": [
             {
-              "span_id": "span-0752091dda7657793fd5d7fe",
-              "text": "The core arrives whether you ask or not: eight live Q&A calls, a new production blueprint, and a workshop every month."
+              "span_id": "span-fcf289549360a9600278ed89",
+              "text": "The core arrives whether you ask or not: eight live Q&A calls and a new production blueprint every month, plus expert workshops as they are scheduled."
             },
             {
               "span_id": "span-aa4d9fa30dfe6d03af78b2d4",
@@ -7554,7 +7558,7 @@
         },
         {
           "chunk_id": "tai-0a9526738213e8cc755da495",
-          "text": "Frequently asked questions\nguaranteed. How is this different from buying a course? + Courses teach; the mentorship keeps you building with a team behind you. The $199 foundational course is included, but the core is live Q&A twice a week, the async channel, the monthly blueprint, and expert reviews, all compounding the longer you stay. Still deciding? Ask us whether the mentorship fits your situation, and we will answer honestly. Ask us directly → Yearly $899, about $75/month · Monthly $99\n\nYour next hard question deserves better than a chatbot's guess\nEvery question answered by a real engineer. A new production blueprint handed over each month. Get senior AI expertise → $899/year Or $99/month, cancel anytime Cancel anytime · 30-day money-back on yearly",
+          "text": "Frequently asked questions\npublication, course development. Never guaranteed. How is this different from buying a course? + Courses teach; the mentorship keeps you building with a team behind you. The $199 foundational course is included, but the core is live Q&A twice a week, the async channel, the monthly blueprint, and expert reviews, all compounding the longer you stay. Still deciding? Ask us whether the mentorship fits your situation, and we will answer honestly. Ask us directly → Yearly $899, about $75/month · Monthly $99\n\nYour next hard question deserves better than a chatbot's guess\nEvery question answered by a real engineer. A new production blueprint handed over each month. Get senior AI expertise → $899/year Or $99/month, cancel anytime Cancel anytime · 30-day money-back on yearly",
           "heading": "Frequently asked questions",
           "index": 7,
           "evidence_spans": [
@@ -7601,9 +7605,9 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
-      "content_sha256": "cf92ec22b527023f8fc6e944e00abc46f3e4e247dd843fa2a8089a5193e5eab3",
-      "content_hash": "cf92ec22b527023f8fc6e944e00abc46f3e4e247dd843fa2a8089a5193e5eab3",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
+      "content_sha256": "9b4ef14a65c1c9a948dcf1671a3e868ca55bb86ddadbc51fca063ce4be45f208",
+      "content_hash": "9b4ef14a65c1c9a948dcf1671a3e868ca55bb86ddadbc51fca063ce4be45f208",
       "authority": "official_site",
       "status": "included",
       "retrieval_eligible": true,
@@ -7613,7 +7617,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/mentorship/"
       ],
-      "evidence_hash": "34973b4113cfea0a271df2d360d34507f2ac1c26ca6ff160488effa9514ee564"
+      "evidence_hash": "1f042b74d2cd01b86934c1a19dab7da899e8ed70e503a70eeab8577907c085f9"
     },
     {
       "discovered_url": "https://towardsai.com/academy/about/",
@@ -7913,7 +7917,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "fb501db70be1ca8f9590b0422ddf6f0f906d41b0e139dc1b58aec82cd7d2a9d2",
       "content_hash": "fb501db70be1ca8f9590b0422ddf6f0f906d41b0e139dc1b58aec82cd7d2a9d2",
       "authority": "official_site",
@@ -7925,7 +7929,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/about/"
       ],
-      "evidence_hash": "949ddb691b559e71bcf8ed1c7a043b493d6be797203c90c23b456701f8b5a368"
+      "evidence_hash": "5f76f80652d64f836891587191e1cb066de368ceb2397b6bc57cb6be987cdd57"
     },
     {
       "discovered_url": "https://towardsai.com/academy/contact/",
@@ -7953,7 +7957,7 @@
         },
         {
           "text": "your student dashboard",
-          "url": "https://academy.towardsai.net/enrollments"
+          "url": "https://academy.towardsai.com/enrollments"
         },
         {
           "text": "AI engineer programme",
@@ -8094,7 +8098,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "5bb8b2303c35adab628ce98d7828fd0d46152848bf950394970a20854193ee58",
       "content_hash": "5bb8b2303c35adab628ce98d7828fd0d46152848bf950394970a20854193ee58",
       "authority": "official_site",
@@ -8106,7 +8110,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/contact/"
       ],
-      "evidence_hash": "fe08fcc14edadb5ea2857f0f7d36751ddb89924e5722e93463757a231c227ff6"
+      "evidence_hash": "66ee79eb0b2ca885443852547963b1cec70e91324be32f0a000792c7bd42a4db"
     },
     {
       "discovered_url": "https://towardsai.com/contribute/",
@@ -8535,7 +8539,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "4ac21a2f164db8b92c5549cc1ffbf3827a6bd1dfa46c95bf59a4d0df2169f24f",
       "content_hash": "4ac21a2f164db8b92c5549cc1ffbf3827a6bd1dfa46c95bf59a4d0df2169f24f",
       "authority": "official_site",
@@ -8547,7 +8551,7 @@
       "redirect_chain": [
         "https://towardsai.com/contribute/"
       ],
-      "evidence_hash": "25d621fbe0fa9d7f0f7abf89bf8f7d7c6b323d89bf42d393669a8afe3a1835e6"
+      "evidence_hash": "9b0594ba2854e3d9f224f7decc3610413e2252d42a69633de0976553cb4da5c1"
     },
     {
       "discovered_url": "https://towardsai.com/enterprise/software-developer-to-ai-engineer/",
@@ -9452,7 +9456,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "d9d135cdaaf5b1996653282c30f3cb1e440a690b7382eec6d6c8349393e41dd9",
       "content_hash": "d9d135cdaaf5b1996653282c30f3cb1e440a690b7382eec6d6c8349393e41dd9",
       "authority": "official_site",
@@ -9464,7 +9468,7 @@
       "redirect_chain": [
         "https://towardsai.com/enterprise/software-developer-to-ai-engineer/"
       ],
-      "evidence_hash": "913d77bbe9789bc73431a3d1f910ab6ec1e9cfa6ecdf63d150b5fd09539895a8"
+      "evidence_hash": "0b32c1491acfd2124df34a54809f5fb8ed6aed9b72fe38240499acc8815e164f"
     },
     {
       "discovered_url": "https://towardsai.com/enterprise/agentic-developer-conversion/",
@@ -10633,7 +10637,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "c00b705d4fbe273baced691253d6d1130c9e273e8611af6766213f5c0a116d06",
       "content_hash": "c00b705d4fbe273baced691253d6d1130c9e273e8611af6766213f5c0a116d06",
       "authority": "official_site",
@@ -10645,7 +10649,7 @@
       "redirect_chain": [
         "https://towardsai.com/enterprise/agentic-developer-conversion/"
       ],
-      "evidence_hash": "0ef87ad118752c11fc6b27e945d827489cd233a753c7c88ff38bf56ff26f53f4"
+      "evidence_hash": "d162023a5debca336f42d47589d4f341fce1ae2f8e97248b8c0d9cc9abac98bd"
     },
     {
       "discovered_url": "https://towardsai.com/academy/affiliate/",
@@ -10966,7 +10970,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "50895b6fd6a179d2d5043074eb33b968447e92a0cc881e2982c51c017696974f",
       "content_hash": "50895b6fd6a179d2d5043074eb33b968447e92a0cc881e2982c51c017696974f",
       "authority": "official_site",
@@ -10978,7 +10982,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/affiliate/"
       ],
-      "evidence_hash": "769120cd6adc38c827f078d923a7dec2d79f423f3f18d3e3f76ef214a4641eab"
+      "evidence_hash": "7831d6e69373588d8d7976e57c68f72bf636b3c093f0c55f1304afc5b403b72d"
     },
     {
       "discovered_url": "https://towardsai.com/academy/agent-engineering-free-preview/",
@@ -11009,7 +11013,7 @@
         },
         {
           "text": "Build Your First Agent",
-          "url": "https://academy.towardsai.net/enroll/3406924?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/3406924?et=free_trial"
         }
       ],
       "chunks": [
@@ -11102,7 +11106,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "215e6715182bd65b2c0dd60bed6296ca3668537573c2842efd2765b34e5756bf",
       "content_hash": "215e6715182bd65b2c0dd60bed6296ca3668537573c2842efd2765b34e5756bf",
       "authority": "official_site",
@@ -11114,7 +11118,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/agent-engineering-free-preview/"
       ],
-      "evidence_hash": "c6393021b9de9ca98ef3329711bcce08e47b05386714271d661afdb30a2b14b2"
+      "evidence_hash": "62c1a7c679b312a6c9ac634a7bb92ed056de82287a2b7ba6b75d9be9ac127b74"
     },
     {
       "discovered_url": "https://towardsai.com/academy/full-stack-ai-engineering-free-preview/",
@@ -11140,7 +11144,7 @@
         },
         {
           "text": "Access free lessons",
-          "url": "https://academy.towardsai.net/enroll/2858239?et=free_trial"
+          "url": "https://academy.towardsai.com/enroll/2858239?et=free_trial"
         }
       ],
       "chunks": [
@@ -11197,7 +11201,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "8a574f8f42492fe27911483a59615604e0a0961c973eaf98f7ac78d4c6a94de3",
       "content_hash": "8a574f8f42492fe27911483a59615604e0a0961c973eaf98f7ac78d4c6a94de3",
       "authority": "official_site",
@@ -11209,7 +11213,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/full-stack-ai-engineering-free-preview/"
       ],
-      "evidence_hash": "686da5fdc19d2e37137e7647dd3d35aaf40bc9d9ad422bf7fea4bf2a53d78d67"
+      "evidence_hash": "7fa1202acea589ac4c2c8ada9aafefec3dfb0bacc8e45c200a7e3e8e68d109ac"
     },
     {
       "discovered_url": "https://towardsai.com/academy/book/",
@@ -13427,7 +13431,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "855b43b6e418e6adc3c999ec4a2bd2c9770fe4f50c62cf23e122411e5d812b59",
       "content_hash": "855b43b6e418e6adc3c999ec4a2bd2c9770fe4f50c62cf23e122411e5d812b59",
       "authority": "official_site",
@@ -13439,7 +13443,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/book/"
       ],
-      "evidence_hash": "0328e9b38ca64d020295476db4b4747b7cf2755ed8bf71a266c4b537f7f401cd"
+      "evidence_hash": "82beb152c407970bc86136583911d06b94debc56ac33500985c191c1dfc57ac9"
     },
     {
       "discovered_url": "https://towardsai.com/academy/bundles/get-it-all/",
@@ -13475,7 +13479,7 @@
         },
         {
           "text": "Become an AI expert",
-          "url": "https://academy.towardsai.net/cart/add_product/3287337?price_id=4184611"
+          "url": "https://academy.towardsai.com/cart/add_product/3287337?price_id=4184611"
         },
         {
           "text": "",
@@ -13503,7 +13507,7 @@
         },
         {
           "text": "Start risk-free",
-          "url": "https://academy.towardsai.net/cart/add_product/3287337?price_id=4184611"
+          "url": "https://academy.towardsai.com/cart/add_product/3287337?price_id=4184611"
         },
         {
           "text": "Affiliate page",
@@ -13744,7 +13748,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "dff4d5b816ff0afdef0c1adcbfdb8bd74cd538f6c7bbbb862c2bea690d027f82",
       "content_hash": "dff4d5b816ff0afdef0c1adcbfdb8bd74cd538f6c7bbbb862c2bea690d027f82",
       "authority": "official_site",
@@ -13756,7 +13760,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/bundles/get-it-all/"
       ],
-      "evidence_hash": "fd5544d390777ec70b358eacebe1b222ce2746c9a909fa8d66e767a73375e42c"
+      "evidence_hash": "ca329ab28f5655bd49692acdea2db26686a0c915f12b617381697ae1c4e1de5d"
     },
     {
       "discovered_url": "https://towardsai.com/academy/bundles/from-coding-novice-to-advanced-llm-developer/",
@@ -13790,7 +13794,7 @@
         },
         {
           "text": "Become an LLM product pro",
-          "url": "https://academy.towardsai.net/cart/add_product/3262189?price_id=4157308"
+          "url": "https://academy.towardsai.com/cart/add_product/3262189?price_id=4157308"
         },
         {
           "text": "",
@@ -13810,7 +13814,7 @@
         },
         {
           "text": "Grab your AI roadmap",
-          "url": "https://academy.towardsai.net/cart/add_product/3262189?price_id=4157308"
+          "url": "https://academy.towardsai.com/cart/add_product/3262189?price_id=4157308"
         },
         {
           "text": "Compare the courses",
@@ -14091,7 +14095,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "e29d674a367196f48558755eb5e63a4bdbf65e28cebee7a9b6fe00ec2ea16e78",
       "content_hash": "e29d674a367196f48558755eb5e63a4bdbf65e28cebee7a9b6fe00ec2ea16e78",
       "authority": "official_site",
@@ -14103,7 +14107,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/bundles/from-coding-novice-to-advanced-llm-developer/"
       ],
-      "evidence_hash": "e24c3fee464005814a6d60e5db58c3f8f6cb9b069d263936e882c11371953587"
+      "evidence_hash": "55a276ec35aed58b4443dae2f9220d7d7c425d0140a93cf7e8a1585c0b939dfc"
     },
     {
       "discovered_url": "https://towardsai.com/academy/bundles/10-hour-crash-course-into-llm-developer-expert/",
@@ -14138,7 +14142,7 @@
         },
         {
           "text": "Show me the full path",
-          "url": "https://academy.towardsai.net/cart/add_product/3251186?price_id=4144792"
+          "url": "https://academy.towardsai.com/cart/add_product/3251186?price_id=4144792"
         },
         {
           "text": "",
@@ -14158,7 +14162,7 @@
         },
         {
           "text": "Start risk-free",
-          "url": "https://academy.towardsai.net/cart/add_product/3251186?price_id=4144792"
+          "url": "https://academy.towardsai.com/cart/add_product/3251186?price_id=4144792"
         },
         {
           "text": "Compare the courses",
@@ -14399,7 +14403,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "1893964e7959613a8b9d5ec93a5fbc6d6354ce5c87eefd7d762f0ca3a7b3d749",
       "content_hash": "1893964e7959613a8b9d5ec93a5fbc6d6354ce5c87eefd7d762f0ca3a7b3d749",
       "authority": "official_site",
@@ -14411,7 +14415,7 @@
       "redirect_chain": [
         "https://towardsai.com/academy/bundles/10-hour-crash-course-into-llm-developer-expert/"
       ],
-      "evidence_hash": "42cdf9297bdc6dd45794867840288d93b3f821f6d61c9561937c3a56fc35fdf6"
+      "evidence_hash": "a8e3d7d4a15c7187595da6c75b3b50f0508caf2d461f8be485cdfcae7b10190e"
     },
     {
       "discovered_url": "https://towardsai.com/enterpriseenablement/",
@@ -15163,7 +15167,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "55cebf3e08ed3662cbfc3abe911c001db370fd24b193ac64d4354dabd18208a3",
       "content_hash": "55cebf3e08ed3662cbfc3abe911c001db370fd24b193ac64d4354dabd18208a3",
       "authority": "official_site",
@@ -15175,7 +15179,7 @@
       "redirect_chain": [
         "https://towardsai.com/enterpriseenablement/"
       ],
-      "evidence_hash": "f9ee0023b767e47b32e6f731ffff76d88856a454e047de449c784520b0a7f1cc"
+      "evidence_hash": "dfda6a7b5a753129ae5d376a1d30d8744a7f2fd65c41bcfba93208049985930b"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/",
@@ -15598,7 +15602,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "0f9e999b59fa1e82dc6b9ec2126031389296863a240998f11408160344fadd3c",
       "content_hash": "0f9e999b59fa1e82dc6b9ec2126031389296863a240998f11408160344fadd3c",
       "authority": "official_site",
@@ -15610,7 +15614,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/"
       ],
-      "evidence_hash": "854e9165fdc1eea55d74fe7eb754b00ebe143ccfdb224181b28ec8d53be89780"
+      "evidence_hash": "fff7b4f22b7b8ddfd46e21c63a7c2c38bcedbd0597645a306cb1e63f12284a85"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/careers/",
@@ -16274,7 +16278,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "5c51b786b6ad65005a49b5d1874ef4ea2d46c1c5ec44ea766c5a78c7a405090a",
       "content_hash": "5c51b786b6ad65005a49b5d1874ef4ea2d46c1c5ec44ea766c5a78c7a405090a",
       "authority": "official_site",
@@ -16286,7 +16290,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/careers/"
       ],
-      "evidence_hash": "1c1b5227162dc6b1ffe51762d2828a15ccc3afef08830fcbcfd6aad61ce71c1d"
+      "evidence_hash": "da561a4e3a70b60f34bc0ea2309839e4a5e498ec164df2ecdde52ecf8d2b0cda"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/deployment-strategist/",
@@ -16766,7 +16770,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "78966e3d23b9b085091b69425745b63278cf4d96dfb04c56a9f2846d102149cd",
       "content_hash": "78966e3d23b9b085091b69425745b63278cf4d96dfb04c56a9f2846d102149cd",
       "authority": "official_site",
@@ -16778,7 +16782,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/deployment-strategist/"
       ],
-      "evidence_hash": "9947d87566568f2a32cc976f4277c4141a9ad02afa9ad4c63be66770a79afe0f"
+      "evidence_hash": "80ff0c15d722f3a51f088d09b5bb62b267acc2d1be11017b885b0f64ae1c2483"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/junior-ai-engineer/",
@@ -17366,7 +17370,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "e95c924e106330ff8eed949892d10687a48b66189dfb8295f9a869923e34f014",
       "content_hash": "e95c924e106330ff8eed949892d10687a48b66189dfb8295f9a869923e34f014",
       "authority": "official_site",
@@ -17378,7 +17382,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/junior-ai-engineer/"
       ],
-      "evidence_hash": "eef6be5b7877797028b1c19bd2be1c13fe7eb1027067aec83a7f8ba6e7bcc74a"
+      "evidence_hash": "b8ce661f2e644e77764e181f396d39107cf916671ec0c1522f968af854b03e3f"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/senior-ai-engineer/",
@@ -17842,7 +17846,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "fa95d345aa1f098de5cc0836dffb771375a2e51918c5c07ab1b07420a72952a5",
       "content_hash": "fa95d345aa1f098de5cc0836dffb771375a2e51918c5c07ab1b07420a72952a5",
       "authority": "official_site",
@@ -17854,7 +17858,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/senior-ai-engineer/"
       ],
-      "evidence_hash": "11d29490a34efb8015fac99a75ed573725e2634c6ff1298f931c104413abc813"
+      "evidence_hash": "0d9467f4d55de056cc70123e015aef0db049da35776ab4532774e8856ae5bb38"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/technical-lead-platform-security/",
@@ -18330,7 +18334,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "941b68675e7cb0ec5f3b19fc9a98ab635991de801f29094715b17638878baf4c",
       "content_hash": "941b68675e7cb0ec5f3b19fc9a98ab635991de801f29094715b17638878baf4c",
       "authority": "official_site",
@@ -18342,7 +18346,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/technical-lead-platform-security/"
       ],
-      "evidence_hash": "6a82e2aeee31cbd3fd19aeba2304e1816344db2e06601d273532c3cd2724abb5"
+      "evidence_hash": "806e0e28095c88d5530ba85d3eb9066074bca284170b6bf75420bd65115ed0fd"
     },
     {
       "discovered_url": "https://towardsai.com/valuecreation/senior-full-stack-software-engineer/",
@@ -19001,7 +19005,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "e68dd667bb5f81fc5f8623cee50e5b890605139ea00e4772c8a263941c3f001d",
       "content_hash": "e68dd667bb5f81fc5f8623cee50e5b890605139ea00e4772c8a263941c3f001d",
       "authority": "official_site",
@@ -19013,7 +19017,7 @@
       "redirect_chain": [
         "https://towardsai.com/valuecreation/senior-full-stack-software-engineer/"
       ],
-      "evidence_hash": "e948117bfc676a2a166ea3ad67bcfb92d2b76248aafad9e6e3352e3413ded7b1"
+      "evidence_hash": "9dca52dfb2275a79118a3f8786e5cf07cd6aa10b03f95ca522452b8a6d088492"
     },
     {
       "discovered_url": "https://towardsai.com/theaitastegap/",
@@ -20016,7 +20020,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "0462f74a4f2cfea791e2008de5e90b559dab0cee1caeefccc7b3fdb63e1b5434",
       "content_hash": "0462f74a4f2cfea791e2008de5e90b559dab0cee1caeefccc7b3fdb63e1b5434",
       "authority": "official_site",
@@ -20028,7 +20032,7 @@
       "redirect_chain": [
         "https://towardsai.com/theaitastegap/"
       ],
-      "evidence_hash": "a3ab301d887494c87ca930d23d291ca3ea86bf51df00ba8de67da8efbc47e527"
+      "evidence_hash": "a08a123893b7c4a66d6031e2cd806601fddd1a8ef8a18dac610fddaaea39dd0a"
     },
     {
       "discovered_url": "https://towardsai.com/webinars/agentengineering/",
@@ -20486,7 +20490,7 @@
           ]
         }
       ],
-      "fetched_at": "2026-12-07T19:44:52.741700+00:00",
+      "fetched_at": "2026-12-15T01:56:54.396498+00:00",
       "content_sha256": "c3599979001f7ba2eed30b6e89f44272223a0924fa44b134c4cbff7956c89e92",
       "content_hash": "c3599979001f7ba2eed30b6e89f44272223a0924fa44b134c4cbff7956c89e92",
       "authority": "official_site",
@@ -20498,7 +20502,7 @@
       "redirect_chain": [
         "https://towardsai.com/webinars/agentengineering/"
       ],
-      "evidence_hash": "b37205e44316c421d4612592b9cb9b587459ee86d3afd0457ecd87294eb1a2f9"
+      "evidence_hash": "3fb699754a8ca5f248c0fa9f5360b9ba8500f4c9a4daebf57e9d4e37be58a952"
     }
   ]
 }

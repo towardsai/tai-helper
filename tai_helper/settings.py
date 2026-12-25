@@ -160,10 +160,17 @@ class Settings:
         default_factory=lambda: _int_env("HELPER_SYLLABUS_MAX_AGE_DAYS", 180)
     )
     rate_limit_per_minute: int = field(
-        default_factory=lambda: _int_env("HELPER_RATE_LIMIT_PER_MINUTE", 3)
+        default_factory=lambda: _int_env("HELPER_RATE_LIMIT_PER_MINUTE", 8)
     )
     rate_limit_per_day: int = field(
         default_factory=lambda: _int_env("HELPER_RATE_LIMIT_PER_DAY", 20)
+    )
+    # Separate a reasonable conversation burst from shared-network abuse.
+    ip_rate_limit_per_minute: int = field(
+        default_factory=lambda: _int_env("HELPER_IP_RATE_LIMIT_PER_MINUTE", 24)
+    )
+    ip_rate_limit_per_day: int = field(
+        default_factory=lambda: _int_env("HELPER_IP_RATE_LIMIT_PER_DAY", 80)
     )
     rate_limit_global_per_minute: int = field(
         default_factory=lambda: _int_env("HELPER_GLOBAL_RATE_LIMIT_PER_MINUTE", 120)

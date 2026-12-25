@@ -307,3 +307,27 @@ def test_typed_finder_talk_is_flagged_and_never_shows_cannot_verify() -> None:
     assert 'payload.status === "insufficient_evidence"' in source
     reset = function_body(source, "function resetConversation()")
     assert "state.advisor = false" in reset
+
+
+def test_rate_limit_wait_preserves_user_draft_and_prevents_retry_storm():
+    source = widget_source()
+    assert 'response.headers.get("Retry-After")' in source
+    assert "startCooldown(seconds)" in source
+    assert "sendBtn.disabled = busy || coolingDown;" in source
+    assert "if (!text || state.streaming || Date.now() < state.retryUntil) return;" in source
+    assert "if (state.firstMessageSent) input.value = text;" in source
+    assert "if (failure !== \"limited\") input.value = \"\";" in source
+    assert 'state.messages.pop();' in source
+    assert 'state.retryUntil = 0' not in function_body(source, "function resetConversation()")
+
+
+def test_rate_limit_widget_executes_manual_retry_without_duplicate_request():
+    import subprocess
+
+    completed = subprocess.run(
+        ["node", str(repo_root() / "tests" / "widget_rate_limit_node.mjs")],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert "successful manual retry: passed" in completed.stdout

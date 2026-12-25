@@ -105,6 +105,7 @@ OFFER_PATHS = {
     "/academy/building-llms-for-production": "building-llms-for-production",
     "/courses/buildingllmsforproduction": "building-llms-for-production",
     "/academy/mentorship": "mentorship",
+    "/academy/holiday": "holiday-bundle",
     "/bundles/tai-mentorship": "mentorship",
     "/academy/bundles/get-it-all": "get-it-all",
     "/bundles/get-it-all": "get-it-all",
@@ -233,7 +234,7 @@ CURATED_COM_METADATA: tuple[dict[str, str], ...] = (
         "review_title": "Mentorship",
         "kind": "mentorship",
         "reviewed_summary": (
-            "Mentorship includes one course, the 10-Hour LLM Fundamentals video "
+            "Mentorship includes one course, the 10-hour AI Engineering Fundamentals video "
             "course from day one; the other currently listed courses are 25% off."
         ),
     },
@@ -314,6 +315,19 @@ CURATED_COM_METADATA: tuple[dict[str, str], ...] = (
         "review_title": "Agent Engineering webinar",
         "kind": "free_resource",
         "reviewed_summary": "Free agent engineering webinar.",
+    },
+)
+
+# Temporary offer is intentionally not indexed in the sitemap. Explicitly
+# fetch the live same-origin page rather than treating promo text as evidence.
+SUPPLEMENTAL_COM_PAGES = (
+    {
+        "url": "https://towardsai.com/academy/holiday/",
+        "review_title": "Current Academy holiday offer",
+        "kind": "bundle",
+        "reviewed_summary": "Current campaign offer; use only live page evidence.",
+        "sitemap_url": "manual_official_offer",
+        "lastmod": "",
     },
 )
 
@@ -1161,6 +1175,9 @@ def fetch_page(
         excluded_reason = "canonical URL is outside the sitemap authority"
 
     discovered_path = _path(discovered_url)
+    if spec.get("sitemap_url") == "manual_official_offer" and discovered_path != _path(canonical_url):
+        status = "excluded"
+        excluded_reason = "temporary offer redirects away from its reviewed page"
     if authority == "official_site" and discovered_path in COM_EXCLUSIONS:
         status = "excluded"
         excluded_reason = COM_EXCLUSIONS[discovered_path]
@@ -1316,6 +1333,7 @@ def build_catalog(
     allowed_hosts: frozenset[str] = COM_HOSTS,
     fetched_at: str | None = None,
     include_manual_resources: bool = False,
+    supplemental_pages: Iterable[dict[str, str]] = (),
 ) -> dict[str, Any]:
     """Build one catalog from its sitemap while retaining failed scan records."""
 
@@ -1327,6 +1345,13 @@ def build_catalog(
     )
     if authority == "official_site":
         entries = merge_curated_com_metadata(entries)
+        discovered = {_normalise_url(spec["url"]) for spec in entries}
+        for spec in supplemental_pages:
+            url = _normalise_url(spec["url"])
+            if urlparse(url).hostname not in allowed_hosts or url in discovered:
+                continue
+            entries.append(dict(spec, url=url))
+            discovered.add(url)
     pages: list[dict[str, Any]] = []
     for spec in entries:
         try:
@@ -1369,6 +1394,7 @@ def build_catalogs(
     com_sitemap_url: str = COM_SITEMAP_URL,
     academy_sitemap_url: str = ACADEMY_SITEMAP_URL,
     fetched_at: str | None = None,
+    supplemental_com_pages: Iterable[dict[str, str]] = (),
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Build the public-site and Academy catalogs in one reproducible scan."""
 
@@ -1381,6 +1407,7 @@ def build_catalogs(
         authority="official_site",
         allowed_hosts=COM_HOSTS,
         fetched_at=fetched_at,
+        supplemental_pages=supplemental_com_pages,
     )
     academy_catalog = build_catalog(
         session=own_session,
@@ -1418,6 +1445,7 @@ def main() -> None:
     com_catalog, academy_catalog = build_catalogs(
         com_sitemap_url=args.com_sitemap,
         academy_sitemap_url=args.academy_sitemap,
+        supplemental_com_pages=SUPPLEMENTAL_COM_PAGES,
     )
     _write_catalog(args.com_output, com_catalog)
     _write_catalog(args.academy_output, academy_catalog)

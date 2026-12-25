@@ -401,7 +401,7 @@ def test_mentorship_course_access_incident_uses_exact_retrieved_rows(
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "answered"
-    assert "10-Hour LLM Fundamentals" in body["answer"]
+    assert "10-hour AI Engineering Fundamentals" in body["answer"]
     assert "Included from day one" in body["answer"]
     assert "25% off, always" in body["answer"]
     assert "two courses" not in body["answer"].lower()

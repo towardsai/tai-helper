@@ -267,7 +267,7 @@ def test_current_mentorship_offer_replaces_stale_membership_claim() -> None:
             str(mentorship.get("text", "")),
         ]
     )
-    assert "10-Hour LLM Fundamentals" in searchable_text
+    assert "10-hour AI Engineering Fundamentals" in searchable_text
     assert "Two courses included" not in searchable_text
     chunks = mentorship.get("chunks", [])
     assert chunks
@@ -281,7 +281,7 @@ def test_current_mentorship_offer_replaces_stale_membership_claim() -> None:
     offer_table = offer_chunks[0]
     assert offer_table.count("Included from day one") == 1
     assert (
-        "10-Hour LLM Fundamentals video course Five in-depth 2-hour video "
+        "10-hour AI Engineering Fundamentals video course Five in-depth 2-hour video "
         "sessions, from a basic prompt to a full production rollout $199 "
         "Included from day one"
     ) in offer_table

@@ -173,7 +173,7 @@ def test_every_evidence_page_has_fresh_provenance_and_real_chunks() -> None:
         (
             "https://towardsai.com/academy/mentorship/",
             (
-                "10-hour llm fundamentals video course",
+                "10-hour ai engineering fundamentals video course",
                 "included from day one",
                 "25% off, always",
             ),
@@ -399,7 +399,7 @@ def test_mentorship_incident_is_answered_only_from_exact_current_evidence() -> N
     assert selected[0]["url"] == "https://towardsai.com/academy/mentorship/"
     assert "Included from day one" in selected[0]["text"]
     quote = (
-        "10-Hour LLM Fundamentals video course Five in-depth 2-hour video "
+        "10-hour AI Engineering Fundamentals video course Five in-depth 2-hour video "
         "sessions, from a basic prompt to a full production rollout $199 "
         "Included from day one"
     )

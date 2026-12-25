@@ -171,6 +171,8 @@ OFFER_QUERY_ALIASES: dict[str, tuple[str, ...]] = {
         "10 hour llm fundamentals",
         "llm fundamentals",
         "llm primer",
+        "10-hour ai engineering fundamentals",
+        "ai engineering fundamentals",
     ),
     "python-for-ai-engineering": (
         "beginner python for ai engineering",
@@ -202,6 +204,16 @@ OFFER_QUERY_ALIASES: dict[str, tuple[str, ...]] = {
     "10-hour-crash-course-into-llm-developer-expert": (
         "from developer to advanced ai engineer",
         "developer to advanced ai engineer bundle",
+    ),
+    "holiday-bundle": (
+        "holiday bundle",
+        "holiday offer",
+        "holiday sale",
+        "holiday deal",
+        "holiday promotion",
+        "new year bundle",
+        "new year offer",
+        "new year deal",
     ),
     "mentorship": (
         "towards ai mentorship",
@@ -346,6 +358,8 @@ def _parse_timestamp(raw: Any) -> datetime | None:
 
 
 def _is_fresh(page: dict[str, Any]) -> bool:
+    if page.get("offer_id") == "holiday-bundle" and datetime.now(UTC) >= datetime(2027, 1, 11, 5, tzinfo=UTC):
+        return False
     # A successful per-page fetch time is required. The catalog generation time
     # cannot make reused or failed content appear current.
     fetched_at = _parse_timestamp(page.get("fetched_at"))
@@ -634,13 +648,17 @@ def offer_ids_for_query(query: str) -> frozenset[str]:
                 matches.remove(paid_offer_id)
                 matches.add(preview_offer_id)
 
+    if "holiday-bundle" in matches and not re.search(r"\b(?:compare|versus|vs\.?|between|difference)\b", lowered):
+        # Named course inclusions within the limited campaign are facts about
+        # that campaign, not regular mentorship entitlements.
+        matches = {"holiday-bundle"}
     if "mentorship" in matches and len(matches) > 1:
         compares_offers = bool(
-            re.search(r"\b(?:compare|versus|vs\.?|between)\b", lowered)
+            re.search(r"\b(?:compare|versus|vs\.?|between|difference)\b", lowered)
         )
         course_subject_includes_mentorship = bool(
             re.search(
-                r"(?:full stack|agent(?:ic)? engineering|llm fundamentals|llm primer|"
+                r"(?:full stack|agent(?:ic)? engineering|llm fundamentals|ai engineering fundamentals|llm primer|"
                 r"python for ai|ai for work|building llms|get it all).{0,80}"
                 r"\b(?:include|come with|provide|offer|have)\b.{0,50}\bmentor",
                 lowered,
@@ -858,7 +876,7 @@ def requested_fact_fields(query: str) -> frozenset[str]:
         "mentor" in lowered
         and not re.search(r"\bcancel|\bcancell|\bafter\b|\blifetime\b|\bkeep\b", lowered)
         and re.search(
-            r"\b(?:course|courses|llm fundamentals|full stack|agent engineering|master ai for work|choice|choose)\b",
+            r"\b(?:course|courses|llm fundamentals|ai engineering fundamentals|full stack|agent engineering|master ai for work|choice|choose)\b",
             lowered,
         )
         and re.search(r"\b(?:included|include|access|choice|choose)\b", lowered)
@@ -1456,8 +1474,8 @@ def _routing_boost(query: str, chunk: dict[str, Any]) -> float:
     if (
         chunk_path == "/academy/mentorship"
         and any(term in lowered for term in ("mentor", "mentorship"))
-        and any(term in lowered for term in ("course", "access", "llm fundamentals"))
-        and "llm fundamentals" in evidence_lower
+        and any(term in lowered for term in ("course", "access", "llm fundamentals", "ai engineering fundamentals"))
+        and any(name in evidence_lower for name in ("llm fundamentals", "ai engineering fundamentals"))
         and "included from day one" in evidence_lower
     ):
         score += 30.0

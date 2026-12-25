@@ -211,6 +211,8 @@
     visible: false,
     open: false,
     streaming: false,
+    retryUntil: 0,
+    retryTimer: null,
     threadId: "",
     messages: [],
     firstMessageSent: false,
@@ -700,11 +702,35 @@
 
   function setBusy(busy) {
     state.streaming = busy;
-    sendBtn.disabled = busy;
+    var coolingDown = Date.now() < state.retryUntil;
+    sendBtn.disabled = busy || coolingDown;
     input.disabled = busy;
     Array.prototype.forEach.call(prompts.querySelectorAll("button"), function (button) {
-      button.disabled = busy || state.firstMessageSent;
+      button.disabled = busy || coolingDown || state.firstMessageSent;
     });
+  }
+
+  // Honor the server's Retry-After without silently re-sending anything.
+  // Clamp to a day, the longest server window, and keep local reset from
+  // bypassing the same visitor's cooldown.
+  function rateLimitWait(value) {
+    var seconds = /^[0-9]+$/.test(String(value || "")) ? Number(value) : 60;
+    return Math.max(1, Math.min(seconds, 86400));
+  }
+
+  function startCooldown(seconds) {
+    state.retryUntil = Math.max(state.retryUntil, Date.now() + seconds * 1000);
+    if (state.retryTimer) clearTimeout(state.retryTimer);
+    state.retryTimer = setTimeout(function () {
+      state.retryTimer = null;
+      if (!state.streaming) setBusy(false);
+    }, state.retryUntil - Date.now() + 50);
+  }
+
+  function waitLabel(seconds) {
+    if (seconds < 60) return seconds + " seconds";
+    if (seconds < 3600) return "about " + Math.ceil(seconds / 60) + " minutes";
+    return "about " + Math.ceil(seconds / 3600) + " hours";
   }
 
   function showInput() {
@@ -735,12 +761,12 @@
   // when the server has no supported answer.
   function send(text, selectedPrompt, after, onUnanswered) {
     text = safeString(text).trim();
-    if (!text || state.streaming) return;
+    if (!text || state.streaming || Date.now() < state.retryUntil) return;
     var result = null;
     var outcome = trackAction("request");
     var failure = "failed";
     hello.classList.add("hidden");
-    appendMessage("user", text);
+    var userNode = appendMessage("user", text);
     state.messages.push({ role: "user", content: text });
     setBusy(true);
     var loading = showTyping();
@@ -765,10 +791,11 @@
         if (!response.ok) {
           if (response.status === 429) {
             failure = "limited";
+            var seconds = rateLimitWait(response.headers.get("Retry-After"));
+            if (generation === state.generation) startCooldown(seconds);
             throw new Error(
-              "The helper is rate limited right now. Please try again later or " +
-                contactLinkMarkdown +
-                "."
+              "You've reached the chat limit. Try again in " + waitLabel(seconds) +
+                ". Your conversation is still here. You can also " + contactLinkMarkdown + "."
             );
           }
           throw new Error(
@@ -821,13 +848,20 @@
           error.message ||
             "Something went wrong. Please " + contactLinkMarkdown + "."
         );
+        // A rate-limited request never became a server turn. Restore the
+        // user's draft and avoid adding the rejected message to future history.
+        if (failure === "limited") {
+          state.messages.pop();
+          if (userNode.parentNode) userNode.parentNode.removeChild(userNode);
+          if (state.firstMessageSent) input.value = text;
+        }
         // Before any answer, keep the starters reachable so the visitor can retry.
         if (!state.firstMessageSent) hello.classList.remove("hidden");
       })
       .finally(function () {
         if (generation !== state.generation) return;
         setBusy(false);
-        input.value = "";
+        if (failure !== "limited") input.value = "";
         input.style.height = "auto";
         if (after) after(result);
         msgs.scrollTop = msgs.scrollHeight;
@@ -1079,7 +1113,7 @@
   }
 
   function startStarter(text) {
-    if (state.streaming || state.flow || state.firstMessageSent) return;
+    if (state.streaming || state.flow || state.firstMessageSent || Date.now() < state.retryUntil) return;
     state.selectedPrompt = text;
     if (text === DECIDE_FLOW.starter) {
       startDecideFlow();
@@ -1135,6 +1169,7 @@
   resetBtn.addEventListener("click", resetConversation);
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (Date.now() < state.retryUntil) return;
     if (state.flow) {
       var typed = safeString(input.value).trim();
       if (!typed || state.streaming) return;

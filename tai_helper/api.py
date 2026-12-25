@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
+from threading import Lock
 from typing import Any
 from urllib.parse import urlparse
 from uuid import uuid4
@@ -14,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import llm
 from .academy_guidance import guidance_answer
+from .business_advice import business_answer
 from .catalog import (
     OFFER_QUERY_ALIASES,
     allowed_paths_by_host,
@@ -30,6 +32,7 @@ from .catalog import (
     syllabus_freshness,
 )
 from .course_advice import course_evidence, is_course_advice
+from .holiday_offer import holiday_answer
 from .monitoring import HelperMonitor
 from .program_faq import FAQ_URL, program_answer, public_page
 from .rate_limiter import FixedWindowRateLimiter, RateLimit
@@ -47,6 +50,7 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
+    expose_headers=["Retry-After"],
 )
 
 
@@ -77,8 +81,8 @@ visitor_limiter = FixedWindowRateLimiter(
 )
 ip_limiter = FixedWindowRateLimiter(
     (
-        RateLimit("ip_per_minute", settings.rate_limit_per_minute, 60),
-        RateLimit("ip_per_day", settings.rate_limit_per_day, 24 * 60 * 60),
+        RateLimit("ip_per_minute", settings.ip_rate_limit_per_minute, 60),
+        RateLimit("ip_per_day", settings.ip_rate_limit_per_day, 24 * 60 * 60),
     )
 )
 global_limiter = FixedWindowRateLimiter(
@@ -121,30 +125,28 @@ def _rate_key(request: Request, payload: HelperChatRequest) -> str:
     return f"ip:{_client_ip(request)}"
 
 
+_limit_lock = Lock()
+
+
 def _check_rate_limits(request: Request, payload: HelperChatRequest) -> None:
-    global_result = global_limiter.check("global")
-    if not global_result.allowed:
-        raise HTTPException(
-            status_code=429,
-            detail=f"Global rate limit exceeded: {global_result.limit_name}",
-            headers={"Retry-After": str(global_result.retry_after_seconds)},
-        )
-
-    ip_result = ip_limiter.check(_client_ip(request))
-    if not ip_result.allowed:
-        raise HTTPException(
-            status_code=429,
-            detail=f"Rate limit exceeded: {ip_result.limit_name}",
-            headers={"Retry-After": str(ip_result.retry_after_seconds)},
-        )
-
-    visitor_result = visitor_limiter.check(_rate_key(request, payload))
-    if not visitor_result.allowed:
-        raise HTTPException(
-            status_code=429,
-            detail=f"Rate limit exceeded: {visitor_result.limit_name}",
-            headers={"Retry-After": str(visitor_result.retry_after_seconds)},
-        )
+    checks = (
+        (global_limiter, "global", "Global rate limit exceeded"),
+        (ip_limiter, _client_ip(request), "Rate limit exceeded"),
+        (visitor_limiter, _rate_key(request, payload), "Rate limit exceeded"),
+    )
+    # Check every scope before consuming any. A person already blocked by a
+    # visitor limit must not burn shared-IP/global capacity for other visitors.
+    with _limit_lock:
+        for limiter, key, detail in checks:
+            result = limiter.check(key, consume=False)
+            if not result.allowed:
+                raise HTTPException(
+                    status_code=429,
+                    detail=f"{detail}: {result.limit_name}",
+                    headers={"Retry-After": str(result.retry_after_seconds)},
+                )
+        for limiter, key, _detail in checks:
+            limiter.check(key)
 
 
 DECIDE_STARTER = "I want help deciding which course to take."
@@ -355,6 +357,8 @@ def public_config() -> dict[str, Any]:
         "rateLimits": {
             "perMinute": settings.rate_limit_per_minute,
             "perDay": settings.rate_limit_per_day,
+            "ipPerMinute": settings.ip_rate_limit_per_minute,
+            "ipPerDay": settings.ip_rate_limit_per_day,
         },
         "monitoring": {
             "opikEnabled": opik_ready,
@@ -390,12 +394,18 @@ async def chat(request: Request, payload: HelperChatRequest) -> HelperChatRespon
             answer, links = guide
             sources = [dict(link, kind="academy_guidance") for link in links]
             response_status = "answered"
+        elif (holiday := holiday_answer(query, payload.context.url)):
+            answer, sources = holiday
+            response_status = "answered"
         elif coupon_intent(query):
             answer = "If you’re a student or need a special discount, please email Louis at louis@towardsai.net. Include the course you’re interested in and a brief note about your circumstances."
             response_status = "policy"
         elif _contact_intent(query):
             answer = _contact_answer()
             response_status = "policy"
+        elif (business := business_answer(query, _user_history_text(payload))):
+            answer, sources = business
+            response_status = "answered"
         elif not choosing and (program := program_answer(query, _user_history_text(payload), payload.context.url)):
             answer, topic = program
             sources = [{"title": "Towards AI program FAQ", "url": f"{FAQ_URL}#{topic}", "kind": "program_faq"}]

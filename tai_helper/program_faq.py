@@ -1,4 +1,4 @@
-"""Program answers confirmed by Towards AI on 2026-11-28 for prospective learners."""
+"""Program answers from official Towards AI descriptions; mentorship checked 2026-12-25."""
 import re
 from html import escape
 from urllib.parse import urlsplit
@@ -17,13 +17,13 @@ TOPICS = {
     "career": ("How can I prepare for an AI engineering role?",
                "Bring a project in progress, specific questions and, if you have one, a target job description. Mentors can review your résumé, suggest additions, identify skills or materials to focus on, and help with interview preparation in group Q&A and asynchronously in chat. A dedicated multi-hour private interview-prep session is outside the offer."),
     "calls": ("What are the live sessions like?",
-              "The program currently runs two 45-minute group Q&A sessions each week. Bring a capstone, personal project or a specific blocker. Ask your question and leave, or stay and learn from others. Louis reported 9 a.m. and noon Pacific slots on November 28, 2026. For the current weekday and time in your zone, check the current member calendar or email louis@towardsai.net."),
+              "The individual mentorship includes two live group Q&A sessions each week at rotating times. Bring a project, architecture decision, bug or career question. Ask or listen. The members’ channel provides written answers between calls. For the current schedule, check the mentorship page and member calendar."),
     "projects": ("Can I bring personal projects or private questions?",
-                 "Yes. Small personal projects, work-in-progress and real engineering problems are central to mentorship. Course projects are welcome too. For private feedback, DM Louis or a mentor for asynchronous one-to-one text help. In a group call you can request a private moment if others are able to step out."),
+                 "Yes. Personal projects, course projects, deployed systems and real engineering decisions are welcome in mentorship. Live group Q&A, written answers and project reviews are included. For confidential company details, ask the team what can be discussed privately before sharing them."),
     "resources": ("What practical resources do mentees get?",
-                  "Mentees can use the Production Blueprints course. The team aims to add a practical resource each month that shows how the mentors work or apply engineering practices. For ordinary coursework questions, use the course tutor, forums or Discord."),
+                  "A new production blueprint arrives each month; the mentorship also includes the 10-hour AI Engineering Fundamentals video course while the membership is active. For ordinary coursework questions, use the course tutor, forums or Discord."),
     "plans": ("Are expert workshops, internships or partner perks included?",
-              "Monthly expert workshops starting in January 2027 were being explored as of November 2026. Company projects, internships, credits and perks were also under discussion. None of those opportunities is confirmed or guaranteed."),
+              "Expert workshops are listed as scheduled. Internship and publishing opportunities can be earned by standout members, but are never guaranteed. Ask the team about any specific workshop, credit or partner perk before relying on it."),
 }
 PATTERNS = {
     "time": r"\b(hours?|duration|workload|how long|time commitment)\b",
@@ -62,5 +62,5 @@ def public_page():
                        for key, (question, answer) in TOPICS.items())
     return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
             '<title>Towards AI program FAQ</title><main style="max-width:44rem;margin:2rem auto;font:18px/1.55 system-ui">'
-            '<h1>Towards AI program FAQ</h1><p>Program guidance confirmed November 28, 2026.</p>'
+            '<h1>Towards AI program FAQ</h1><p>Program guidance; individual mentorship details checked December 25, 2026.</p>'
             + sections + f'<p><a href="{MENTOR}">Mentorship program</a> · <a href="{AGENTS}">Agent Engineering</a></p></main></html>')

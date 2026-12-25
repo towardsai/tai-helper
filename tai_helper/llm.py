@@ -1483,6 +1483,7 @@ def extract_mentorship_course_access(
             "course",
             "courses",
             "llm fundamentals",
+            "ai engineering fundamentals",
             "full stack",
             "agent engineering",
             "master ai for work",
@@ -1545,7 +1546,7 @@ def extract_mentorship_course_access(
             span_lower = span.text.casefold()
             if (
                 included is None
-                and "llm fundamentals" in span_lower
+                and any(name in span_lower for name in ("llm fundamentals", "ai engineering fundamentals"))
                 and re.search(r"\bincluded\b", span_lower)
             ):
                 included = (chunk, span)

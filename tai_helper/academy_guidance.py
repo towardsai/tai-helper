@@ -17,6 +17,12 @@ _refresh_at = 0.0
 
 
 def _matches(row, question, context):
+    # The old public Black Friday promotion must not absorb the current
+    # holiday offer or a generic request for today's promotion.
+    if row["id"] == "black-friday" and not re.search(
+        r"black[ -]?friday|vendredi fou|cyber monday", question, re.IGNORECASE
+    ):
+        return False
     return (
         re.search(row["pattern"], question, re.IGNORECASE)
         and not (

@@ -5,10 +5,10 @@ from tai_helper.program_faq import program_answer, public_page
 
 @pytest.mark.parametrize(("query", "history", "contains"), [
     ("How long does Agent Engineering take including the capstone?", [], "40–70 hours"),
-    ("Can I get feedback on my own project?", ["I want to find mentors"], "personal projects"),
+    ("Can I get feedback on my own project?", ["I want to find mentors"], "Personal projects"),
     ("Does mentorship include interview prep?", [], "job description"),
-    ("Does mentorship guarantee internships?", [], "None of those"),
-    ("Are the mentorship calls private?", [], "45-minute group"),
+    ("Does mentorship guarantee internships?", [], "never guaranteed"),
+    ("Are the mentorship calls private?", [], "two live group"),
     ("Do you offer a mentorship?", [], "Yes."),
 ])
 def test_public_faq_answers(query, history, contains):

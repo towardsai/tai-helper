@@ -24,7 +24,7 @@ class FixedWindowRateLimiter:
         self.limits = limits
         self._events: dict[tuple[str, str], deque[float]] = defaultdict(deque)
 
-    def check(self, key: str) -> RateLimitResult:
+    def check(self, key: str, *, consume: bool = True) -> RateLimitResult:
         now = time.time()
         for limit in self.limits:
             events = self._events[(limit.name, key)]
@@ -34,8 +34,9 @@ class FixedWindowRateLimiter:
                 retry_after = max(1, int(limit.window_seconds - (now - events[0])) + 1)
                 return RateLimitResult(False, limit.name, retry_after)
 
-        for limit in self.limits:
-            self._events[(limit.name, key)].append(now)
+        if consume:
+            for limit in self.limits:
+                self._events[(limit.name, key)].append(now)
         return RateLimitResult(True)
 
     def clear(self) -> None:

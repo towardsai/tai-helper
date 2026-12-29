@@ -136,3 +136,89 @@ def test_holiday_uses_current_scoped_offer_and_expiry(monkeypatch):
     assert holiday_answer("Does regular mentorship include every course?", MENTOR) is None
     expired, _ = holiday_answer("Holiday bundle price?", HOLIDAY, instant=datetime(2027, 1, 11, 5, tzinfo=UTC))
     assert "deadline has passed" in expired and "$899" not in expired
+
+
+AGENT = "https://towardsai.com/academy/agent-engineering/"
+AGENT_HOLIDAY_QUESTION = (
+    "My training allowance expires December 31. Is Agent Engineering part "
+    "of this year's holiday offer, or is the old $349 bundle still available?"
+)
+
+
+def test_named_agent_purchase_leads_with_verified_full_year_offer(monkeypatch):
+    monkeypatch.setattr("tai_helper.academy_guidance._refresh", lambda: None)
+    answer, sources = holiday_answer(
+        AGENT_HOLIDAY_QUESTION, AGENT, instant=datetime(2026, 12, 29, tzinfo=UTC),
+    )
+    assert answer.startswith("**The current published $899 full-year offer includes Agent Engineering:**")
+    assert answer.index("$899") < answer.index("$15")
+    assert "all 5 courses in the Academy today, for life" in answer
+    assert "AI Engineering Fundamentals" in answer
+    assert "$349" not in answer
+    assert [source["url"] for source in sources] == [HOLIDAY]
+
+    # Exercise the real HTTP entry point without paid/model calls.
+    install_limits(monkeypatch)
+    monkeypatch.setattr(api.llm, "generate_grounded_answer", forbid_model)
+    response = post(
+        TestClient(api.app), AGENT_HOLIDAY_QUESTION,
+        [{"role": "user", "content": FIRST}], url=AGENT,
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "answered"
+    assert body["answer"] == answer
+    assert body["sources"][0]["url"] == HOLIDAY
+
+
+def test_named_agent_campaign_requires_fresh_explicit_inventory(monkeypatch):
+    from tai_helper import holiday_offer
+    live_pages = holiday_offer.pages()
+    # Exact FAQ remains, but the campaign no longer lists this course. Never
+    # infer an inclusion from a stale/historical/non-campaign offer.
+    monkeypatch.setattr(holiday_offer, "pages", lambda: [
+        {**p, "chunks": [
+            c for c in p.get("chunks", [])
+            if c.get("heading") != "All 5 courses, for life"
+        ]} if p.get("url") == HOLIDAY else p
+        for p in live_pages
+    ])
+    result = holiday_answer(
+        AGENT_HOLIDAY_QUESTION, AGENT, instant=datetime(2026, 12, 29, tzinfo=UTC),
+    )
+    assert result is not None
+    assert "includes Agent Engineering" not in result[0]
+    monkeypatch.setattr(holiday_offer, "pages", lambda: [])
+    assert holiday_answer(
+        AGENT_HOLIDAY_QUESTION, AGENT, instant=datetime(2026, 12, 29, tzinfo=UTC),
+    ) is None
+
+
+def test_named_agent_offer_does_not_escape_existing_scope_or_expiry():
+    expired, _ = holiday_answer(
+        AGENT_HOLIDAY_QUESTION, AGENT, instant=datetime(2027, 1, 11, 5, tzinfo=UTC),
+    )
+    assert "deadline has passed" in expired
+    assert "$899" not in expired
+    assert holiday_answer("Does Agent Engineering cover LangGraph?", AGENT) is None
+    assert holiday_answer("What is the regular Agent Engineering price?", AGENT) is None
+    assert holiday_answer("Is there a student discount on Agent Engineering holiday bundle?", AGENT) is None
+
+
+
+def test_named_agent_offer_price_labels_follow_fresh_faq(monkeypatch):
+    from tai_helper import holiday_offer
+    original = holiday_offer._spans
+
+    def changed_price(url):
+        for line in original(url):
+            yield line.replace("The full year, $899:", "The full year, $999:").replace(
+                "The course, $15:", "The course, $25:",
+            )
+
+    monkeypatch.setattr(holiday_offer, "_spans", changed_price)
+    answer, _ = holiday_answer(
+        AGENT_HOLIDAY_QUESTION, AGENT, instant=datetime(2026, 12, 29, tzinfo=UTC),
+    )
+    assert answer.startswith("**The current published $999 full-year offer includes Agent Engineering:**")
+    assert "**The $25 course is a separate offer:**" in answer

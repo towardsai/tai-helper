@@ -97,14 +97,42 @@ def holiday_answer(query, current_url, *, instant=None):
     elif re.search(r"\b(?:renew\w*|cancel\w*)\b", q):
         rows = [annual, renewal + " " + cancel + " " + keep]
     else:
-        rows = [
-            "**Two current offers:**",
-            course,
-            annual,
-            later,
-            renewal + " " + cancel + " " + keep,
-            annual_refund + " " + course_refund,
-        ]
+        # A visitor asking about a named course in the campaign needs the
+        # applicable offer first, not a generic list with the $15 course first.
+        # Verify Agent Engineering in the actual fresh campaign inventory
+        # before naming it as an included product. A historic price mentioned
+        # by the visitor is not evidence and must not become an offer claim.
+        named_agent = bool(re.search(r"\bagent engineering\b", q))
+        agent_purchase = bool(re.search(
+            r"\b(?:buy|purchase|enrol\w*|enroll\w*|offer|bundle|include\w*|sale|"
+            r"promotion|access|price|cost|how much|year.end)\b|\$", q,
+        ))
+        agent_in_campaign = named_agent and agent_purchase and any(
+            re.search(r"\bAgent Engineering\s*·", span["text"])
+            for page in pages() if page.get("url") == _HOLIDAY
+            for chunk in page.get("chunks", [])
+            if chunk.get("heading") == "All 5 courses, for life"
+            for span in chunk.get("evidence_spans", [])
+        )
+        annual_price = re.match(r"The full year, (\$[\d,]+):", annual, re.IGNORECASE)
+        course_price = re.match(r"The course, (\$[\d,]+):", course, re.IGNORECASE)
+        if agent_in_campaign and annual_price and course_price:
+            rows = [
+                f"**The current published {annual_price.group(1)} full-year offer includes Agent Engineering:**",
+                annual,
+                f"**The {course_price.group(1)} course is a separate offer:**",
+                course,
+                renewal + " " + cancel + " " + keep,
+            ]
+        else:
+            rows = [
+                "**Two current offers:**",
+                course,
+                annual,
+                later,
+                renewal + " " + cancel + " " + keep,
+                annual_refund + " " + course_refund,
+            ]
     if "mentorship" in named and re.search(r"compare|difference|versus|\bvs\.?\b|between", q):
         mentoring = list(_spans(_MENTOR))
         regular_price = next((s for s in mentoring if "yearly $" in s.casefold() and "monthly $" in s.casefold()), "")

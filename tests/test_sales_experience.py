@@ -188,7 +188,7 @@ def test_named_agent_campaign_requires_fresh_explicit_inventory(monkeypatch):
     )
     assert result is not None
     assert "includes Agent Engineering" not in result[0]
-    monkeypatch.setattr(holiday_offer, "pages", lambda: [])
+    monkeypatch.setattr(holiday_offer, "pages", list)
     assert holiday_answer(
         AGENT_HOLIDAY_QUESTION, AGENT, instant=datetime(2026, 12, 29, tzinfo=UTC),
     ) is None
